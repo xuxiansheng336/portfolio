@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徐 · 个人作品集</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --text-muted: #6b7280;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --border: #e5e7eb;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== 顶部导航 ===== */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250,250,250,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo { font-weight: 700; font-size: 18px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none; font-size: 15px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ===== 首屏 ===== */
+  .hero {
+    padding: 110px 0 100px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: 1px; }
+  .hero p {
+    margin: 18px auto 36px;
+    font-size: 18px; color: var(--text-muted);
+  }
+  .btn {
+    display: inline-block;
+    padding: 13px 34px;
+    background: var(--accent); color: #fff;
+    border-radius: 999px; text-decoration: none; font-size: 16px;
+    transition: background .2s;
+  }
+  .btn:hover { background: #1e50c0; }
+
+  /* ===== 通用区块 ===== */
+  section { padding: 72px 0; }
+  .section-title {
+    font-size: 26px; font-weight: 700; margin-bottom: 10px;
+  }
+  .section-sub { color: var(--text-muted); margin-bottom: 40px; }
+
+  /* ===== 关于我 ===== */
+  .about-text {
+    max-width: 760px; color: var(--text-muted); font-size: 16px;
+  }
+
+  /* ===== 作品区 ===== */
+  #works .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+  .thumb {
+    height: 170px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,.85); font-size: 14px; letter-spacing: 2px;
+  }
+  .t1 { background: linear-gradient(135deg,#93a7f0,#5b7ce0); }
+  .t2 { background: linear-gradient(135deg,#8fd3b6,#4fae86); }
+  .t3 { background: linear-gradient(135deg,#f0b6a0,#dd7a5c); }
+  .t4 { background: linear-gradient(135deg,#b8a3e8,#7c5cc4); }
+  .t5 { background: linear-gradient(135deg,#a0c8f0,#4c86c4); }
+  .t6 { background: linear-gradient(135deg,#e8d59a,#c9a845); }
+  .card-body { padding: 16px 18px 20px; }
+  .card-body h3 { font-size: 16px; margin-bottom: 6px; }
+  .card-body p { font-size: 14px; color: var(--text-muted); }
+
+  /* ===== 技能区 ===== */
+  .tags { display: flex; flex-wrap: wrap; gap: 12px; }
+  .tag {
+    padding: 9px 20px;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; font-size: 15px;
+  }
+
+  /* ===== 联系区 ===== */
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .contact-list a { color: var(--accent); text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; }
+  .contact-label { color: var(--text-muted); margin-right: 8px; }
+
+  /* ===== 页脚 ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    text-align: center; color: var(--text-muted); font-size: 14px;
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 900px) {
+    #works .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 80px 0 70px; }
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 16px; }
+    #works .grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">徐</div>
+      <ul class="nav-links">
+        <li><a href="#about">关于</a></li>
+        <li><a href="#works">作品</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="container">
+      <h1>徐</h1>
+      <p>机械设计 · 3D 建模 · 工艺优化</p>
+      <a class="btn" href="#works">查看作品</a>
+    </div>
+  </section>
+
+  <!-- 关于我 -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">关于我</h2>
+      <p class="section-sub">About</p>
+      <p class="about-text">
+        这里是自我介绍的占位文字。可以写：机械设计专业背景，熟练使用 CAD 与 SolidWorks 进行二维制图与三维装配体建模，掌握 Blender 完成产品级渲染与 3D 打印模型制作；曾负责产线工艺文件编制与异常处理，擅长把设计想法落地成可制造的方案。后续替换成真实经历即可。
+      </p>
+    </div>
+  </section>
+
+  <!-- 作品区 -->
+  <section id="works">
+    <div class="container">
+      <h2 class="section-title">作品</h2>
+      <p class="section-sub">Works · 后续替换为项目图片与真实介绍</p>
+      <div class="grid">
+        <div class="card">
+          <div class="thumb t1">图片占位</div>
+          <div class="card-body">
+            <h3>机械装配体建模</h3>
+            <p>占位说明：SolidWorks 零部件装配与干涉检查。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb t2">图片占位</div>
+          <div class="card-body">
+            <h3>产品设计渲染</h3>
+            <p>占位说明：Blender 材质、灯光与产品效果图。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb t3">图片占位</div>
+          <div class="card-body">
+            <h3>工艺文件编制</h3>
+            <p>占位说明：产线工艺卡与作业指导书整理。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb t4">图片占位</div>
+          <div class="card-body">
+            <h3>3D 打印衍生品</h3>
+            <p>占位说明：IP 形象建模、切片与光固化打印。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb t5">图片占位</div>
+          <div class="card-body">
+            <h3>CAD 工程制图</h3>
+            <p>占位说明：二维零件图、尺寸标注与公差配合。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb t6">图片占位</div>
+          <div class="card-body">
+            <h3>产线异常优化</h3>
+            <p>占位说明：异常分析与工时数据核对改进。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能区 -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">技能</h2>
+      <p class="section-sub">Skills</p>
+      <div class="tags">
+        <span class="tag">CAD</span>
+        <span class="tag">SolidWorks</span>
+        <span class="tag">Blender</span>
+        <span class="tag">工艺文件编制</span>
+        <span class="tag">3D 打印</span>
+        <span class="tag">Office</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系区 -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">联系</h2>
+      <p class="section-sub">Contact</p>
+      <ul class="contact-list">
+        <li><span class="contact-label">邮箱：</span><a href="mailto:example@mail.com">example@mail.com（占位，待替换）</a></li>
+        <li><span class="contact-label">GitHub：</span><a href="https://github.com/yourname" target="_blank" rel="noopener">github.com/yourname（占位，待替换）</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© 2026 徐 · 个人作品集</div>
+</footer>
+
+<script>
+  // 少量交互：导航锚点平滑滚动（css scroll-behavior 已处理），此处做当前区块高亮占位
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.querySelectorAll('.nav-links a').forEach(function (x) {
+        x.style.color = '';
+      });
+      a.style.color = '#2563eb';
+    });
+  });
+</script>
+</body>
+</html>
