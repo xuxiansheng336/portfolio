@@ -259,6 +259,7 @@
 
 <footer>
   <div class="container">© 2026 徐 · 个人作品集</div>
+  <div id="site-runtime" style="margin-top:6px">本站已运行 <span id="rt-days">0</span> 天 <span id="rt-hours">0</span> 小时 <span id="rt-mins">0</span> 分 <span id="rt-secs">0</span> 秒</div>
 </footer>
 
 <script>
@@ -271,6 +272,28 @@
       a.style.color = '#2563eb';
     });
   });
+  // 网站运行时长（起始：2026-11-27 18:05:26，仓库首次提交时间，东八区）
+  (function () {
+    var start = new Date('2026-11-27T18:05:26+08:00');
+    var elD = document.getElementById('rt-days');
+    var elH = document.getElementById('rt-hours');
+    var elM = document.getElementById('rt-mins');
+    var elS = document.getElementById('rt-secs');
+    if (!elD || !elH || !elM || !elS) return;
+    function tick() {
+      var s = Math.max(0, Math.floor((Date.now() - start.getTime()) / 1000));
+      var d = Math.floor(s / 86400); s %= 86400;
+      var h = Math.floor(s / 3600); s %= 3600;
+      var m = Math.floor(s / 60); s %= 60;
+      elD.textContent = d;
+      elH.textContent = h;
+      elM.textContent = m;
+      elS.textContent = s;
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
 </script>
 </body>
 </html>
