@@ -1,40 +1,39 @@
-/* ===== 徐 · 个人作品集 · 全站样式（2026-12-11 简化版） =====
-   全站统一：简单清新的浅色渐变背景，无壁纸图、无角色剪影；
-   内容用半透明浅色玻璃面板浮在背景上。 */
+/* ===== 徐 · 个人作品集 · 全站样式（2026-12-11 深色毛玻璃版） =====
+   2026-12-11 深夜改版：按 macOS 深色毛玻璃（Vibrancy）重做质感——
+   深灰底色 + 多层半透明深灰面板（不同明度分层）、系统级 backdrop-blur、
+   1px 半透明白描边与内高光、黑色柔和投影、无彩色渐变；
+   单一高亮色为青绿 teal（文字 #2dd4bf、实色块 #0f766e）。 */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; color-scheme: dark; }
+::selection { background: rgba(45,212,191,.38); color: #fff; }
 body {
   font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-  color: #2a2f3a;
+  color: #f2f3f7;
   line-height: 1.7;
   min-height: 100vh;
+  background: #141417;
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; }
-a { color: #5570e8; }
-.muted-text { color: rgba(42,47,58,.72); max-width: 760px; }
+a { color: #2dd4bf; }
+.muted-text { color: rgba(235,235,245,.66); max-width: 760px; }
 
 /* ===== 全站背景（统一浅色渐变） ===== */
 body.page-home {
   /* 2026-12-11 改版：首页换成简单清新的浅色渐变，去掉光斑装饰 */
-  background: linear-gradient(180deg, #eef6fb 0%, #e8f2ee 55%, #f7f4ea 100%);
+  background: #141417;
 }
 body.page-anime,
 body.page-notes,
 body.page-links,
 body.page-model {
   /* 2026-12-11 改版：全站统一为与首页相同的简单浅色渐变 */
-  background: linear-gradient(180deg, #eef6fb 0%, #e8f2ee 55%, #f7f4ea 100%);
+  background: #141417;
 }
 /* 星点纹理：内联 SVG，仅几百字节 */
-body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  opacity: .45;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Ccircle cx='24' cy='36' r='1' fill='%237ca0ff' opacity='.5'/%3E%3Ccircle cx='130' cy='90' r='.8' fill='%237ca0ff' opacity='.35'/%3E%3Ccircle cx='210' cy='30' r='1.2' fill='%237ca0ff' opacity='.45'/%3E%3Ccircle cx='70' cy='150' r='.7' fill='%237ca0ff' opacity='.3'/%3E%3Ccircle cx='180' cy='200' r='1' fill='%237ca0ff' opacity='.4'/%3E%3Ccircle cx='40' cy='220' r='.8' fill='%237ca0ff' opacity='.35'/%3E%3Ccircle cx='240' cy='130' r='.7' fill='%237ca0ff' opacity='.3'/%3E%3C/svg%3E");
-}
+body::before { display: none; }
 
 /* 2026-12-11 改版：各页角落的角色剪影已全部移除 */
 main, .site-header, .site-footer { position: relative; z-index: 1; }
@@ -45,49 +44,48 @@ section { padding: 44px 0; }
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   transition: transform .35s ease;
-  background: rgba(255,255,255,.65);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(42,47,58,.08);
+  background: rgba(18,18,20,.74);
+  backdrop-filter: blur(26px) saturate(180%);
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
 .site-header.nav-hidden { transform: translateY(-110%); }
 .nav {
   max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 60px;
   display: flex; align-items: center; justify-content: space-between;
 }
-.logo { font-weight: 800; font-size: 20px; color: #2a2f3a; text-decoration: none; letter-spacing: 2px; display: inline-flex; align-items: center; }
-.logo-avatar { width: 28px; height: 28px; border-radius: 50%; margin-right: 9px; box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 2px 8px rgba(111,141,255,.30); }
+.logo { font-weight: 800; font-size: 20px; color: #f2f3f7; text-decoration: none; letter-spacing: 2px; display: inline-flex; align-items: center; }
+.logo-avatar { width: 28px; height: 28px; border-radius: 50%; margin-right: 9px; box-shadow: 0 0 0 2px rgba(255,255,255,.10), 0 2px 8px rgba(45,212,191,.28); }
 .nav-links { display: flex; gap: 26px; list-style: none; }
 .nav-links a {
-  color: rgba(42,47,58,.65); text-decoration: none; font-size: 15px;
+  color: rgba(235,235,245,.62); text-decoration: none; font-size: 15px;
   padding: 4px 2px 6px; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
 }
-.nav-links a:hover { color: #2a2f3a; }
-.nav-links a.active { color: #2a2f3a; border-bottom-color: #6f8dff; }
+.nav-links a:hover { color: #f2f3f7; }
+.nav-links a.active { color: #f2f3f7; border-bottom-color: #2dd4bf; }
 
 /* ===== 首页大壁纸首屏 ===== */
 .hero {
-  min-height: 100vh;
+  min-height: 72vh;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 90px 24px 60px;
+  text-align: center; padding: 120px 24px 24px;
 }
 .hero h1 {
-  font-size: 64px; font-weight: 800; letter-spacing: 6px; color: #2a2f3a;
-  text-shadow: 0 2px 18px rgba(124,160,255,.25);
+  font-size: 64px; font-weight: 800; letter-spacing: 6px; color: #f2f3f7;
+  text-shadow: 0 2px 18px rgba(45,212,191,.16);
 }
-.hero .sub { margin: 16px 0 42px; color: rgba(42,47,58,.65); font-size: 18px; letter-spacing: 2px; }
-.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.hero .sub { margin: 16px 0 42px; color: rgba(235,235,245,.62); font-size: 18px; letter-spacing: 2px; }
 .btn {
   display: inline-block; padding: 12px 32px; border-radius: 999px;
   text-decoration: none; font-size: 15px; transition: transform .2s, box-shadow .2s, background .2s;
   border: 1px solid transparent;
 }
 .btn-primary {
-  background: linear-gradient(135deg, #6f8dff, #9d6fff); color: #fff;
-  box-shadow: 0 8px 24px rgba(111,141,255,.35);
+  background: #0f766e; color: #fff;
+  box-shadow: 0 8px 22px rgba(45,212,191,.22);
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(111,141,255,.45); }
-.btn-ghost { border-color: rgba(42,47,58,.3); color: #2a2f3a; }
-.btn-ghost:hover { background: rgba(255,255,255,.55); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(45,212,191,.38); }
+.btn-ghost { border-color: rgba(235,235,245,.30); color: #f2f3f7; }
+.btn-ghost:hover { background: rgba(18,18,20,.60); }
 
 /* ===== 内页顶部（2026-12-11 重排：与正文同宽对齐、层级收敛） ===== */
 .page-hero {
@@ -95,110 +93,110 @@ section { padding: 44px 0; }
   padding: 104px 24px 6px;
 }
 .container .page-hero { padding-inline: 0; } /* 3D 页 main 自带 container，避免双重留白 */
-.page-hero h1 { font-size: clamp(26px, 4vw, 32px); font-weight: 700; letter-spacing: 2px; color: #2a2f3a; }
-.page-hero .sub { color: rgba(42,47,58,.55); font-size: 14px; letter-spacing: .5px; line-height: 1.7; margin-top: 8px; }
+.page-hero h1 { font-size: clamp(26px, 4vw, 32px); font-weight: 700; letter-spacing: 2px; color: #f2f3f7; }
+.page-hero .sub { color: rgba(235,235,245,.50); font-size: 14px; letter-spacing: .5px; line-height: 1.7; margin-top: 8px; }
 
 /* ===== 玻璃面板与区块 ===== */
 .panel {
-  background: rgba(255,255,255,.62);
-  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(42,42,46,.55);
+  border: 1px solid rgba(255,255,255,.09);
   border-radius: 18px; padding: clamp(22px, 3.5vw, 30px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 28px rgba(80,100,180,.10);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 12px 32px rgba(0,0,0,.40);
 }
-.section-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; color: #2a2f3a; }
-.section-sub { color: rgba(42,47,58,.55); margin-bottom: 26px; font-size: 13px; letter-spacing: .5px; }
+.section-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; color: #f2f3f7; }
+.section-sub { color: rgba(235,235,245,.50); margin-bottom: 26px; font-size: 13px; letter-spacing: .5px; }
 
 /* ===== 卡片网格（作品 / 友链等） ===== */
 .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 .card {
-  background: rgba(255,255,255,.62);
-  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.09);
   border-radius: 16px; overflow: hidden;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(22px) saturate(160%);
   transition: transform .2s, box-shadow .2s, background .2s;
 }
-.card:hover { transform: translateY(-4px); background: rgba(255,255,255,.82); box-shadow: 0 12px 28px rgba(80,100,180,.18); }
+.card:hover { transform: translateY(-4px); background: rgba(255,255,255,.07); box-shadow: 0 12px 28px rgba(0,0,0,.45); }
 .thumb {
   height: 150px; display: flex; align-items: center; justify-content: center;
   color: rgba(255,255,255,.9); font-size: 13px; letter-spacing: 3px;
 }
-.t1 { background: linear-gradient(135deg,#7d92e8,#4f6ed6); }
+.t1 { background: linear-gradient(135deg,#9db8c9,#6f93ab); }
 .t2 { background: linear-gradient(135deg,#79c9a8,#3fa177); }
 .t3 { background: linear-gradient(135deg,#e8a48c,#d06a4c); }
-.t4 { background: linear-gradient(135deg,#a893dd,#6f4db3); }
-.t5 { background: linear-gradient(135deg,#8db8e0,#4178ae); }
+.t4 { background: linear-gradient(135deg,#a9c3b6,#78a291); }
+.t5 { background: linear-gradient(135deg,#a3bfd4,#6f94b3); }
 .t6 { background: linear-gradient(135deg,#dfc68e,#b9953a); }
 .card-body { padding: 16px 18px 20px; }
-.card-body h3 { font-size: 16px; margin-bottom: 6px; color: #2a2f3a; }
-.card-body p { font-size: 14px; color: rgba(42,47,58,.6); }
+.card-body h3 { font-size: 16px; margin-bottom: 6px; color: #f2f3f7; }
+.card-body p { font-size: 14px; color: rgba(235,235,245,.58); }
 
 /* ===== 追番页 ===== */
-.anime-item { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px dashed rgba(42,47,58,.16); }
+.anime-item { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px dashed rgba(255,255,255,.10); }
 .anime-item:last-child { border-bottom: none; }
 .anime-cover {
   width: 56px; height: 56px; border-radius: 12px; flex: none;
   display: flex; align-items: center; justify-content: center;
   font-weight: 700; color: #fff; font-size: 20px;
 }
-.ac1 { background: linear-gradient(135deg,#6f8dff,#9d6fff); }
+.ac1 { background: #0f766e; }
 .ac2 { background: linear-gradient(135deg,#ff8fa8,#ff6f6f); }
 .ac3 { background: linear-gradient(135deg,#63d0b4,#2f9d8a); }
 .ac4 { background: linear-gradient(135deg,#e8c06a,#d18a3a); }
 .anime-info { flex: 1; }
-.anime-info h3 { font-size: 16px; margin-bottom: 4px; color: #2a2f3a; }
-.anime-info .desc { font-size: 13px; color: rgba(42,47,58,.6); margin-bottom: 8px; }
-.progress-bar { height: 6px; border-radius: 3px; background: rgba(42,47,58,.08); overflow: hidden; }
+.anime-info h3 { font-size: 16px; margin-bottom: 4px; color: #f2f3f7; }
+.anime-info .desc { font-size: 13px; color: rgba(235,235,245,.58); margin-bottom: 8px; }
+.progress-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
 .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg,#ff9db0,#ffd39d); }
-.progress-text { font-size: 12px; color: rgba(42,47,58,.5); margin-top: 4px; }
+.progress-text { font-size: 12px; color: rgba(235,235,245,.52); margin-top: 4px; }
 .rating { color: #e8a23a; letter-spacing: 2px; font-size: 14px; }
 
 /* ===== 文字记录页 ===== */
-.note-card { padding: 22px 0; border-bottom: 1px dashed rgba(42,47,58,.16); }
+.note-card { padding: 22px 0; border-bottom: 1px dashed rgba(255,255,255,.10); }
 .note-card:last-child { border-bottom: none; }
-.note-meta { font-size: 13px; color: rgba(42,47,58,.5); margin-bottom: 6px; }
-.note-card h3 { font-size: 17px; margin-bottom: 8px; color: #2a2f3a; }
-.note-card p { font-size: 14px; color: rgba(42,47,58,.65); }
+.note-meta { font-size: 13px; color: rgba(235,235,245,.52); margin-bottom: 6px; }
+.note-card h3 { font-size: 17px; margin-bottom: 8px; color: #f2f3f7; }
+.note-card p { font-size: 14px; color: rgba(235,235,245,.62); }
 
 /* ===== 友链页 ===== */
 .friend-card {
   display: flex; align-items: center; gap: 16px; padding: 20px;
-  background: rgba(255,255,255,.62);
-  border: 1px solid rgba(255,255,255,.85); border-radius: 16px;
-  backdrop-filter: blur(8px); text-decoration: none; color: #2a2f3a;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.09); border-radius: 16px;
+  backdrop-filter: blur(22px) saturate(160%); text-decoration: none; color: #f2f3f7;
   transition: transform .2s, background .2s, box-shadow .2s;
 }
-.friend-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.82); box-shadow: 0 10px 26px rgba(80,100,180,.16); }
+.friend-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.07); box-shadow: 0 10px 26px rgba(0,0,0,.40); }
 .avatar {
   width: 52px; height: 52px; border-radius: 50%; flex: none;
   display: flex; align-items: center; justify-content: center;
   font-size: 20px; font-weight: 700; color: #fff;
 }
-.av1 { background: linear-gradient(135deg,#6f8dff,#9d6fff); }
+.av1 { background: #0f766e; }
 .av2 { background: linear-gradient(135deg,#ff8fa8,#ff6f6f); }
 .av3 { background: linear-gradient(135deg,#63d0b4,#2f9d8a); }
 .av4 { background: linear-gradient(135deg,#8db8e0,#4178ae); }
-.friend-info h3 { font-size: 16px; color: #2a2f3a; }
-.friend-info p { font-size: 13px; color: rgba(42,47,58,.6); }
+.friend-info h3 { font-size: 16px; color: #f2f3f7; }
+.friend-info p { font-size: 13px; color: rgba(235,235,245,.58); }
 
 
 /* ===== 音乐播放器（首页，占位无真实音频） ===== */
 .music-player {
   position: fixed; right: 20px; bottom: 20px; z-index: 90;
   display: flex; align-items: center; gap: 12px; padding: 10px 16px;
-  background: rgba(255,255,255,.78);
-  border: 1px solid rgba(42,47,58,.10); border-radius: 999px;
-  backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(80,100,180,.18);
+  background: rgba(24,24,28,.72);
+  border: 1px solid rgba(255,255,255,.10); border-radius: 999px;
+  backdrop-filter: blur(26px) saturate(180%); box-shadow: 0 10px 30px rgba(0,0,0,.45);
 }
 .mp-btn {
   width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
-  background: linear-gradient(135deg,#6f8dff,#9d6fff); color: #fff;
+  background: #0f766e; color: #fff;
   font-size: 13px; display: flex; align-items: center; justify-content: center;
 }
 .mp-info { display: flex; flex-direction: column; }
-.mp-title { font-size: 13px; color: #2a2f3a; }
-.mp-progress { width: 110px; height: 4px; background: rgba(42,47,58,.10); border-radius: 2px; overflow: hidden; margin-top: 5px; }
-.mp-fill { width: 0%; height: 100%; background: linear-gradient(90deg,#6f8dff,#9d6fff); }
+.mp-title { font-size: 13px; color: #f2f3f7; }
+.mp-progress { width: 110px; height: 4px; background: rgba(255,255,255,.10); border-radius: 2px; overflow: hidden; margin-top: 5px; }
+.mp-fill { width: 0%; height: 100%; background: #2dd4bf; }
 .music-player.playing .mp-fill { animation: mp-anim 180s linear forwards; }
 @keyframes mp-anim { from { width: 0%; } to { width: 100%; } }
 
@@ -208,10 +206,10 @@ section { padding: 44px 0; }
 /* ===== 页脚 ===== */
 .site-footer {
   margin-top: 48px; padding: 26px 0 30px; text-align: center;
-  color: rgba(42,47,58,.6); font-size: 13px;
-  background: rgba(255,255,255,.55);
-  border-top: 1px solid rgba(42,47,58,.08);
-  backdrop-filter: blur(8px);
+  color: rgba(235,235,245,.58); font-size: 13px;
+  background: rgba(18,18,20,.60);
+  border-top: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(22px) saturate(160%);
 }
 
 /* ===== 响应式 ===== */
@@ -234,3 +232,30 @@ section { padding: 44px 0; }
   .panel { padding: 22px; }
   .music-player { right: 12px; bottom: 12px; padding: 8px 12px; }
 }
+
+/* ===== 2026-12-11 macOS 深色毛玻璃（Vibrancy）：内页局部样式覆盖 =====
+   说明：动态/折腾/关于/头像页的内联 <style> 仍保留原浅色值，
+   这里用 body 前缀 + 更高优先级统一改成深色分层玻璃，不再改动各页结构。 */
+body .mom-topline, body .bg-meta, body .bg-filter .label { color: rgba(235,235,245,.50); }
+body .mom-topline>span+span::before, body .bg-meta>span+span::before { color: rgba(235,235,245,.24); }
+body .mom-list::before { background: rgba(255,255,255,.10); }
+body .proj-list::before { background: rgba(255,255,255,.10); }
+body .mom-item, body .mom-note, body .proj-item, body .about-card, body .av-card {
+  background: rgba(255,255,255,.045); border-color: rgba(255,255,255,.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 10px 28px rgba(0,0,0,.30);
+}
+body .mom-item::before, body .proj-item::before { background: #2dd4bf; box-shadow: 0 0 0 4px rgba(45,212,191,.16); }
+body .mom-meta, body .proj-meta, body .av-card p { color: rgba(235,235,245,.52); }
+body .mom-meta .tag, body .proj-meta .tag { background: rgba(45,212,191,.14); color: #2dd4bf; }
+body .mom-item h3, body .proj-item h3, body .av-card h3 { color: #f2f3f7; }
+body .mom-item p, body .proj-item p { color: rgba(235,235,245,.66); }
+body .proj-item a, body .av-card code { color: #2dd4bf; }
+body .about-avatar { box-shadow: 0 4px 16px rgba(0,0,0,.42); }
+body .about-name { color: #f2f3f7; }
+body .about-bio { color: rgba(235,235,245,.58); }
+body .about-links a { background: rgba(45,212,191,.14); color: #2dd4bf; }
+body .about-links a:hover { background: rgba(45,212,191,.24); }
+body .fact-list li { border-bottom-color: rgba(255,255,255,.08); color: rgba(235,235,245,.72); }
+body .fact-list .k { color: rgba(235,235,245,.50); }
+body .pill-row span { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.08); color: #2dd4bf; box-shadow: none; }
+body .av-card img { box-shadow: 0 4px 16px rgba(0,0,0,.45); }

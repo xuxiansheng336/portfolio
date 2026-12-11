@@ -7,85 +7,85 @@
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* ===== 追番页专属：Bangumi 同步收藏（沿用全站配色基调） ===== */
-.bg-meta { display:flex; flex-wrap:wrap; align-items:center; gap:0; margin-top:10px; font-size:13px; color:rgba(42,47,58,.55); }
-.bg-meta>span+span::before { content:"·"; color:rgba(42,47,58,.25); padding:0 8px; }
+.bg-meta { display:flex; flex-wrap:wrap; align-items:center; gap:0; margin-top:10px; font-size:13px; color:rgba(235,235,245,.50); }
+.bg-meta>span+span::before { content:"·"; color:rgba(235,235,245,.24); padding:0 8px; }
 
 /* 评分筛选：玻璃胶囊，选中用站点蓝 */
 .bg-filter { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:26px; }
-.bg-filter .label { font-size:13px; color:rgba(42,47,58,.55); margin-right:4px; }
+.bg-filter .label { font-size:13px; color:rgba(235,235,245,.50); margin-right:4px; }
 .bg-pill { display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none;
   min-height:32px; padding:0 14px; border:none; border-radius:999px;
-  font:500 14px/1 "PingFang SC","Microsoft YaHei",sans-serif; color:rgba(42,47,58,.65);
-  background:rgba(255,255,255,.62); box-shadow:inset 0 0 0 1px rgba(42,47,58,.08);
+  font:500 14px/1 "PingFang SC","Microsoft YaHei",sans-serif; color:rgba(235,235,245,.62);
+  background:rgba(255,255,255,.045); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
   transition:background .15s,color .15s,box-shadow .15s; }
-.bg-pill:hover { color:#2a2f3a; box-shadow:inset 0 0 0 1px rgba(42,47,58,.18); }
-.bg-pill.active { background:#6f8dff; color:#fff; box-shadow:0 6px 16px rgba(111,141,255,.4); }
+.bg-pill:hover { color:#f2f3f7; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); }
+.bg-pill.active { background:#0f766e; color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.35); }
 .bg-pill b { font-weight:500; opacity:.6; }
-.bg-pill .star { font-size:12px; color:#6f8dff; }
+.bg-pill .star { font-size:12px; color:#2dd4bf; }
 .bg-pill.active .star { color:#fff; }
 
 /* 状态提示条 */
 .bg-note { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 18px;
-  background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.85); border-radius:14px;
-  box-shadow:0 8px 28px rgba(80,100,180,.10); font-size:14px; color:rgba(42,47,58,.65); }
+  background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); border-radius:14px;
+  box-shadow:0 8px 28px rgba(0,0,0,.35); font-size:14px; color:rgba(235,235,245,.62); }
 .bg-note[hidden] { display:none; }
 
 /* 时间线：左侧彩色圆点 */
 .bg-timeline { position:relative; padding-left:26px; }
 .bg-timeline::before { content:""; position:absolute; left:5px; top:10px; bottom:10px; width:2px;
-  background:linear-gradient(rgba(42,47,58,.12),rgba(42,47,58,.04)); border-radius:1px; }
+  background:linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,.05)); border-radius:1px; }
 .bg-group { position:relative; margin-bottom:26px; }
 .bg-group:last-child { margin-bottom:0; }
 .bg-group::before { content:""; position:absolute; left:-26px; top:26px; width:12px; height:12px; border-radius:50%;
-  background:var(--st-dot,#6f8dff); box-shadow:0 0 0 3px #fff,0 2px 6px rgba(80,100,180,.2); }
-.bg-group[data-state=watching]{--st-dot:#6f8dff;}
-.bg-group[data-state=toWatch]{--st-dot:#9d6fff;}
+  background:var(--st-dot,#2dd4bf); box-shadow:0 0 0 3px #fff,0 2px 6px rgba(0,0,0,.45); }
+.bg-group[data-state=watching]{--st-dot:#2dd4bf;}
+.bg-group[data-state=toWatch]{--st-dot:#2dd4bf;}
 .bg-group[data-state=watched]{--st-dot:#3fa177;}
 .bg-group[data-state=onHold]{--st-dot:#4178ae;}
 .bg-group[data-state=abandoned]{--st-dot:#9aa0ac;}
 .bg-head { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
-.bg-head h2 { font-size:20px; font-weight:700; color:#2a2f3a; }
+.bg-head h2 { font-size:20px; font-weight:700; color:#f2f3f7; }
 .bg-count { margin-left:auto; display:inline-flex; align-items:center; min-height:24px; padding:0 10px; border-radius:999px;
-  font:500 12px/1 "PingFang SC",sans-serif; color:rgba(42,47,58,.55);
-  background:rgba(255,255,255,.7); box-shadow:inset 0 0 0 1px rgba(42,47,58,.08); }
-.bg-empty { font-size:14px; color:rgba(42,47,58,.4); padding:4px 2px; }
+  font:500 12px/1 "PingFang SC",sans-serif; color:rgba(235,235,245,.50);
+  background:rgba(255,255,255,.06); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
+.bg-empty { font-size:14px; color:rgba(235,235,245,.52); padding:4px 2px; }
 
 /* 卡片墙（在看） */
 .bg-cards { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
-.bg-card { border-radius:16px; overflow:hidden; cursor:pointer; background:rgba(255,255,255,.66);
-  border:1px solid rgba(255,255,255,.85); box-shadow:0 2px 10px rgba(80,100,180,.08);
+.bg-card { border-radius:16px; overflow:hidden; cursor:pointer; background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09); box-shadow:0 2px 10px rgba(0,0,0,.30);
   transition:transform .15s,box-shadow .15s; }
-.bg-card:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(80,100,180,.18); }
-.bg-card img { display:block; width:100%; height:106px; object-fit:cover; background:rgba(111,141,255,.12); }
+.bg-card:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(0,0,0,.45); }
+.bg-card img { display:block; width:100%; height:106px; object-fit:cover; background:rgba(45,212,191,.12); }
 .bg-card .ph { width:100%; height:106px; display:flex; align-items:center; justify-content:center;
-  font-size:13px; color:rgba(42,47,58,.4); background:rgba(111,141,255,.12); }
+  font-size:13px; color:rgba(235,235,245,.52); background:rgba(45,212,191,.12); }
 .bg-card .info { padding:11px 13px 6px; }
-.bg-card h3 { margin:0 0 4px; font-size:15px; font-weight:600; color:#2a2f3a;
+.bg-card h3 { margin:0 0 4px; font-size:15px; font-weight:600; color:#f2f3f7;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bg-card .ep { margin:0; font-size:13px; color:rgba(42,47,58,.55); font-variant-numeric:tabular-nums; }
+.bg-card .ep { margin:0; font-size:13px; color:rgba(235,235,245,.50); font-variant-numeric:tabular-nums; }
 .bg-card .rating { display:inline-flex; align-items:center; gap:3px; margin-top:5px; min-height:22px; padding:0 8px;
-  border-radius:999px; font:600 12px/1 "PingFang SC",sans-serif; color:#4a5fd0; background:rgba(111,141,255,.14); }
+  border-radius:999px; font:600 12px/1 "PingFang SC",sans-serif; color:#4a5fd0; background:rgba(45,212,191,.14); }
 .bg-card .rating .star { font-size:11px; }
-.bg-card .bar { height:4px; background:rgba(42,47,58,.08); margin-top:10px; }
-.bg-card .bar div { height:100%; border-radius:2px; background:linear-gradient(90deg,#6f8dff,#9d6fff); transition:width .4s ease; }
+.bg-card .bar { height:4px; background:rgba(255,255,255,.08); margin-top:10px; }
+.bg-card .bar div { height:100%; border-radius:2px; background:linear-gradient(90deg,#2dd4bf,#2dd4bf); transition:width .4s ease; }
 
 /* 文字胶囊（其余状态） */
 .bg-chips { display:flex; flex-wrap:wrap; gap:8px 10px; }
 .bg-chip { display:inline-flex; align-items:center; gap:7px; cursor:pointer; max-width:100%;
   min-height:32px; padding:0 14px; border-radius:999px; font:500 14px/1 "PingFang SC",sans-serif;
-  color:rgba(42,47,58,.65); background:rgba(255,255,255,.62);
-  box-shadow:inset 0 0 0 1px rgba(42,47,58,.08); transition:color .15s,box-shadow .15s; }
-.bg-chip i { width:8px; height:8px; border-radius:50%; flex:none; background:var(--st-dot,#6f8dff); }
-.bg-chip:hover { color:#2a2f3a; box-shadow:inset 0 0 0 1px rgba(42,47,58,.18); }
+  color:rgba(235,235,245,.62); background:rgba(255,255,255,.045);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); transition:color .15s,box-shadow .15s; }
+.bg-chip i { width:8px; height:8px; border-radius:50%; flex:none; background:var(--st-dot,#2dd4bf); }
+.bg-chip:hover { color:#f2f3f7; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); }
 
 /* 悬停预览 */
 #bg-preview { position:fixed; z-index:200; width:172px; pointer-events:none; display:none;
-  background:rgba(255,255,255,.85); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.9);
-  border-radius:16px; box-shadow:0 14px 34px rgba(80,100,180,.2); padding:6px 6px 0; }
-#bg-preview img { display:block; width:158px; height:118px; object-fit:cover; border-radius:12px; background:rgba(111,141,255,.12); }
-#bg-preview .ph { width:158px; height:118px; border-radius:12px; background:rgba(111,141,255,.12);
-  display:flex; align-items:center; justify-content:center; font-size:13px; color:rgba(42,47,58,.4); }
-#bg-preview p { font-size:13px; line-height:1.45; color:rgba(42,47,58,.65); text-align:center; margin:7px 4px 8px; }
+  background:rgba(255,255,255,.08); backdrop-filter:blur(26px) saturate(180%); border:1px solid rgba(255,255,255,.09);
+  border-radius:16px; box-shadow:0 14px 34px rgba(0,0,0,.45); padding:6px 6px 0; }
+#bg-preview img { display:block; width:158px; height:118px; object-fit:cover; border-radius:12px; background:rgba(45,212,191,.12); }
+#bg-preview .ph { width:158px; height:118px; border-radius:12px; background:rgba(45,212,191,.12);
+  display:flex; align-items:center; justify-content:center; font-size:13px; color:rgba(235,235,245,.52); }
+#bg-preview p { font-size:13px; line-height:1.45; color:rgba(235,235,245,.62); text-align:center; margin:7px 4px 8px; }
 
 @media (max-width:600px){
   .bg-timeline { padding-left:22px; }
@@ -113,7 +113,7 @@
 <main>
   <div class="page-hero">
     <h1>追番记录</h1>
-    <p class="sub">数据从 <a href="https://bangumi.tv/user/1307704" target="_blank" rel="noopener" style="color:#5570e8">Bangumi 收藏</a> 自动同步</p>
+    <p class="sub">数据从 <a href="https://bangumi.tv/user/1307704" target="_blank" rel="noopener" style="color:#2dd4bf">Bangumi 收藏</a> 自动同步</p>
     <div class="bg-meta" id="bg-meta"><span>正在加载…</span></div>
   </div>
 
