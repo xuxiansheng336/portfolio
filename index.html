@@ -3,297 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>徐 · 个人作品集</title>
+<title>御城兮黎 · 个人作品集</title>
+<link rel="stylesheet" href="assets/style.css">
 <style>
-  :root {
-    --bg: #fafafa;
-    --surface: #ffffff;
-    --text: #1f2328;
-    --text-muted: #6b7280;
-    --accent: #2563eb;
-    --accent-soft: #dbeafe;
-    --border: #e5e7eb;
-    --radius: 14px;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-  }
-  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-  /* ===== 顶部导航 ===== */
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(250,250,250,.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-  nav {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 60px;
-  }
-  .logo { font-weight: 700; font-size: 18px; }
-  .nav-links { display: flex; gap: 28px; list-style: none; }
-  .nav-links a {
-    color: var(--text-muted); text-decoration: none; font-size: 15px;
-    transition: color .2s;
-  }
-  .nav-links a:hover { color: var(--text); }
-
-  /* ===== 首屏 ===== */
-  .hero {
-    padding: 110px 0 100px;
-    text-align: center;
-  }
-  .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: 1px; }
-  .hero p {
-    margin: 18px auto 36px;
-    font-size: 18px; color: var(--text-muted);
-  }
-  .btn {
-    display: inline-block;
-    padding: 13px 34px;
-    background: var(--accent); color: #fff;
-    border-radius: 999px; text-decoration: none; font-size: 16px;
-    transition: background .2s;
-  }
-  .btn:hover { background: #1e50c0; }
-
-  /* ===== 通用区块 ===== */
-  section { padding: 72px 0; }
-  .section-title {
-    font-size: 26px; font-weight: 700; margin-bottom: 10px;
-  }
-  .section-sub { color: var(--text-muted); margin-bottom: 40px; }
-
-  /* ===== 关于我 ===== */
-  .about-text {
-    max-width: 760px; color: var(--text-muted); font-size: 16px;
-  }
-
-  /* ===== 作品区 ===== */
-  #works .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    transition: transform .2s, box-shadow .2s;
-  }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
-  .thumb {
-    height: 170px;
-    display: flex; align-items: center; justify-content: center;
-    color: rgba(255,255,255,.85); font-size: 14px; letter-spacing: 2px;
-  }
-  .t1 { background: linear-gradient(135deg,#93a7f0,#5b7ce0); }
-  .t2 { background: linear-gradient(135deg,#8fd3b6,#4fae86); }
-  .t3 { background: linear-gradient(135deg,#f0b6a0,#dd7a5c); }
-  .t4 { background: linear-gradient(135deg,#b8a3e8,#7c5cc4); }
-  .t5 { background: linear-gradient(135deg,#a0c8f0,#4c86c4); }
-  .t6 { background: linear-gradient(135deg,#e8d59a,#c9a845); }
-  .card-body { padding: 16px 18px 20px; }
-  .card-body h3 { font-size: 16px; margin-bottom: 6px; }
-  .card-body p { font-size: 14px; color: var(--text-muted); }
-
-  /* ===== 技能区 ===== */
-  .tags { display: flex; flex-wrap: wrap; gap: 12px; }
-  .tag {
-    padding: 9px 20px;
-    background: var(--accent-soft); color: var(--accent);
-    border-radius: 999px; font-size: 15px;
-  }
-
-  /* ===== 联系区 ===== */
-  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .contact-list a { color: var(--accent); text-decoration: none; }
-  .contact-list a:hover { text-decoration: underline; }
-  .contact-label { color: var(--text-muted); margin-right: 8px; }
-
-  /* ===== 页脚 ===== */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 0;
-    text-align: center; color: var(--text-muted); font-size: 14px;
-  }
-
-  /* ===== 响应式 ===== */
-  @media (max-width: 900px) {
-    #works .grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 600px) {
-    .hero { padding: 80px 0 70px; }
-    .hero h1 { font-size: 32px; }
-    .hero p { font-size: 16px; }
-    #works .grid { grid-template-columns: 1fr; }
-    .nav-links { gap: 16px; }
-    .nav-links a { font-size: 13px; }
-  }
+/* ===== 监控面板（2026-12-11 新增）：个人卡 + 动态热力图 ===== */
+.dash-grid { display:grid; grid-template-columns:250px 1fr; gap:28px; align-items:start; }
+.dash-card { text-align:center; }
+.dash-avatar { width:84px; height:84px; border-radius:50%; box-shadow:0 4px 14px rgba(111,141,255,.25); }
+.dash-name { font-size:18px; font-weight:700; margin-top:12px; color:#2a2f3a; }
+.dash-bio { font-size:13px; color:rgba(42,47,58,.6); margin-top:6px; line-height:1.7; }
+.dash-icons { display:flex; justify-content:center; gap:12px; margin-top:14px; }
+.dash-icons a { width:34px; height:34px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:rgba(111,141,255,.12); color:#5570e8; text-decoration:none; font-size:14px; font-weight:700; transition:background .2s; }
+.dash-icons a:hover { background:rgba(111,141,255,.24); }
+.dash-icons svg { width:16px; height:16px; fill:#5570e8; }
+.dash-status { margin-top:14px; font-size:12.5px; color:rgba(42,47,58,.55); display:flex; align-items:center; justify-content:center; gap:7px; }
+.dash-status i { width:8px; height:8px; border-radius:50%; background:#34c98e; box-shadow:0 0 0 3px rgba(52,201,142,.18); }
+.dash-heat { min-width:0; }
+.dash-heat-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px; }
+.dash-heat-title { font-size:14.5px; font-weight:700; color:#2a2f3a; }
+.dash-legend { display:flex; align-items:center; gap:3px; font-size:12px; color:rgba(42,47,58,.5); }
+.hm-scroll { overflow-x:auto; padding-bottom:4px; }
+.hm-months { display:grid; grid-auto-flow:column; grid-auto-columns:12px; font-size:11px; color:rgba(42,47,58,.45); margin-bottom:4px; }
+.hm-months span { white-space:nowrap; }
+.hm-grid { display:grid; grid-template-rows:repeat(7,10px); grid-auto-flow:column; grid-auto-columns:10px; gap:2px; }
+.hm-cell { width:10px; height:10px; border-radius:2.5px; background:rgba(42,47,58,.06); flex:none; }
+.hm-cell.l1 { background:rgba(111,141,255,.35); }
+.hm-cell.l2 { background:rgba(111,141,255,.6); }
+.hm-cell.l3 { background:rgba(111,141,255,.85); }
+.hm-cell.l4 { background:#5570e8; }
+.hm-cell.future { background:transparent; }
+.dash-stats { margin-top:12px; font-size:13px; color:rgba(42,47,58,.6); }
+.dash-stats span+span::before { content:"·"; padding:0 8px; color:rgba(42,47,58,.25); }
+.dash-error { margin-top:12px; padding:12px 16px; background:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.85); border-radius:12px; font-size:13px; color:rgba(42,47,58,.65); }
+.dash-error[hidden] { display:none; }
+@media (max-width:820px){
+  .dash-grid { grid-template-columns:1fr; }
+  .dash-card { padding-bottom:14px; border-bottom:1px dashed rgba(42,47,58,.12); margin-bottom:10px; }
+}
 </style>
 </head>
-<body>
+<body class="page-home">
 
-<header>
-  <div class="container">
-    <nav>
-      <div class="logo">徐</div>
-      <ul class="nav-links">
-        <li><a href="#about">关于</a></li>
-        <li><a href="#works">作品</a></li>
-        <li><a href="#skills">技能</a></li>
-        <li><a href="#contact">联系</a></li>
-      </ul>
-    </nav>
-  </div>
+<header class="site-header">
+  <nav class="nav">
+    <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="anime.html">追番</a></li>
+      <li><a href="notes.html">动态</a></li>
+      <li><a href="projects.html">折腾</a></li>
+      <li><a href="links.html">友链</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main>
-  <!-- 首屏 -->
+  <!-- 首屏大壁纸 -->
   <section class="hero">
-    <div class="container">
-      <h1>徐</h1>
-      <p>机械设计 · 3D 建模 · 工艺优化</p>
-      <a class="btn" href="#works">查看作品</a>
+    <h1>御城兮黎</h1>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#works">查看作品</a>
     </div>
   </section>
 
-  <!-- 关于我 -->
-  <section id="about">
+  <!-- 监控面板 -->
+  <section id="dashboard">
     <div class="container">
-      <h2 class="section-title">关于我</h2>
-      <p class="section-sub">About</p>
-      <p class="about-text">
-        这里是自我介绍的占位文字。可以写：机械设计专业背景，熟练使用 CAD 与 SolidWorks 进行二维制图与三维装配体建模，掌握 Blender 完成产品级渲染与 3D 打印模型制作；曾负责产线工艺文件编制与异常处理，擅长把设计想法落地成可制造的方案。后续替换成真实经历即可。
-      </p>
+      <div class="panel">
+        <div class="dash-grid">
+          <div class="dash-card">
+            <img class="dash-avatar" src="assets/avatar.svg" alt="御城兮黎的头像">
+            <div class="dash-name">御城兮黎</div>
+            <div class="dash-bio">机械设计出身，爱折腾 3D、网页和一切能动手的东西。</div>
+            <div class="dash-icons">
+              <a href="https://github.com/xuxiansheng336" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+              <a href="https://bangumi.tv/user/1307704" target="_blank" rel="noopener" title="Bangumi" aria-label="Bangumi">B</a>
+              <a href="notes.html" title="写动态" aria-label="动态"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>
+            </div>
+            <div class="dash-status"><i></i>当前在线</div>
+          </div>
+          <div class="dash-heat">
+            <div class="dash-heat-head">
+              <span class="dash-heat-title">动态热力图</span>
+              <span class="dash-legend">少 <i class="hm-cell"></i><i class="hm-cell l1"></i><i class="hm-cell l2"></i><i class="hm-cell l3"></i><i class="hm-cell l4"></i> 多</span>
+            </div>
+            <div class="hm-scroll">
+              <div class="hm-months" id="hm-months"></div>
+              <div class="hm-grid" id="hm-grid"></div>
+            </div>
+            <div class="dash-stats" id="dash-stats"></div>
+            <div class="dash-error" id="dash-error" hidden>动态数据读取失败：本地双击打开时浏览器会拦住读取数据文件，属正常；推送上线后即可显示。</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 作品区 -->
-  <section id="works">
-    <div class="container">
+  <div class="container">
+    <!-- 关于 -->
+    <section id="about">
+      <div class="panel">
+        <h2 class="section-title">关于我</h2>
+        <p class="section-sub">About</p>
+        <p class="muted-text">
+          这里是自我介绍的占位文字。可以写：机械设计专业背景，熟练使用 CAD 与 SolidWorks 进行二维制图与三维装配体建模，掌握 Blender 完成产品级渲染与 3D 打印模型制作；曾负责产线工艺文件编制与异常处理，擅长把设计想法落地成可制造的方案。后续替换成真实经历即可。
+        </p>
+      </div>
+    </section>
+
+    <!-- 作品 -->
+    <section id="works">
       <h2 class="section-title">作品</h2>
       <p class="section-sub">Works · 后续替换为项目图片与真实介绍</p>
       <div class="grid">
-        <div class="card">
-          <div class="thumb t1">图片占位</div>
-          <div class="card-body">
-            <h3>机械装配体建模</h3>
-            <p>占位说明：SolidWorks 零部件装配与干涉检查。</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="thumb t2">图片占位</div>
-          <div class="card-body">
-            <h3>产品设计渲染</h3>
-            <p>占位说明：Blender 材质、灯光与产品效果图。</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="thumb t3">图片占位</div>
-          <div class="card-body">
-            <h3>工艺文件编制</h3>
-            <p>占位说明：产线工艺卡与作业指导书整理。</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="thumb t4">图片占位</div>
-          <div class="card-body">
-            <h3>3D 打印衍生品</h3>
-            <p>占位说明：IP 形象建模、切片与光固化打印。</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="thumb t5">图片占位</div>
-          <div class="card-body">
-            <h3>CAD 工程制图</h3>
-            <p>占位说明：二维零件图、尺寸标注与公差配合。</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="thumb t6">图片占位</div>
-          <div class="card-body">
-            <h3>产线异常优化</h3>
-            <p>占位说明：异常分析与工时数据核对改进。</p>
-          </div>
-        </div>
+        <div class="card"><div class="thumb t1">图片占位</div><div class="card-body"><h3>机械装配体建模</h3><p>占位说明：SolidWorks 零部件装配与干涉检查。</p></div></div>
+        <div class="card"><div class="thumb t2">图片占位</div><div class="card-body"><h3>产品设计渲染</h3><p>占位说明：Blender 材质、灯光与产品效果图。</p></div></div>
+        <div class="card"><div class="thumb t3">图片占位</div><div class="card-body"><h3>工艺文件编制</h3><p>占位说明：产线工艺卡与作业指导书整理。</p></div></div>
+        <div class="card"><div class="thumb t4">图片占位</div><div class="card-body"><h3>3D 打印衍生品</h3><p>占位说明：IP 形象建模、切片与光固化打印。</p></div></div>
+        <div class="card"><div class="thumb t5">图片占位</div><div class="card-body"><h3>CAD 工程制图</h3><p>占位说明：二维零件图、尺寸标注与公差配合。</p></div></div>
+        <div class="card"><div class="thumb t6">图片占位</div><div class="card-body"><h3>产线异常优化</h3><p>占位说明：异常分析与工时数据核对改进。</p></div></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 技能区 -->
-  <section id="skills">
-    <div class="container">
-      <h2 class="section-title">技能</h2>
-      <p class="section-sub">Skills</p>
-      <div class="tags">
-        <span class="tag">CAD</span>
-        <span class="tag">SolidWorks</span>
-        <span class="tag">Blender</span>
-        <span class="tag">工艺文件编制</span>
-        <span class="tag">3D 打印</span>
-        <span class="tag">Office</span>
+    <!-- 技能 -->
+    <section id="skills">
+      <div class="panel">
+        <h2 class="section-title">技能</h2>
+        <p class="section-sub">Skills</p>
+        <p class="muted-text">CAD · SolidWorks · Blender · 工艺文件编制 · 3D 打印 · Office</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 联系区 -->
-  <section id="contact">
-    <div class="container">
-      <h2 class="section-title">联系</h2>
-      <p class="section-sub">Contact</p>
-      <ul class="contact-list">
-        <li><span class="contact-label">邮箱：</span><a href="mailto:example@mail.com">example@mail.com（占位，待替换）</a></li>
-        <li><span class="contact-label">GitHub：</span><a href="https://github.com/yourname" target="_blank" rel="noopener">github.com/yourname（占位，待替换）</a></li>
-      </ul>
-    </div>
-  </section>
+    <!-- 联系 -->
+    <section id="contact">
+      <div class="panel">
+        <h2 class="section-title">联系</h2>
+        <p class="section-sub">Contact</p>
+        <p class="muted-text">
+          邮箱：example@mail.com（占位，待替换）<br>
+          GitHub：<a href="https://github.com/xuxiansheng336" target="_blank" rel="noopener">github.com/xuxiansheng336</a>
+        </p>
+      </div>
+    </section>
+  </div>
 </main>
 
-<footer>
-  <div class="container">© 2026 徐 · 个人作品集</div>
-  <div id="site-runtime" style="margin-top:6px">本站已运行 <span id="rt-days">0</span> 天 <span id="rt-hours">0</span> 小时 <span id="rt-mins">0</span> 分 <span id="rt-secs">0</span> 秒</div>
+<!-- 音乐播放器：占位界面，未接真实音频 -->
+<div class="music-player" id="music-player">
+  <button class="mp-btn" id="mp-toggle" aria-label="播放/暂停">▶</button>
+  <div class="mp-info">
+    <div class="mp-title" id="mp-status">待添加音频</div>
+    <div class="mp-progress"><div class="mp-fill"></div></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div>© 2026 御城兮黎 · 个人作品集</div>
+  <div style="margin-top:6px">本站已运行 <span id="rt-days">0</span> 天 <span id="rt-hours">0</span> 小时 <span id="rt-mins">0</span> 分 <span id="rt-secs">0</span> 秒</div>
 </footer>
 
+<script src="assets/site.js"></script>
 <script>
-  // 少量交互：导航锚点平滑滚动（css scroll-behavior 已处理），此处做当前区块高亮占位
-  document.querySelectorAll('.nav-links a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      document.querySelectorAll('.nav-links a').forEach(function (x) {
-        x.style.color = '';
-      });
-      a.style.color = '#2563eb';
-    });
-  });
-  // 网站运行时长（起始：2026-11-27 18:05:26，仓库首次提交时间，东八区）
-  (function () {
-    var start = new Date('2026-11-27T18:05:26+08:00');
-    var elD = document.getElementById('rt-days');
-    var elH = document.getElementById('rt-hours');
-    var elM = document.getElementById('rt-mins');
-    var elS = document.getElementById('rt-secs');
-    if (!elD || !elH || !elM || !elS) return;
-    function tick() {
-      var s = Math.max(0, Math.floor((Date.now() - start.getTime()) / 1000));
-      var d = Math.floor(s / 86400); s %= 86400;
-      var h = Math.floor(s / 3600); s %= 3600;
-      var m = Math.floor(s / 60); s %= 60;
-      elD.textContent = d;
-      elH.textContent = h;
-      elM.textContent = m;
-      elS.textContent = s;
-    }
-    tick();
-    setInterval(tick, 1000);
-  })();
+/* ===== 监控面板：动态热力图（按 moments/ 数据按天统计） ===== */
+(function(){
+'use strict';
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+function fmt(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function addDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
 
+function build(items){
+  var counts = {}, i, key;
+  for(i = 0; i < items.length; i++){
+    key = (items[i].date || '').slice(0, 10);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(key)) counts[key] = (counts[key] || 0) + 1;
+  }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var WEEKS = 53;
+  var weekEnd = addDays(today, 6 - (today.getDay() + 6) % 7);
+  var start = addDays(weekEnd, -(WEEKS - 1) * 7 - 6);
+  var html = '', marks = [{col: 0, month: start.getMonth()}], prevMonth = start.getMonth(), c, r, d, k, n;
+  for(c = 0; c < WEEKS; c++){
+    var colStart = addDays(start, c * 7);
+    if(c > 0 && colStart.getMonth() !== prevMonth){ marks.push({col: c, month: colStart.getMonth()}); prevMonth = colStart.getMonth(); }
+    for(r = 0; r < 7; r++){
+      d = addDays(colStart, r); k = fmt(d);
+      if(d > today){ html += '<i class="hm-cell future"></i>'; continue; }
+      n = counts[k] || 0;
+      html += '<i class="hm-cell' + (n === 0 ? '' : n === 1 ? ' l1' : n === 2 ? ' l2' : n <= 4 ? ' l3' : ' l4') + '" title="' + k + ' · ' + n + ' 条"></i>';
+    }
+  }
+  document.getElementById('hm-grid').innerHTML = html;
+  var ml = '';
+  for(i = 0; i < marks.length; i++){
+    ml += '<span style="grid-column:span ' + ((i + 1 < marks.length ? marks[i + 1].col : WEEKS) - marks[i].col) + '">' + (marks[i].month + 1) + '月</span>';
+  }
+  document.getElementById('hm-months').innerHTML = ml;
+  var total = items.length, year = 0, y = String(today.getFullYear());
+  for(k in counts){ if(k.slice(0, 4) === y) year += counts[k]; }
+  var streak = 0, cur = counts[fmt(today)] ? today : addDays(today, -1);
+  while(counts[fmt(cur)]){ streak++; cur = addDays(cur, -1); }
+  document.getElementById('dash-stats').innerHTML =
+    '<span>动态共 ' + total + ' 条</span><span>今年 ' + year + ' 条</span>' +
+    (streak > 0 ? '<span>连续输出 ' + streak + ' 天</span>' : '<span>今天还没输出</span>');
+}
+
+function load(){
+  fetch('assets/moments.json', {cache: 'no-store'}).then(function(res){
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).then(function(data){
+    if(!data || !Array.isArray(data.items)) throw new Error('bad data');
+    build(data.items);
+  }).catch(function(){
+    document.getElementById('dash-error').hidden = false;
+  });
+}
+load();
+})();
 </script>
 </body>
 </html>

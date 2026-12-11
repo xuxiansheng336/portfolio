@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>动态 · 御城兮黎的个人站</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ===== 动态页专属：时间线（沿用全站配色基调） ===== */
+.mom-topline { display:flex; flex-wrap:wrap; align-items:center; gap:0; margin-bottom:22px; font-size:13px; color:rgba(42,47,58,.55); }
+.mom-topline>span+span::before { content:"·"; color:rgba(42,47,58,.25); padding:0 8px; }
+.mom-list { position:relative; padding-left:30px; max-width:780px; }
+.mom-list::before { content:""; position:absolute; left:6px; top:14px; bottom:14px; width:2px; background:rgba(111,141,255,.22); }
+.mom-item { position:relative; margin-bottom:18px; padding:18px 22px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.85); border-radius:14px; box-shadow:0 6px 20px rgba(80,100,180,.08); backdrop-filter:blur(10px); }
+.mom-item::before { content:""; position:absolute; left:-30px; top:26px; width:12px; height:12px; border-radius:50%; background:#6f8dff; box-shadow:0 0 0 4px rgba(111,141,255,.15); }
+.mom-meta { font-size:12.5px; color:rgba(42,47,58,.5); margin-bottom:6px; }
+.mom-meta .tag { display:inline-block; margin-left:8px; padding:1px 10px; border-radius:999px; background:rgba(111,141,255,.12); color:#5570e8; font-size:12px; font-style:normal; }
+.mom-item h3 { font-size:16.5px; font-weight:700; margin-bottom:6px; color:#2a2f3a; }
+.mom-item p { font-size:14.5px; line-height:1.75; color:rgba(42,47,58,.72); white-space:pre-wrap; overflow-wrap:break-word; }
+.mom-note { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 18px; margin-bottom:22px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.85); border-radius:14px; box-shadow:0 8px 28px rgba(80,100,180,.10); font-size:14px; color:rgba(42,47,58,.65); }
+.mom-note[hidden] { display:none; }
+@media (max-width:600px){
+  .mom-list { padding-left:24px; }
+  .mom-item::before { left:-24px; }
+  .mom-list::before { left:5px; }
+  .mom-item { padding:15px 16px; }
+}
+</style>
+</head>
+<body class="page-notes">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="anime.html">追番</a></li>
+      <li><a href="notes.html">动态</a></li>
+      <li><a href="projects.html">折腾</a></li>
+      <li><a href="links.html">友链</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="page-hero">
+    <h1>动态</h1>
+    <p class="sub">随笔 · 想法 · 记录 —— 在后台写一条，发布后自动更新</p>
+  </div>
+
+  <div class="container">
+    <div class="mom-topline" id="mom-topline"></div>
+    <div class="mom-note" id="mom-note" hidden></div>
+    <div class="mom-list" id="mom-list"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div>© 2026 御城兮黎 · 个人作品集</div>
+  <div style="margin-top:6px">本站已运行 <span id="rt-days">0</span> 天 <span id="rt-hours">0</span> 小时 <span id="rt-mins">0</span> 分 <span id="rt-secs">0</span> 秒</div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+/* ===== 动态时间线：读仓库里的 assets/moments.json
+ * 数据流：后台（/admin/）写动态 → 提交 moments/ 目录下的单条 JSON
+ *   → GitHub Actions 自动合并成 assets/moments.json → Pages 重新部署。 */
+(function(){
+'use strict';
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function render(items, updated){
+  items = items.slice().sort(function(a, b){
+    return (b.date || "") < (a.date || "") ? -1 : 1;
+  });
+  document.getElementById("mom-topline").innerHTML =
+    "<span>共 " + items.length + " 条</span>" +
+    (updated ? "<span>更新于 " + esc(updated) + "（北京时间）</span>" : "");
+  document.getElementById("mom-list").innerHTML = items.map(function(m){
+    return '<div class="mom-item">' +
+      '<div class="mom-meta">' + esc(m.date) +
+        (m.tag ? '<i class="tag">' + esc(m.tag) + '</i>' : "") + '</div>' +
+      (m.title ? '<h3>' + esc(m.title) + '</h3>' : "") +
+      '<p>' + esc(m.body) + '</p></div>';
+  }).join("");
+}
+
+function showNote(html){
+  var el = document.getElementById("mom-note");
+  el.hidden = false; el.innerHTML = html;
+  var btn = document.createElement("button");
+  btn.className = "btn btn-primary"; btn.textContent = "重试";
+  btn.onclick = function(){ el.hidden = true; load(); };
+  el.appendChild(btn);
+}
+
+function load(){
+  fetch("assets/moments.json", {cache:"no-store"}).then(function(res){
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(d){
+    if(!d || !Array.isArray(d.items)) throw new Error("数据格式不对");
+    render(d.items, d.updated || null);
+  }).catch(function(){
+    showNote('动态数据加载失败。本地双击打开时浏览器会拦住读取数据文件，属正常；推送上线后即可正常显示。');
+  });
+}
+load();
+})();
+</script>
+</body>
+</html>

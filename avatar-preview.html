@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>头像候选 · 御城兮黎的个人站</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.av-grid { display:grid; gap:22px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.av-card { padding:22px; text-align:center; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.85); border-radius:16px; box-shadow:0 6px 20px rgba(80,100,180,.08); }
+.av-card img { width:128px; height:128px; border-radius:50%; box-shadow:0 4px 14px rgba(111,141,255,.25); }
+.av-card h3 { font-size:15px; margin:14px 0 4px; color:#2a2f3a; }
+.av-card p { font-size:13px; color:rgba(42,47,58,.6); line-height:1.7; }
+.av-card code { font-size:12px; color:#5570e8; }
+.av-note { margin-top:26px; }
+</style>
+</head>
+<body class="page-home">
+<header class="site-header">
+  <nav class="nav">
+    <a class="logo" href="index.html">御城兮黎</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <div class="page-hero">
+    <h1>头像候选</h1>
+    <p class="sub">站内用的头像出了五个矢量版，挑一个告诉我，我就把它换到全站位置</p>
+  </div>
+  <div class="container">
+    <div class="av-grid">
+      <div class="av-card"><img src="assets/avatar.svg" alt="候选A"><h3>A · 单字款（当前使用）</h3><p>蓝紫渐变底＋白色「御」字<br>文件：assets/avatar.svg</p></div>
+      <div class="av-card"><img src="assets/avatar-b.svg" alt="候选B"><h3>B · 山月款</h3><p>浅底、暖阳、层叠远山，清新风景<br>文件：assets/avatar-b.svg</p></div>
+      <div class="av-card"><img src="assets/avatar-c.svg" alt="候选C"><h3>C · 建模款</h3><p>线框立方体，呼应 3D 建模主题<br>文件：assets/avatar-c.svg</p></div>
+      <div class="av-card"><img src="assets/avatar-d.svg" alt="候选D"><h3>D · 星环款</h3><p>紫蓝渐变＋白色圆环星点，抽象简洁<br>文件：assets/avatar-d.svg</p></div>
+      <div class="av-card"><img src="assets/avatar-e.svg" alt="候选E"><h3>E · 字牌款</h3><p>YXL 缩写＋「兮黎」，名片风<br>文件：assets/avatar-e.svg</p></div>
+    </div>
+    <div class="panel av-note">
+      <h2 class="section-title">怎么换</h2>
+      <p class="section-sub">两种方式</p>
+      <p class="muted-text">
+        ① 直接说「用 B」，我把选中文件复制成 assets/avatar.svg，导航头像、关于页、个人卡就一起换了；想调颜色也行，说个颜色方向即可。<br>
+        ② 想要手绘/AI 图头像的话，用图像生成工具出一张 1:1 的图（建议 512×512 以上 PNG），发我或者自己放进 assets/ 目录，我把站内引用从 SVG 换成你的图。注意站内多处用小尺寸圆形展示，选图时主体尽量居中、留一点边距。
+      </p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div>© 2026 御城兮黎 · 个人作品集</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>折腾 · 御城兮黎的个人站</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ===== 折腾页专属：项目时间线 ===== */
+.proj-list { position: relative; padding-left: 30px; max-width: 800px; }
+.proj-list::before { content:""; position:absolute; left:6px; top:14px; bottom:14px; width:2px; background:rgba(111,141,255,.22); }
+.proj-item { position:relative; margin-bottom:18px; padding:20px 24px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.85); border-radius:14px; box-shadow:0 6px 20px rgba(80,100,180,.08); backdrop-filter:blur(10px); }
+.proj-item::before { content:""; position:absolute; left:-30px; top:28px; width:12px; height:12px; border-radius:50%; background:#6f8dff; box-shadow:0 0 0 4px rgba(111,141,255,.15); }
+.proj-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12.5px; color:rgba(42,47,58,.5); margin-bottom:8px; }
+.proj-meta .tag { padding:1px 10px; border-radius:999px; background:rgba(111,141,255,.12); color:#5570e8; font-size:12px; }
+.proj-item h3 { font-size:16.5px; font-weight:700; margin-bottom:6px; color:#2a2f3a; }
+.proj-item p { font-size:14.5px; line-height:1.75; color:rgba(42,47,58,.72); }
+.proj-item a { color:#5570e8; }
+@media (max-width:600px){
+  .proj-list { padding-left:24px; }
+  .proj-item::before { left:-24px; }
+  .proj-list::before { left:5px; }
+  .proj-item { padding:16px 18px; }
+}
+</style>
+</head>
+<body class="page-home">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="anime.html">追番</a></li>
+      <li><a href="notes.html">动态</a></li>
+      <li><a href="projects.html">折腾</a></li>
+      <li><a href="links.html">友链</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="page-hero">
+    <h1>折腾记录</h1>
+    <p class="sub">做过和正在做的小项目 —— 好玩比有用优先</p>
+  </div>
+
+  <div class="container">
+    <div class="proj-list">
+      <div class="proj-item">
+        <div class="proj-meta">2026-12<span class="tag">进行中</span></div>
+        <h3>个人作品集网站（本站）</h3>
+        <p>GitHub Pages 上纯手写 HTML/CSS/JS 的静态小站：动态页接了 Decap CMS 后台，表单发布自动提交仓库；追番页每天自动同步 Bangumi 收藏；首页带动态热力图监控面板。改造记录都在<a href="notes.html">动态</a>里。</p>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-meta">2026-11<span class="tag">已暂停</span></div>
+        <h3>SolidWorks → Blender → 网页 3D 展示管线</h3>
+        <p>SolidWorks 导 3MF，进 Blender 挂高速钢材质再导出 GLB，用 model-viewer 嵌进网页就能转着看。丝锥 10×1.25 样例全流程只有 310KB，网页展示方案先留作技术储备。</p>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-meta">2026-11<span class="tag">进行中</span></div>
+        <h3>Blender 命令行自动化</h3>
+        <p>写 Python 脚本驱动 Blender 无界面跑建模、材质、渲染：批量处理模型、调材质参数、自动出预览图。金属材质的三版调参教训是——世界光压暗、主光要小要近，不然整体发白。</p>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-meta">2026-12<span class="tag">已完成</span></div>
+        <h3>站点数据自动化</h3>
+        <p>两个 GitHub Actions 工作流：一个每天早上从 Bangumi 拉收藏快照，一个把后台发布的动态合并成页面数据——写内容不用碰代码，仓库自己会动。</p>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-meta">计划中<span class="tag">占位</span></div>
+        <h3>3D 打印与机械作品</h3>
+        <p>IP 形象建模、切片打印、SolidWorks 装配体（含爆炸视图）做成展示条目，等第一批成品出来就补上。</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div>© 2026 御城兮黎 · 个人作品集</div>
+  <div style="margin-top:6px">本站已运行 <span id="rt-days">0</span> 天 <span id="rt-hours">0</span> 小时 <span id="rt-mins">0</span> 分 <span id="rt-secs">0</span> 秒</div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

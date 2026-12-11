@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>追番 · 御城兮黎的个人站</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ===== 追番页专属：Bangumi 同步收藏（沿用全站配色基调） ===== */
+.bg-meta { display:flex; flex-wrap:wrap; align-items:center; gap:0; margin-top:10px; font-size:13px; color:rgba(42,47,58,.55); }
+.bg-meta>span+span::before { content:"·"; color:rgba(42,47,58,.25); padding:0 8px; }
+
+/* 评分筛选：玻璃胶囊，选中用站点蓝 */
+.bg-filter { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:26px; }
+.bg-filter .label { font-size:13px; color:rgba(42,47,58,.55); margin-right:4px; }
+.bg-pill { display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none;
+  min-height:32px; padding:0 14px; border:none; border-radius:999px;
+  font:500 14px/1 "PingFang SC","Microsoft YaHei",sans-serif; color:rgba(42,47,58,.65);
+  background:rgba(255,255,255,.62); box-shadow:inset 0 0 0 1px rgba(42,47,58,.08);
+  transition:background .15s,color .15s,box-shadow .15s; }
+.bg-pill:hover { color:#2a2f3a; box-shadow:inset 0 0 0 1px rgba(42,47,58,.18); }
+.bg-pill.active { background:#6f8dff; color:#fff; box-shadow:0 6px 16px rgba(111,141,255,.4); }
+.bg-pill b { font-weight:500; opacity:.6; }
+.bg-pill .star { font-size:12px; color:#6f8dff; }
+.bg-pill.active .star { color:#fff; }
+
+/* 状态提示条 */
+.bg-note { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 18px;
+  background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.85); border-radius:14px;
+  box-shadow:0 8px 28px rgba(80,100,180,.10); font-size:14px; color:rgba(42,47,58,.65); }
+.bg-note[hidden] { display:none; }
+
+/* 时间线：左侧彩色圆点 */
+.bg-timeline { position:relative; padding-left:26px; }
+.bg-timeline::before { content:""; position:absolute; left:5px; top:10px; bottom:10px; width:2px;
+  background:linear-gradient(rgba(42,47,58,.12),rgba(42,47,58,.04)); border-radius:1px; }
+.bg-group { position:relative; margin-bottom:26px; }
+.bg-group:last-child { margin-bottom:0; }
+.bg-group::before { content:""; position:absolute; left:-26px; top:26px; width:12px; height:12px; border-radius:50%;
+  background:var(--st-dot,#6f8dff); box-shadow:0 0 0 3px #fff,0 2px 6px rgba(80,100,180,.2); }
+.bg-group[data-state=watching]{--st-dot:#6f8dff;}
+.bg-group[data-state=toWatch]{--st-dot:#9d6fff;}
+.bg-group[data-state=watched]{--st-dot:#3fa177;}
+.bg-group[data-state=onHold]{--st-dot:#4178ae;}
+.bg-group[data-state=abandoned]{--st-dot:#9aa0ac;}
+.bg-head { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.bg-head h2 { font-size:20px; font-weight:700; color:#2a2f3a; }
+.bg-count { margin-left:auto; display:inline-flex; align-items:center; min-height:24px; padding:0 10px; border-radius:999px;
+  font:500 12px/1 "PingFang SC",sans-serif; color:rgba(42,47,58,.55);
+  background:rgba(255,255,255,.7); box-shadow:inset 0 0 0 1px rgba(42,47,58,.08); }
+.bg-empty { font-size:14px; color:rgba(42,47,58,.4); padding:4px 2px; }
+
+/* 卡片墙（在看） */
+.bg-cards { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+.bg-card { border-radius:16px; overflow:hidden; cursor:pointer; background:rgba(255,255,255,.66);
+  border:1px solid rgba(255,255,255,.85); box-shadow:0 2px 10px rgba(80,100,180,.08);
+  transition:transform .15s,box-shadow .15s; }
+.bg-card:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(80,100,180,.18); }
+.bg-card img { display:block; width:100%; height:106px; object-fit:cover; background:rgba(111,141,255,.12); }
+.bg-card .ph { width:100%; height:106px; display:flex; align-items:center; justify-content:center;
+  font-size:13px; color:rgba(42,47,58,.4); background:rgba(111,141,255,.12); }
+.bg-card .info { padding:11px 13px 6px; }
+.bg-card h3 { margin:0 0 4px; font-size:15px; font-weight:600; color:#2a2f3a;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bg-card .ep { margin:0; font-size:13px; color:rgba(42,47,58,.55); font-variant-numeric:tabular-nums; }
+.bg-card .rating { display:inline-flex; align-items:center; gap:3px; margin-top:5px; min-height:22px; padding:0 8px;
+  border-radius:999px; font:600 12px/1 "PingFang SC",sans-serif; color:#4a5fd0; background:rgba(111,141,255,.14); }
+.bg-card .rating .star { font-size:11px; }
+.bg-card .bar { height:4px; background:rgba(42,47,58,.08); margin-top:10px; }
+.bg-card .bar div { height:100%; border-radius:2px; background:linear-gradient(90deg,#6f8dff,#9d6fff); transition:width .4s ease; }
+
+/* 文字胶囊（其余状态） */
+.bg-chips { display:flex; flex-wrap:wrap; gap:8px 10px; }
+.bg-chip { display:inline-flex; align-items:center; gap:7px; cursor:pointer; max-width:100%;
+  min-height:32px; padding:0 14px; border-radius:999px; font:500 14px/1 "PingFang SC",sans-serif;
+  color:rgba(42,47,58,.65); background:rgba(255,255,255,.62);
+  box-shadow:inset 0 0 0 1px rgba(42,47,58,.08); transition:color .15s,box-shadow .15s; }
+.bg-chip i { width:8px; height:8px; border-radius:50%; flex:none; background:var(--st-dot,#6f8dff); }
+.bg-chip:hover { color:#2a2f3a; box-shadow:inset 0 0 0 1px rgba(42,47,58,.18); }
+
+/* 悬停预览 */
+#bg-preview { position:fixed; z-index:200; width:172px; pointer-events:none; display:none;
+  background:rgba(255,255,255,.85); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.9);
+  border-radius:16px; box-shadow:0 14px 34px rgba(80,100,180,.2); padding:6px 6px 0; }
+#bg-preview img { display:block; width:158px; height:118px; object-fit:cover; border-radius:12px; background:rgba(111,141,255,.12); }
+#bg-preview .ph { width:158px; height:118px; border-radius:12px; background:rgba(111,141,255,.12);
+  display:flex; align-items:center; justify-content:center; font-size:13px; color:rgba(42,47,58,.4); }
+#bg-preview p { font-size:13px; line-height:1.45; color:rgba(42,47,58,.65); text-align:center; margin:7px 4px 8px; }
+
+@media (max-width:600px){
+  .bg-timeline { padding-left:22px; }
+  .bg-group::before { left:-22px; width:11px; height:11px; }
+  .bg-cards { grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); }
+}
+</style>
+</head>
+<body class="page-anime">
+
+<!-- 加载动画只保留在首页（2026-12-01 用户要求），其余页面直接进入内容 --><header class="site-header">
+  <nav class="nav">
+    <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="anime.html">追番</a></li>
+      <li><a href="notes.html">动态</a></li>
+      <li><a href="projects.html">折腾</a></li>
+      <li><a href="links.html">友链</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="page-hero">
+    <h1>追番记录</h1>
+    <p class="sub">数据从 <a href="https://bangumi.tv/user/1307704" target="_blank" rel="noopener" style="color:#5570e8">Bangumi 收藏</a> 自动同步</p>
+    <div class="bg-meta" id="bg-meta"><span>正在加载…</span></div>
+  </div>
+
+  <div class="container">
+    <div class="bg-filter" id="bg-filter"></div>
+    <div class="bg-note" id="bg-note" hidden></div>
+    <div class="bg-timeline" id="bg-sections"></div>
+  </div>
+</main>
+
+<div id="bg-preview"><div class="slot"></div><p class="cmt"></p></div>
+
+<footer class="site-footer">
+  <div>© 2026 御城兮黎 · 个人作品集</div>
+  <div style="margin-top:6px">本站已运行 <span id="rt-days">0</span> 天 <span id="rt-hours">0</span> 小时 <span id="rt-mins">0</span> 分 <span id="rt-secs">0</span> 秒</div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+/* ===== Bangumi 收藏（用户 1307704，动漫 subject_type=2）—— 静态快照方案
+ * 主路线：读仓库里的 assets/bangumi-collections.json。这个文件由 GitHub Actions
+ *   每天北京时间 08:20 从 api.bgm.tv 拉一次并自动提交（拉取跑在 GitHub 服务器上，
+ *   不受本地网络影响），访客浏览本页时不请求任何第三方接口，稳定且快。
+ * 兜底 1：快照还没生成时，直接连 Bangumi 接口（不行再换公开 CORS 代理）；
+ * 兜底 2：上次成功拉到的本地缓存。
+ * 注意：本地双击打开时，浏览器安全限制会拦住读取本地 JSON 文件，看不到数据
+ *   属正常现象；推送到 GitHub Pages 后一切正常。 */
+(function(){
+'use strict';
+var USER_ID = "1307704";
+var API_URL = "https://api.bgm.tv/v0/users/" + USER_ID + "/collections?subject_type=2&limit=100";
+var ROUTES = [
+  function(u){ return u; },
+  function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); },
+  function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); }
+];
+var DATA_URL = "assets/bangumi-collections.json";
+var CACHE_KEY = "bgm_collections_1307704";
+var CACHE_TTL = 60 * 60 * 1000;
+
+var STATUS = [
+  {type:3, key:"watching",  label:"在看", style:"card"},
+  {type:1, key:"toWatch",   label:"想看", style:"chip"},
+  {type:2, key:"watched",   label:"看过", style:"chip"},
+  {type:4, key:"onHold",    label:"搁置", style:"chip"},
+  {type:5, key:"abandoned", label:"弃坑", style:"chip"}
+];
+var TYPE2KEY = {};
+STATUS.forEach(function(s){ TYPE2KEY[s.type] = s.key; });
+
+var ANIME = [];
+var scoreFilter = "all";
+
+function fetchJSON(url){
+  var i = 0;
+  function attempt(){
+    if(i >= ROUTES.length) return Promise.reject(new Error("所有线路都失败了"));
+    var wrap = ROUTES[i++];
+    return fetch(wrap(url), {cache:"no-store"}).then(function(res){
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).catch(attempt);
+  }
+  return attempt();
+}
+
+/* 主路线：读 Actions 生成的静态快照 */
+function loadStatic(){
+  return fetch(DATA_URL, {cache:"no-store"}).then(function(res){
+    if(!res.ok) throw new Error("快照 HTTP " + res.status);
+    return res.json();
+  }).then(function(d){
+    if(!d || !Array.isArray(d.items)) throw new Error("快照格式不对");
+    return {items:d.items, updated:d.updated || null};
+  });
+}
+
+/* 兜底：快照不可用时直连 Bangumi 接口（不行再换公开代理） */
+function loadLive(){
+  var items = [], offset = 0, total = Infinity;
+  function page(){
+    if(offset >= Math.min(total, 500)) return Promise.resolve();
+    return fetchJSON(API_URL + "&offset=" + offset).then(function(p){
+      if(!p || !Array.isArray(p.data)) throw new Error("返回数据格式不对");
+      total = typeof p.total === "number" ? p.total : offset + p.data.length;
+      p.data.forEach(function(it){
+        var s = it.subject || {};
+        items.push({
+          title: s.name_cn || s.name || ("条目 " + it.subject_id),
+          status: TYPE2KEY[it.type] || "watched",
+          progress: it.ep_status || 0,
+          total: s.eps || 0,
+          score: it.rate || null,
+          cover: (s.images && (s.images.common || s.images.medium || s.images.large)) || "",
+          comment: it.comment || "",
+          url: "https://bgm.tv/subject/" + it.subject_id
+        });
+      });
+      offset += p.data.length;
+      if(p.data.length === 0) return;
+      return page();
+    });
+  }
+  return page().then(function(){
+    localStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(), items:items}));
+    return {items:items, updated:null};
+  });
+}
+
+function loadCollections(){
+  return loadStatic()
+    .catch(function(){ return loadLive(); })
+    .catch(function(){
+      try{
+        var c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if(c && c.items && c.items.length) return {items:c.items, fromCache:true};
+      }catch(e){}
+      throw new Error("静态快照和 Bangumi 接口都不可用");
+    });
+}
+
+function filtered(){
+  if(scoreFilter === "all") return ANIME;
+  return ANIME.filter(function(a){
+    return scoreFilter === "none" ? a.score == null : a.score === scoreFilter;
+  });
+}
+
+function renderMeta(extra){
+  var scored = ANIME.filter(function(a){ return a.score != null; }).length;
+  document.getElementById("bg-meta").innerHTML =
+    "<span>共 " + ANIME.length + " 部</span><span>已评 " + scored + " 部</span>" +
+    (extra || "<span>更新于 " + new Date().toLocaleString("zh-CN",{hour12:false}) + "</span>");
+}
+
+function renderFilter(){
+  var counts = {all:ANIME.length, none:0};
+  ANIME.forEach(function(a){ if(a.score == null) counts.none++; else counts[a.score] = (counts[a.score]||0)+1; });
+  var items = [["all","全部"],["none","未评分"],[10,"10分"],[9,"9分"],[8,"8分"],[7,"7分"],[6,"6分"]];
+  document.getElementById("bg-filter").innerHTML =
+    '<span class="label">评分</span>' + items.map(function(pair){
+      var v = pair[0], t = pair[1], n = counts[v] || 0;
+      if(n === 0 && v !== "all" && v !== "none") return "";
+      var star = (t !== "全部" && t !== "未评分") ? '<i class="star">★</i>' : "";
+      return '<button type="button" class="bg-pill' + (scoreFilter === v ? " active" : "") + '" data-v="' + v + '">' + star + t + ' <b>' + n + '</b></button>';
+    }).join("");
+  document.querySelectorAll(".bg-pill").forEach(function(el){
+    el.onclick = function(){ scoreFilter = el.dataset.v; renderSections(); renderFilter(); };
+  });
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+
+function cardHTML(a){
+  var pct = a.total ? Math.min(100, Math.round(a.progress/a.total*100)) : 0;
+  var cover = a.cover ? '<img src="' + esc(a.cover) + '" loading="lazy" alt="">'
+                      : '<div class="ph">' + esc(a.title.slice(0,4)) + '</div>';
+  return '<div class="bg-card" data-title="' + esc(a.title) + '">' + cover +
+    '<div class="info"><h3>' + esc(a.title) + '</h3>' +
+    '<p class="ep">' + (a.total ? a.progress + " / " + a.total : "看过 " + a.progress + " 话") + '</p>' +
+    (a.score != null ? '<div class="rating"><span class="star">★</span> ' + a.score + '</div>' : "") +
+    '</div><div class="bar"><div style="width:' + pct + '%"></div></div></div>';
+}
+
+function chipHTML(a){
+  return '<span class="bg-chip" data-title="' + esc(a.title) + '"><i></i>' + esc(a.title) + '</span>';
+}
+
+function renderSections(){
+  var data = filtered();
+  document.getElementById("bg-sections").innerHTML = STATUS.map(function(cfg){
+    var list = data.filter(function(a){ return a.status === cfg.key; });
+    var body = list.length === 0
+      ? '<div class="bg-empty">这个状态下没有条目</div>'
+      : '<div class="' + (cfg.style === "card" ? "bg-cards" : "bg-chips") + '">' +
+        list.map(cfg.style === "card" ? cardHTML : chipHTML).join("") + '</div>';
+    return '<section class="bg-group" data-state="' + cfg.key + '">' +
+      '<div class="bg-head"><h2>' + cfg.label + '</h2><span class="bg-count">' + list.length + ' 部</span></div>' +
+      body + '</section>';
+  }).join("");
+}
+
+function showNote(html){
+  var el = document.getElementById("bg-note");
+  el.hidden = false; el.innerHTML = html;
+}
+function hideNote(){ document.getElementById("bg-note").hidden = true; }
+
+function boot(){
+  ANIME = []; scoreFilter = "all";
+  renderMeta(); renderFilter();
+  showNote('正在读取收藏数据…');
+  loadCollections().then(function(r){
+    ANIME = r.items;
+    renderFilter(); renderSections();
+    renderMeta(r.fromCache ? '<span>展示的是上次缓存的数据</span>'
+      : r.updated ? '<span>数据快照：' + r.updated + '（北京时间）</span>' : undefined);
+    hideNote();
+  }).catch(function(e){
+    renderMeta('<span>加载失败</span>');
+    document.getElementById("bg-sections").innerHTML = "";
+    showNote('收藏数据加载失败：' + (e && e.message ? e.message : "网络错误") +
+      '。本地双击打开时浏览器会拦住读取快照文件，属正常；推送到 GitHub Pages 后，页面读的是 Actions 每天生成的静态 JSON，不再依赖你这边的网络。');
+    var btn = document.createElement("button");
+    btn.className = "btn btn-primary"; btn.textContent = "重试";
+    btn.onclick = function(){ hideNote(); boot(); };
+    document.getElementById("bg-note").appendChild(btn);
+  });
+}
+boot();
+
+/* 悬停预览：封面 + 一句话备注 */
+var pv = document.getElementById("bg-preview");
+document.addEventListener("mousemove", function(e){
+  var t = e.target.closest ? e.target.closest("[data-title]") : null;
+  if(!t){ pv.style.display = "none"; return; }
+  var a = null;
+  for(var i = 0; i < ANIME.length; i++){ if(ANIME[i].title === t.dataset.title){ a = ANIME[i]; break; } }
+  if(!a){ pv.style.display = "none"; return; }
+  pv.querySelector(".slot").innerHTML = a.cover
+    ? '<img src="' + esc(a.cover) + '" alt="">'
+    : '<div class="ph">' + esc(a.title.slice(0,4)) + '</div>';
+  pv.querySelector(".cmt").textContent = a.comment || a.title;
+  pv.style.display = "block";
+  var r = pv.getBoundingClientRect();
+  pv.style.left = Math.min(e.clientX + 16, innerWidth - r.width - 10) + "px";
+  pv.style.top = Math.min(e.clientY + 16, innerHeight - r.height - 10) + "px";
+});
+})();
+</script>
+</body>
+</html>

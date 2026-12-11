@@ -1,0 +1,32 @@
+name: build-moments
+
+# 动态内容在后台发布（Decap 直接提交 moments/ 目录下的单条 JSON）后，
+# 自动把它们按日期倒序合并成 assets/moments.json 供动态页读取，并提交触发重新部署。
+on:
+  push:
+    paths:
+      - "moments/**"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 合并动态数据
+        run: python scripts/build_moments.py
+
+      - name: 有变化才提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/moments.json
+          git diff --cached --quiet || (git commit -m "chore: rebuild moments data" && git push)

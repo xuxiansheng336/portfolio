@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内容后台 · 御城兮黎</title>
+</head>
+<body style="background:#f4f6fa;margin:0">
+<!-- Decap CMS（原 Netlify CMS）：脚本源依次尝试国内可用的镜像，全部失败给提示 -->
+<script>
+(function(){
+  var urls = [
+    "https://cdn.jsdmirror.com/npm/decap-cms@3/dist/decap-cms.js",
+    "https://cdn.jsdelivr.net/npm/decap-cms@3/dist/decap-cms.js",
+    "https://unpkg.com/decap-cms@3/dist/decap-cms.js"
+  ];
+  var i = 0;
+  function load(){
+    if(i >= urls.length){
+      document.body.innerHTML = '<p style="padding:120px 24px;text-align:center;font:15px/1.8 sans-serif;color:#2a2f3a">后台脚本加载失败：可能是当前网络访问不了代码源，请换个网络或稍后刷新重试。</p>';
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = urls[i++];
+    s.onerror = load;
+    document.body.appendChild(s);
+  }
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于 · 御城兮黎的个人站</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ===== 关于页专属 ===== */
+.about-card {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  padding: 26px 30px; margin-bottom: 26px;
+  background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85);
+  border-radius: 18px; box-shadow: 0 8px 28px rgba(80,100,180,.10); backdrop-filter: blur(10px);
+}
+.about-avatar { width: 92px; height: 92px; border-radius: 50%; box-shadow: 0 4px 14px rgba(111,141,255,.25); }
+.about-name { font-size: 22px; font-weight: 700; color: #2a2f3a; }
+.about-bio { font-size: 14px; color: rgba(42,47,58,.6); margin-top: 4px; }
+.about-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.about-links a {
+  display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 13px;
+  background: rgba(111,141,255,.12); color: #5570e8; text-decoration: none;
+  transition: background .2s;
+}
+.about-links a:hover { background: rgba(111,141,255,.22); }
+.fact-list { list-style: none; }
+.fact-list li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed rgba(42,47,58,.14); font-size: 14.5px; color: rgba(42,47,58,.75); }
+.fact-list li:last-child { border-bottom: none; }
+.fact-list .k { flex: none; width: 88px; color: rgba(42,47,58,.45); font-size: 13px; padding-top: 1px; }
+.pill-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill-row span { padding: 5px 16px; border-radius: 999px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); font-size: 13.5px; color: #5570e8; box-shadow: 0 3px 10px rgba(80,100,180,.07); }
+@media (max-width:600px){ .about-card { padding: 20px; gap: 16px; } .about-avatar { width: 72px; height: 72px; } }
+</style>
+</head>
+<body class="page-home">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="anime.html">追番</a></li>
+      <li><a href="notes.html">动态</a></li>
+      <li><a href="projects.html">折腾</a></li>
+      <li><a href="links.html">友链</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="page-hero">
+    <h1>关于</h1>
+    <p class="sub">一点自我介绍</p>
+  </div>
+
+  <div class="container">
+    <section>
+      <div class="about-card">
+        <img class="about-avatar" src="assets/avatar.svg" alt="御城兮黎的头像">
+        <div>
+          <div class="about-name">御城兮黎</div>
+          <div class="about-bio">机械设计出身，爱折腾 3D、网页和一切能动手的东西。</div>
+          <div class="about-links">
+            <a href="https://github.com/xuxiansheng336" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://bangumi.tv/user/1307704" target="_blank" rel="noopener">Bangumi</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="section-title">简介</h2>
+        <p class="section-sub">About me</p>
+        <p class="muted-text">
+          机械设计专业背景：CAD 与 SolidWorks 二维制图与三维装配建模，Blender 做产品渲染和 3D 打印模型，也整理过产线工艺文件、跟过现场异常处理。比起坐在工位上画图，更喜欢把一套流程从头到尾跑通——比如把 SolidWorks 的模型一路导进 Blender 再搬上网页转着看。
+          现在的兴趣是把工具串起来：网页手搓、Blender 命令行自动化、AI 辅助建模，站点就是这些折腾的展览柜。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel">
+        <h2 class="section-title">技能</h2>
+        <p class="section-sub">Skills</p>
+        <div class="pill-row">
+          <span>CAD</span><span>SolidWorks</span><span>Blender</span><span>3D 打印</span><span>工艺文件</span><span>HTML / CSS / JS</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel">
+        <h2 class="section-title">闲下来的话</h2>
+        <p class="section-sub">Interests</p>
+        <ul class="fact-list">
+          <li><span class="k">手工</span>喜欢动手改造小物件，坏掉的东西先想想能不能修</li>
+          <li><span class="k">桌游</span>约朋友开一局是周末保留节目</li>
+          <li><span class="k">追番</span>收藏同步在<a href="anime.html">追番页</a>，Bangumi 数据自动更新</li>
+          <li><span class="k">折腾</span>关注 AI 工具链，最近在捣鼓 Blender 自动化（见<a href="projects.html">折腾记录</a>）</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel">
+        <h2 class="section-title">联系</h2>
+        <p class="section-sub">Contact</p>
+        <ul class="fact-list">
+          <li><span class="k">GitHub</span><a href="https://github.com/xuxiansheng336" target="_blank" rel="noopener">github.com/xuxiansheng336</a></li>
+          <li><span class="k">Bangumi</span><a href="https://bangumi.tv/user/1307704" target="_blank" rel="noopener">bangumi.tv/user/1307704</a></li>
+          <li><span class="k">邮箱</span>example@mail.com（占位，待替换）</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div>© 2026 御城兮黎 · 个人作品集</div>
+  <div style="margin-top:6px">本站已运行 <span id="rt-days">0</span> 天 <span id="rt-hours">0</span> 小时 <span id="rt-mins">0</span> 分 <span id="rt-secs">0</span> 秒</div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

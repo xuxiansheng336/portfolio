@@ -1,0 +1,6 @@
+{
+  "date": "2026-11-30",
+  "tag": "折腾记录",
+  "title": "GLB 网页 3D 展示跑通了",
+  "body": "SolidWorks 导 3MF，进 Blender 挂材质再导出 GLB，用 model-viewer 嵌进网页就能转着看。丝锥 10×1.25 全流程 310KB，网页展示方案先留作储备。"
+}

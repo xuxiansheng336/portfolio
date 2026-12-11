@@ -1,0 +1,236 @@
+/* ===== 徐 · 个人作品集 · 全站样式（2026-12-11 简化版） =====
+   全站统一：简单清新的浅色渐变背景，无壁纸图、无角色剪影；
+   内容用半透明浅色玻璃面板浮在背景上。 */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: #2a2f3a;
+  line-height: 1.7;
+  min-height: 100vh;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+a { color: #5570e8; }
+.muted-text { color: rgba(42,47,58,.72); max-width: 760px; }
+
+/* ===== 全站背景（统一浅色渐变） ===== */
+body.page-home {
+  /* 2026-12-11 改版：首页换成简单清新的浅色渐变，去掉光斑装饰 */
+  background: linear-gradient(180deg, #eef6fb 0%, #e8f2ee 55%, #f7f4ea 100%);
+}
+body.page-anime,
+body.page-notes,
+body.page-links,
+body.page-model {
+  /* 2026-12-11 改版：全站统一为与首页相同的简单浅色渐变 */
+  background: linear-gradient(180deg, #eef6fb 0%, #e8f2ee 55%, #f7f4ea 100%);
+}
+/* 星点纹理：内联 SVG，仅几百字节 */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: .45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Ccircle cx='24' cy='36' r='1' fill='%237ca0ff' opacity='.5'/%3E%3Ccircle cx='130' cy='90' r='.8' fill='%237ca0ff' opacity='.35'/%3E%3Ccircle cx='210' cy='30' r='1.2' fill='%237ca0ff' opacity='.45'/%3E%3Ccircle cx='70' cy='150' r='.7' fill='%237ca0ff' opacity='.3'/%3E%3Ccircle cx='180' cy='200' r='1' fill='%237ca0ff' opacity='.4'/%3E%3Ccircle cx='40' cy='220' r='.8' fill='%237ca0ff' opacity='.35'/%3E%3Ccircle cx='240' cy='130' r='.7' fill='%237ca0ff' opacity='.3'/%3E%3C/svg%3E");
+}
+
+/* 2026-12-11 改版：各页角落的角色剪影已全部移除 */
+main, .site-header, .site-footer { position: relative; z-index: 1; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+section { padding: 44px 0; }
+
+/* ===== 顶部导航：下拉浏览自动隐藏（site.js 控制） ===== */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  transition: transform .35s ease;
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(42,47,58,.08);
+}
+.site-header.nav-hidden { transform: translateY(-110%); }
+.nav {
+  max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-weight: 800; font-size: 20px; color: #2a2f3a; text-decoration: none; letter-spacing: 2px; display: inline-flex; align-items: center; }
+.logo-avatar { width: 28px; height: 28px; border-radius: 50%; margin-right: 9px; box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 2px 8px rgba(111,141,255,.30); }
+.nav-links { display: flex; gap: 26px; list-style: none; }
+.nav-links a {
+  color: rgba(42,47,58,.65); text-decoration: none; font-size: 15px;
+  padding: 4px 2px 6px; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+}
+.nav-links a:hover { color: #2a2f3a; }
+.nav-links a.active { color: #2a2f3a; border-bottom-color: #6f8dff; }
+
+/* ===== 首页大壁纸首屏 ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 90px 24px 60px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 800; letter-spacing: 6px; color: #2a2f3a;
+  text-shadow: 0 2px 18px rgba(124,160,255,.25);
+}
+.hero .sub { margin: 16px 0 42px; color: rgba(42,47,58,.65); font-size: 18px; letter-spacing: 2px; }
+.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 12px 32px; border-radius: 999px;
+  text-decoration: none; font-size: 15px; transition: transform .2s, box-shadow .2s, background .2s;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #6f8dff, #9d6fff); color: #fff;
+  box-shadow: 0 8px 24px rgba(111,141,255,.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(111,141,255,.45); }
+.btn-ghost { border-color: rgba(42,47,58,.3); color: #2a2f3a; }
+.btn-ghost:hover { background: rgba(255,255,255,.55); }
+
+/* ===== 内页顶部（2026-12-11 重排：与正文同宽对齐、层级收敛） ===== */
+.page-hero {
+  max-width: 1080px; margin: 0 auto;
+  padding: 104px 24px 6px;
+}
+.container .page-hero { padding-inline: 0; } /* 3D 页 main 自带 container，避免双重留白 */
+.page-hero h1 { font-size: clamp(26px, 4vw, 32px); font-weight: 700; letter-spacing: 2px; color: #2a2f3a; }
+.page-hero .sub { color: rgba(42,47,58,.55); font-size: 14px; letter-spacing: .5px; line-height: 1.7; margin-top: 8px; }
+
+/* ===== 玻璃面板与区块 ===== */
+.panel {
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 18px; padding: clamp(22px, 3.5vw, 30px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 28px rgba(80,100,180,.10);
+}
+.section-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; color: #2a2f3a; }
+.section-sub { color: rgba(42,47,58,.55); margin-bottom: 26px; font-size: 13px; letter-spacing: .5px; }
+
+/* ===== 卡片网格（作品 / 友链等） ===== */
+.grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.card {
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 16px; overflow: hidden;
+  backdrop-filter: blur(8px);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.card:hover { transform: translateY(-4px); background: rgba(255,255,255,.82); box-shadow: 0 12px 28px rgba(80,100,180,.18); }
+.thumb {
+  height: 150px; display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.9); font-size: 13px; letter-spacing: 3px;
+}
+.t1 { background: linear-gradient(135deg,#7d92e8,#4f6ed6); }
+.t2 { background: linear-gradient(135deg,#79c9a8,#3fa177); }
+.t3 { background: linear-gradient(135deg,#e8a48c,#d06a4c); }
+.t4 { background: linear-gradient(135deg,#a893dd,#6f4db3); }
+.t5 { background: linear-gradient(135deg,#8db8e0,#4178ae); }
+.t6 { background: linear-gradient(135deg,#dfc68e,#b9953a); }
+.card-body { padding: 16px 18px 20px; }
+.card-body h3 { font-size: 16px; margin-bottom: 6px; color: #2a2f3a; }
+.card-body p { font-size: 14px; color: rgba(42,47,58,.6); }
+
+/* ===== 追番页 ===== */
+.anime-item { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px dashed rgba(42,47,58,.16); }
+.anime-item:last-child { border-bottom: none; }
+.anime-cover {
+  width: 56px; height: 56px; border-radius: 12px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; font-size: 20px;
+}
+.ac1 { background: linear-gradient(135deg,#6f8dff,#9d6fff); }
+.ac2 { background: linear-gradient(135deg,#ff8fa8,#ff6f6f); }
+.ac3 { background: linear-gradient(135deg,#63d0b4,#2f9d8a); }
+.ac4 { background: linear-gradient(135deg,#e8c06a,#d18a3a); }
+.anime-info { flex: 1; }
+.anime-info h3 { font-size: 16px; margin-bottom: 4px; color: #2a2f3a; }
+.anime-info .desc { font-size: 13px; color: rgba(42,47,58,.6); margin-bottom: 8px; }
+.progress-bar { height: 6px; border-radius: 3px; background: rgba(42,47,58,.08); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg,#ff9db0,#ffd39d); }
+.progress-text { font-size: 12px; color: rgba(42,47,58,.5); margin-top: 4px; }
+.rating { color: #e8a23a; letter-spacing: 2px; font-size: 14px; }
+
+/* ===== 文字记录页 ===== */
+.note-card { padding: 22px 0; border-bottom: 1px dashed rgba(42,47,58,.16); }
+.note-card:last-child { border-bottom: none; }
+.note-meta { font-size: 13px; color: rgba(42,47,58,.5); margin-bottom: 6px; }
+.note-card h3 { font-size: 17px; margin-bottom: 8px; color: #2a2f3a; }
+.note-card p { font-size: 14px; color: rgba(42,47,58,.65); }
+
+/* ===== 友链页 ===== */
+.friend-card {
+  display: flex; align-items: center; gap: 16px; padding: 20px;
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.85); border-radius: 16px;
+  backdrop-filter: blur(8px); text-decoration: none; color: #2a2f3a;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+.friend-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.82); box-shadow: 0 10px 26px rgba(80,100,180,.16); }
+.avatar {
+  width: 52px; height: 52px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; color: #fff;
+}
+.av1 { background: linear-gradient(135deg,#6f8dff,#9d6fff); }
+.av2 { background: linear-gradient(135deg,#ff8fa8,#ff6f6f); }
+.av3 { background: linear-gradient(135deg,#63d0b4,#2f9d8a); }
+.av4 { background: linear-gradient(135deg,#8db8e0,#4178ae); }
+.friend-info h3 { font-size: 16px; color: #2a2f3a; }
+.friend-info p { font-size: 13px; color: rgba(42,47,58,.6); }
+
+
+/* ===== 音乐播放器（首页，占位无真实音频） ===== */
+.music-player {
+  position: fixed; right: 20px; bottom: 20px; z-index: 90;
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(42,47,58,.10); border-radius: 999px;
+  backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(80,100,180,.18);
+}
+.mp-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+  background: linear-gradient(135deg,#6f8dff,#9d6fff); color: #fff;
+  font-size: 13px; display: flex; align-items: center; justify-content: center;
+}
+.mp-info { display: flex; flex-direction: column; }
+.mp-title { font-size: 13px; color: #2a2f3a; }
+.mp-progress { width: 110px; height: 4px; background: rgba(42,47,58,.10); border-radius: 2px; overflow: hidden; margin-top: 5px; }
+.mp-fill { width: 0%; height: 100%; background: linear-gradient(90deg,#6f8dff,#9d6fff); }
+.music-player.playing .mp-fill { animation: mp-anim 180s linear forwards; }
+@keyframes mp-anim { from { width: 0%; } to { width: 100%; } }
+
+/* ===== 加载动画：刀剑神域潜行装置风格（仅首页保留） ===== */
+/* SAO 加载动画样式已于 2026-12-11 移除；site.js 里的对应脚本找不到元素会自动跳过，不影响功能 */
+
+/* ===== 页脚 ===== */
+.site-footer {
+  margin-top: 48px; padding: 26px 0 30px; text-align: center;
+  color: rgba(42,47,58,.6); font-size: 13px;
+  background: rgba(255,255,255,.55);
+  border-top: 1px solid rgba(42,47,58,.08);
+  backdrop-filter: blur(8px);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .page-hero { padding-top: 88px; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 40px; letter-spacing: 4px; }
+  .page-hero { padding: 76px 18px 4px; }
+  .page-hero h1 { letter-spacing: 1px; }
+  .section-title { font-size: 20px; }
+  .hero .sub { font-size: 15px; }
+  .grid { grid-template-columns: 1fr; }
+  .nav { padding: 0 12px; }
+  .logo { font-size: 16px; letter-spacing: 1px; }
+  .logo-avatar { width: 22px; height: 22px; margin-right: 5px; }
+  .nav-links { gap: 9px; }
+  .nav-links a { font-size: 12px; }
+  .panel { padding: 22px; }
+  .music-player { right: 12px; bottom: 12px; padding: 8px 12px; }
+}

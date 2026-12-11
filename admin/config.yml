@@ -1,0 +1,58 @@
+# Decap CMS 后台配置
+# 登录方式：GitHub PKCE 授权（不需要自建授权服务器、不需要 client secret），
+# 使用前需完成一次性准备：
+#   1. 到 GitHub「Settings → Developer settings → OAuth Apps → New OAuth App」建一个应用；
+#   2. Homepage URL 填 https://xuxiansheng336.github.io/portfolio/
+#      Authorization callback URL 填 https://xuxiansheng336.github.io/portfolio/
+#      （再添加一条 https://xuxiansheng336.github.io/portfolio/admin/ 也行，
+#       一个应用可以填多个回调地址）
+#   3. 创建后把生成的 Client ID 复制，替换下面 app_id 一行的占位文字。
+# 注意：不要把 Client Secret 填进这个文件——PKCE 方式用不到它，
+#       这个文件会随仓库公开，任何密钥都不能提交进来。
+backend:
+  name: github
+  repo: xuxiansheng336/portfolio
+  branch: main
+  auth_type: pkce
+  base_url: https://github.com
+  app_id: 把GitHub_OAuth_App的Client_ID填在这里
+
+site_url: https://xuxiansheng336.github.io/portfolio/
+media_folder: "assets/uploads"
+public_path: "/portfolio/assets/uploads"
+
+# 动态：每写一条，后台就在 moments/ 目录生成一个 JSON 文件提交到仓库，
+# 随后 Actions 自动合并成 assets/moments.json，动态页即可看到。
+collections:
+  - name: "moments"
+    label: "动态"
+    label_singular: "动态"
+    folder: "moments"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    format: "json"
+    extension: "json"
+    editor:
+      preview: false
+    fields:
+      - label: "日期"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD HH:mm"
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm"
+      - label: "标题"
+        name: "title"
+        widget: "string"
+        required: false
+        hint: "一句话小标题，可不填"
+      - label: "分类标签"
+        name: "tag"
+        widget: "string"
+        required: false
+        default: "随想"
+        hint: "显示在日期旁边的小胶囊，如：随想 / 折腾记录 / 网站想法"
+      - label: "正文"
+        name: "body"
+        widget: "text"
+        hint: "想写什么写什么，换行会保留"
