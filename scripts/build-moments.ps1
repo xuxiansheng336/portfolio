@@ -32,7 +32,13 @@ foreach ($f in Get-ChildItem -Path $src -Filter *.json | Sort-Object Name) {
     title = [string]$d.title
     body  = [string]$d.body
   }
-  if ($media.Count -gt 0) { $item['images'] = @($media) }
+  if ($media.Count -gt 0) {
+    # CMS 写出的 /assets/uploads/x.jpg 是域名根路径，项目页会 404，统一改成相对路径
+    $item['images'] = @($media | ForEach-Object {
+      $u = ([string]$_).Trim().Replace('\', '/')
+      if ($u -match '^https?://') { $u } else { $u = $u -replace '^/+', ''; $u -replace '^portfolio/', '' }
+    })
+  }
   [void]$items.Add([pscustomobject]$item)
 }
 if ($errors.Count -gt 0) {

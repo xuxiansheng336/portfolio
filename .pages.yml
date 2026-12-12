@@ -1,17 +1,29 @@
+# Pages CMS 配置（https://pagescms.org）：这个文件决定后台能编辑什么、图片传到哪。
+# media 就是「媒体库」：上传的文件存到仓库 assets/uploads，写到内容里的地址以 /assets/uploads 开头。
+# 只配一个媒体库时，所有 image / file 字段默认都用它，不需要在字段里再指定。
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
 content:
   - name: moments
-    label: Moments
+    label: 动态
     type: collection
     path: moments
     filename: "{date}-{primary}.json"
     fields:
       - name: date
+        label: 日期
         type: date
       - name: tag
+        label: 标签
         type: string
       - name: title
+        label: 标题
         type: string
       - name: body
-        type: rich-text
+        label: 正文
+        type: "rich-text"
       - name: image
+        label: 配图（可选）
         type: image

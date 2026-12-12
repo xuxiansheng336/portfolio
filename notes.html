@@ -101,11 +101,19 @@ function esc(s){
   });
 }
 
+function normSrc(src){
+  var u = String(src == null ? "" : src).trim().replace(/\\/g, "/");
+  if(/^https?:\/\//i.test(u)) return u;
+  u = u.replace(/^\/+/, "");
+  if(u.indexOf("portfolio/") === 0) u = u.slice("portfolio/".length);
+  return u;
+}
+
 function mediaHtml(item){
   var list = Array.isArray(item.images) ? item.images.filter(function(s){ return s && String(s).trim(); }) : [];
   if(!list.length) return "";
   var cells = list.map(function(src){
-    var url = esc(String(src).trim());
+    var url = esc(normSrc(src));
     return '<a class="mom-media" href="' + url + '" target="_blank" rel="noopener noreferrer">' +
       '<img src="' + url + '" alt="" loading="lazy"></a>';
   }).join("");

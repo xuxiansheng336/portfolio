@@ -24,6 +24,22 @@ OUT_JSON = ROOT / "assets" / "moments.json"
 OUT_JS = ROOT / "assets" / "moments.js"
 
 
+def norm_path(url):
+    """把 CMS 写出的 /assets/uploads/x.jpg 规整成相对路径。
+
+    本站是 GitHub Pages 项目页（域名下还有 /portfolio/ 前缀），
+    绝对路径 /assets/... 会指到域名根目录而 404，必须存相对路径。
+    """
+    url = str(url).strip().replace("\\", "/")
+    if url.lower().startswith(("http://", "https://")):
+        return url
+    while url.startswith("/"):
+        url = url[1:]
+    if url.startswith("portfolio/"):
+        url = url[len("portfolio/"):]
+    return url
+
+
 def norm_media(value):
     if isinstance(value, str):
         value = value.strip()
@@ -53,7 +69,10 @@ def main():
             "title": str(data.get("title") or "").strip(),
             "body": str(data.get("body") or ""),
         }
-        media = norm_media(data.get("image")) + norm_media(data.get("images"))
+        media = [
+            norm_path(u)
+            for u in norm_media(data.get("image")) + norm_media(data.get("images"))
+        ]
         if media:
             item["images"] = media
         items.append(item)
