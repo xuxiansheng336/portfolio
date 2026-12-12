@@ -13,7 +13,7 @@ window.FRIENDS = [
 
 /* 本站信息：站点名 / 描述 / 链接 / 头像链接（都是站上真实的地址） */
 window.SITE_INFO = {
-  name: "御城兮黎 · 个人作品集",
+  name: "御城兮黎 · 博客",
   desc: "机械设计出身，爱折腾 3D、网页和一切能动手的东西。",
   url: "https://xuxiansheng336.github.io/portfolio/",
   avatar: "https://xuxiansheng336.github.io/portfolio/assets/avatar.svg",
