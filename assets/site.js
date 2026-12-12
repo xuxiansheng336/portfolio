@@ -1,5 +1,5 @@
 /* 徐 · 个人博客 · 全站脚本（改版 2026-12-01）
-   加载动画 / 导航自动隐藏 / 当前页高亮 / 音乐播放器占位 / 运行计时器 */
+   加载动画 / 导航自动隐藏 / 当前页高亮 / 运行计时器 */
 (function () {
   'use strict';
 
@@ -40,18 +40,6 @@
   document.querySelectorAll('.nav-links a').forEach(function (a) {
     if (a.getAttribute('href') === here) a.classList.add('active');
   });
-
-  /* ---- 音乐播放器（占位：仅界面演示，无真实音频） ---- */
-  var player = document.getElementById('music-player');
-  if (player) {
-    var btn = document.getElementById('mp-toggle');
-    var status = document.getElementById('mp-status');
-    btn.addEventListener('click', function () {
-      var playing = player.classList.toggle('playing');
-      btn.textContent = playing ? '\u275A\u275A' : '\u25B6';
-      status.textContent = playing ? '播放中（占位演示，未接音频）' : '待添加音频';
-    });
-  }
 
   /* ---- 页脚：网站运行时长（起始 2026-11-27 18:05:26 东八区，沿用原站口径） ---- */
   var start = new Date('2026-11-27T18:05:26+08:00');

@@ -161,26 +161,6 @@ section { padding: 44px 0; }
 /* ===== 友链页：卡片样式已移入 links.html 局部（.fcard），数据在 assets/friends.js ===== */
 
 
-/* ===== 音乐播放器（首页，占位无真实音频） ===== */
-.music-player {
-  position: fixed; right: 20px; bottom: 20px; z-index: 90;
-  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
-  background: rgba(24,24,28,.72);
-  border: 1px solid rgba(255,255,255,.10); border-radius: 999px;
-  backdrop-filter: blur(26px) saturate(180%); box-shadow: 0 10px 30px rgba(0,0,0,.45);
-}
-.mp-btn {
-  width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
-  background: #0f766e; color: #fff;
-  font-size: 13px; display: flex; align-items: center; justify-content: center;
-}
-.mp-info { display: flex; flex-direction: column; }
-.mp-title { font-size: 13px; color: #f2f3f7; }
-.mp-progress { width: 110px; height: 4px; background: rgba(255,255,255,.10); border-radius: 2px; overflow: hidden; margin-top: 5px; }
-.mp-fill { width: 0%; height: 100%; background: #2dd4bf; }
-.music-player.playing .mp-fill { animation: mp-anim 180s linear forwards; }
-@keyframes mp-anim { from { width: 0%; } to { width: 100%; } }
-
 /* ===== 加载动画：刀剑神域潜行装置风格（仅首页保留） ===== */
 /* SAO 加载动画样式已于 2026-12-11 移除；site.js 里的对应脚本找不到元素会自动跳过，不影响功能 */
 
@@ -211,7 +191,6 @@ section { padding: 44px 0; }
   .nav-links { gap: 9px; }
   .nav-links a { font-size: 12px; }
   .panel { padding: 22px; }
-  .music-player { right: 12px; bottom: 12px; padding: 8px 12px; }
 }
 
 /* ===== 2026-12-11 macOS 深色毛玻璃（Vibrancy）：内页局部样式覆盖 =====
