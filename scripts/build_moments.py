@@ -1,42 +1,81 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 moments/ 目录下的单条动态合并成 assets/moments.json。
+"""把 moments/ 目录下的单条动态合并成页面数据。
 
-GitHub Actions 在 moments/ 有变动时自动运行本脚本：
-每条动态一个 JSON 文件（后台 Decap CMS 发布产生），按日期倒序合并、
-写入页面实际读取的 assets/moments.json，然后由工作流提交。"""
+一次产出两份、内容完全一致：
+  assets/moments.json —— 纯 JSON，给需要 fetch 的地方用
+  assets/moments.js   —— window.MOMENTS_DATA = {...}，动态页直接引用，
+                         本地双击 file:// 也能看到（不受浏览器 fetch 限制）
+
+规则：
+  - 按日期倒序排列；
+  - 跳过以 _ 开头的文件（模板、草稿）；
+  - 单个文件 JSON 写错时直接报错退出（Actions 会标红），避免静默丢条目；
+  - 可选配图：image（单张字符串）或 images（数组），合并成 images。
+"""
 import json
+import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "moments"
-OUT = ROOT / "assets" / "moments.json"
+OUT_JSON = ROOT / "assets" / "moments.json"
+OUT_JS = ROOT / "assets" / "moments.js"
+
+
+def norm_media(value):
+    if isinstance(value, str):
+        value = value.strip()
+        return [value] if value else []
+    if isinstance(value, (list, tuple)):
+        return [str(x).strip() for x in value if str(x).strip()]
+    return []
 
 
 def main():
     items = []
-    for p in sorted(SRC.glob("*.json")):
+    errors = []
+    for path in sorted(SRC.glob("*.json")):
+        if path.name.startswith("_"):
+            continue
         try:
-            d = json.loads(p.read_text(encoding="utf-8"))
-        except Exception as e:
-            print(f"跳过 {p.name}: {e}")
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"{path.name}: {exc}")
             continue
-        if not isinstance(d, dict):
+        if not isinstance(data, dict):
+            errors.append(f"{path.name}: 内容要用 {{ }} 包成一个对象")
             continue
-        items.append({
-            "date": d.get("date") or "",
-            "tag": d.get("tag") or "",
-            "title": d.get("title") or "",
-            "body": d.get("body") or "",
-        })
+        item = {
+            "date": str(data.get("date") or "").strip(),
+            "tag": str(data.get("tag") or "").strip(),
+            "title": str(data.get("title") or "").strip(),
+            "body": str(data.get("body") or ""),
+        }
+        media = norm_media(data.get("image")) + norm_media(data.get("images"))
+        if media:
+            item["images"] = media
+        items.append(item)
+
+    if errors:
+        print("有文件格式不对，已停止合并：")
+        for err in errors:
+            print(" -", err)
+        sys.exit(1)
+
     items.sort(key=lambda x: x["date"], reverse=True)
     updated = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
-    OUT.write_text(
-        json.dumps({"updated": updated, "items": items}, ensure_ascii=False, indent=2),
+    data = {"updated": updated, "items": items}
+    OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT_JS.write_text(
+        "/* 由 scripts/build_moments.py 生成，请不要直接改这个文件 */\n"
+        "window.MOMENTS_DATA = "
+        + json.dumps(data, ensure_ascii=False, indent=2)
+        + ";\n",
         encoding="utf-8",
     )
-    print(f"OK: {len(items)} moments -> {OUT}")
+    print(f"OK: {len(items)} moments -> {OUT_JSON.name} + {OUT_JS.name}")
 
 
 if __name__ == "__main__":

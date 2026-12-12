@@ -158,26 +158,7 @@ section { padding: 44px 0; }
 .note-card h3 { font-size: 17px; margin-bottom: 8px; color: #f2f3f7; }
 .note-card p { font-size: 14px; color: rgba(235,235,245,.62); }
 
-/* ===== 友链页 ===== */
-.friend-card {
-  display: flex; align-items: center; gap: 16px; padding: 20px;
-  background: rgba(255,255,255,.045);
-  border: 1px solid rgba(255,255,255,.09); border-radius: 16px;
-  backdrop-filter: blur(22px) saturate(160%); text-decoration: none; color: #f2f3f7;
-  transition: transform .2s, background .2s, box-shadow .2s;
-}
-.friend-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.07); box-shadow: 0 10px 26px rgba(0,0,0,.40); }
-.avatar {
-  width: 52px; height: 52px; border-radius: 50%; flex: none;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; font-weight: 700; color: #fff;
-}
-.av1 { background: #0f766e; }
-.av2 { background: linear-gradient(135deg,#ff8fa8,#ff6f6f); }
-.av3 { background: linear-gradient(135deg,#63d0b4,#2f9d8a); }
-.av4 { background: linear-gradient(135deg,#8db8e0,#4178ae); }
-.friend-info h3 { font-size: 16px; color: #f2f3f7; }
-.friend-info p { font-size: 13px; color: rgba(235,235,245,.58); }
+/* ===== 友链页：卡片样式已移入 links.html 局部（.fcard），数据在 assets/friends.js ===== */
 
 
 /* ===== 音乐播放器（首页，占位无真实音频） ===== */

@@ -6,24 +6,48 @@
 <title>动态 · 御城兮黎的个人站</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
-/* ===== 动态页专属：时间线（沿用全站配色基调） ===== */
-.mom-topline { display:flex; flex-wrap:wrap; align-items:center; gap:0; margin-bottom:22px; font-size:13px; color:rgba(42,47,58,.55); }
-.mom-topline>span+span::before { content:"·"; color:rgba(42,47,58,.25); padding:0 8px; }
-.mom-list { position:relative; padding-left:30px; max-width:780px; }
-.mom-list::before { content:""; position:absolute; left:6px; top:14px; bottom:14px; width:2px; background:rgba(111,141,255,.22); }
-.mom-item { position:relative; margin-bottom:18px; padding:18px 22px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.85); border-radius:14px; box-shadow:0 6px 20px rgba(80,100,180,.08); backdrop-filter:blur(10px); }
-.mom-item::before { content:""; position:absolute; left:-30px; top:26px; width:12px; height:12px; border-radius:50%; background:#6f8dff; box-shadow:0 0 0 4px rgba(111,141,255,.15); }
-.mom-meta { font-size:12.5px; color:rgba(42,47,58,.5); margin-bottom:6px; }
-.mom-meta .tag { display:inline-block; margin-left:8px; padding:1px 10px; border-radius:999px; background:rgba(111,141,255,.12); color:#5570e8; font-size:12px; font-style:normal; }
-.mom-item h3 { font-size:16.5px; font-weight:700; margin-bottom:6px; color:#2a2f3a; }
-.mom-item p { font-size:14.5px; line-height:1.75; color:rgba(42,47,58,.72); white-space:pre-wrap; overflow-wrap:break-word; }
-.mom-note { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 18px; margin-bottom:22px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.85); border-radius:14px; box-shadow:0 8px 28px rgba(80,100,180,.10); font-size:14px; color:rgba(42,47,58,.65); }
-.mom-note[hidden] { display:none; }
-@media (max-width:600px){
-  .mom-list { padding-left:24px; }
-  .mom-item::before { left:-24px; }
-  .mom-list::before { left:5px; }
-  .mom-item { padding:15px 16px; }
+/* ===== 动态页：深色毛玻璃时间线 ===== */
+.mom-topline { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-bottom: 22px; font-size: 13px; color: rgba(235,235,245,.52); }
+.mom-topline > span + span::before { content: "·"; color: rgba(235,235,245,.26); padding: 0 8px; }
+.mom-list { position: relative; padding-left: 30px; max-width: 780px; }
+.mom-list::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: 14px; width: 2px; background: rgba(255,255,255,.10); }
+.mom-item {
+  position: relative; margin-bottom: 18px; padding: 18px 22px; border-radius: 16px;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 10px 26px rgba(0,0,0,.30);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+}
+.mom-item::before {
+  content: ""; position: absolute; left: -30px; top: 26px; width: 10px; height: 10px; border-radius: 50%;
+  background: #2dd4bf; box-shadow: 0 0 0 4px rgba(45,212,191,.16);
+}
+.mom-meta { font-size: 12.5px; color: rgba(235,235,245,.52); margin-bottom: 6px; }
+.mom-meta .tag {
+  display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 999px;
+  background: rgba(45,212,191,.14); color: #2dd4bf; font-size: 12px; font-style: normal;
+}
+.mom-item h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; color: #f2f3f7; }
+.mom-item p { font-size: 14.5px; line-height: 1.78; color: rgba(235,235,245,.66); white-space: pre-wrap; overflow-wrap: break-word; }
+.mom-media {
+  display: block; margin-top: 12px; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.25);
+}
+.mom-media img { display: block; width: 100%; max-height: 440px; object-fit: cover; }
+.mom-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
+.mom-gallery .mom-media { margin-top: 0; }
+.mom-gallery .mom-media img { height: 152px; max-height: none; }
+.mom-empty, .mom-note {
+  padding: 16px 18px; border-radius: 14px; font-size: 13.5px; color: rgba(235,235,245,.58);
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+}
+.mom-note { margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mom-note[hidden] { display: none; }
+@media (max-width: 600px) {
+  .mom-list { padding-left: 24px; }
+  .mom-item::before { left: -24px; }
+  .mom-list::before { left: 5px; }
+  .mom-item { padding: 15px 16px; }
 }
 </style>
 </head>
@@ -46,7 +70,7 @@
 <main>
   <div class="page-hero">
     <h1>动态</h1>
-    <p class="sub">随笔 · 想法 · 记录 —— 在后台写一条，发布后自动更新</p>
+    <p class="sub">随笔 · 想法 · 记录 —— 一条一条写，写完就是线上</p>
   </div>
 
   <div class="container">
@@ -62,55 +86,73 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/moments.js"></script>
 <script>
-/* ===== 动态时间线：读仓库里的 assets/moments.json
- * 数据流：后台（/admin/）写动态 → 提交 moments/ 目录下的单条 JSON
- *   → GitHub Actions 自动合并成 assets/moments.json → Pages 重新部署。 */
+/* ===== 动态时间线 =====
+ * 数据来源：assets/moments.js（window.MOMENTS_DATA），由脚本从 moments/*.json 合并生成。
+ * 用 <script> 引入而不是 fetch，本地双击 file:// 也能正常显示；
+ * 万一 moments.js 还没生成，再退回 fetch moments.json。 */
 (function(){
 'use strict';
+
 function esc(s){
   return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
   });
 }
 
+function mediaHtml(item){
+  var list = Array.isArray(item.images) ? item.images.filter(function(s){ return s && String(s).trim(); }) : [];
+  if(!list.length) return "";
+  var cells = list.map(function(src){
+    var url = esc(String(src).trim());
+    return '<a class="mom-media" href="' + url + '" target="_blank" rel="noopener noreferrer">' +
+      '<img src="' + url + '" alt="" loading="lazy"></a>';
+  }).join("");
+  return list.length > 1 ? '<div class="mom-gallery">' + cells + '</div>' : cells;
+}
+
 function render(items, updated){
-  items = items.slice().sort(function(a, b){
-    return (b.date || "") < (a.date || "") ? -1 : 1;
-  });
+  var list = Array.isArray(items) ? items.slice() : [];
+  list.sort(function(a, b){ return String(b.date || "").localeCompare(String(a.date || "")); });
   document.getElementById("mom-topline").innerHTML =
-    "<span>共 " + items.length + " 条</span>" +
+    "<span>共 " + list.length + " 条</span>" +
     (updated ? "<span>更新于 " + esc(updated) + "（北京时间）</span>" : "");
-  document.getElementById("mom-list").innerHTML = items.map(function(m){
+  if(!list.length){
+    document.getElementById("mom-list").innerHTML = '<div class="mom-empty">还没有动态，写下第一条就会出现在这里。</div>';
+    return;
+  }
+  document.getElementById("mom-list").innerHTML = list.map(function(m){
     return '<div class="mom-item">' +
       '<div class="mom-meta">' + esc(m.date) +
         (m.tag ? '<i class="tag">' + esc(m.tag) + '</i>' : "") + '</div>' +
       (m.title ? '<h3>' + esc(m.title) + '</h3>' : "") +
-      '<p>' + esc(m.body) + '</p></div>';
+      '<p>' + esc(m.body) + '</p>' +
+      mediaHtml(m) +
+      '</div>';
   }).join("");
 }
 
-function showNote(html){
+function showNote(text){
   var el = document.getElementById("mom-note");
-  el.hidden = false; el.innerHTML = html;
-  var btn = document.createElement("button");
-  btn.className = "btn btn-primary"; btn.textContent = "重试";
-  btn.onclick = function(){ el.hidden = true; load(); };
-  el.appendChild(btn);
+  el.hidden = false;
+  el.textContent = text;
 }
 
-function load(){
-  fetch("assets/moments.json", {cache:"no-store"}).then(function(res){
+var embedded = window.MOMENTS_DATA;
+if(embedded && Array.isArray(embedded.items)){
+  render(embedded.items, embedded.updated || null);
+} else {
+  fetch("assets/moments.json", {cache: "no-store"}).then(function(res){
     if(!res.ok) throw new Error("HTTP " + res.status);
     return res.json();
   }).then(function(d){
     if(!d || !Array.isArray(d.items)) throw new Error("数据格式不对");
     render(d.items, d.updated || null);
   }).catch(function(){
-    showNote('动态数据加载失败。本地双击打开时浏览器会拦住读取数据文件，属正常；推送上线后即可正常显示。');
+    showNote("动态数据还没生成：请先运行 scripts/合并动态.bat（或等 GitHub Actions 合并）再刷新。");
   });
 }
-load();
 })();
 </script>
 </body>

@@ -22,7 +22,7 @@ media_folder: "assets/uploads"
 public_path: "/portfolio/assets/uploads"
 
 # 动态：每写一条，后台就在 moments/ 目录生成一个 JSON 文件提交到仓库，
-# 随后 Actions 自动合并成 assets/moments.json，动态页即可看到。
+# 随后 Actions 自动合并成 assets/moments.js + assets/moments.json，动态页即可看到。
 collections:
   - name: "moments"
     label: "动态"
@@ -38,9 +38,10 @@ collections:
       - label: "日期"
         name: "date"
         widget: "datetime"
-        format: "YYYY-MM-DD HH:mm"
+        format: "YYYY-MM-DD"
         date_format: "YYYY-MM-DD"
-        time_format: "HH:mm"
+        time_format: false
+        hint: "只取日期，和现有动态保持一致"
       - label: "标题"
         name: "title"
         widget: "string"
@@ -56,3 +57,8 @@ collections:
         name: "body"
         widget: "text"
         hint: "想写什么写什么，换行会保留"
+      - label: "配图（可选）"
+        name: "image"
+        widget: "image"
+        required: false
+        hint: "一张图，会存到 assets/uploads；多条配图可在文件里改用 images 数组"
