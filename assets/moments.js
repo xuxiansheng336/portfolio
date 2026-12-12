@@ -12,10 +12,7 @@ window.MOMENTS_DATA = {
       "date": "2026-12-12",
       "tag": "test",
       "title": "测试test",
-      "body": "第一条博客测试",
-      "images": [
-        "assets/uploads/example.jpg"
-      ]
+      "body": "第一条博客测试"
     },
     {
       "date": "2026-12-01",
