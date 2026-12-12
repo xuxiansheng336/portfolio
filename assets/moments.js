@@ -1,7 +1,16 @@
 /* 由 scripts/build_moments.py 生成，请不要直接改这个文件 */
 window.MOMENTS_DATA = {
-  "updated": "2026-12-12 15:45",
+  "updated": "2026-12-12 20:56",
   "items": [
+    {
+      "date": "2026-12-12",
+      "tag": "test",
+      "title": "测试test",
+      "body": "第一条博客测试",
+      "images": [
+        "assets/uploads/example.jpg"
+      ]
+    },
     {
       "date": "2026-12-01",
       "tag": "网站想法",
