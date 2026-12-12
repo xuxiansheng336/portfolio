@@ -40,7 +40,7 @@ def main():
         if path.name.startswith("_"):
             continue
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(path.read_text(encoding="utf-8-sig"))  # utf-8-sig：兼容记事本/PS 写出的 BOM
         except Exception as exc:  # noqa: BLE001
             errors.append(f"{path.name}: {exc}")
             continue
