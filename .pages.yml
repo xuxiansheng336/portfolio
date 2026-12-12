@@ -1,0 +1,17 @@
+content:
+  - name: moments
+    label: Moments
+    type: collection
+    path: moments
+    filename: "{date}-{primary}.json"
+    fields:
+      - name: date
+        type: date
+      - name: tag
+        type: string
+      - name: title
+        type: string
+      - name: body
+        type: rich-text
+      - name: image
+        type: image
