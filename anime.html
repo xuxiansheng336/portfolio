@@ -187,6 +187,7 @@ function loadStatic(){
     return res.json();
   }).then(function(d){
     if(!d || !Array.isArray(d.items)) throw new Error("快照格式不对");
+    if(!d.items.length) throw new Error("快照里的收藏还是空的（同步任务还没跑成功）");
     return {items:d.items, updated:d.updated || null};
   });
 }
