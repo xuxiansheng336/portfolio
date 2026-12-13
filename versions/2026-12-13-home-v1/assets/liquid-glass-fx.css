@@ -1,0 +1,200 @@
+/* ==========================================================================
+   liquid-glass-fx.css —— 回滚版（炸之前那一版的行为，已撑除 SVG 折射实验）
+   包含：固定背景层 / 固定页眉 / 半透明玻璃卡 / 对比度 / 无障碍降级
+   ========================================================================== */
+
+/* ---------- 1. 布局层 ---------- */
+html, body { background: transparent; transform: none; filter: none; perspective: none; contain: none; }
+body::before {
+  content: "";
+  display: block;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--color-glass-scene, #25414A) url("wallpaper.svg") center top / cover no-repeat;
+}
+.hero-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-scene .shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+.hero-scene .shot.on { opacity: 1; }
+.hero { background: none; }
+main, .site-footer { position: relative; z-index: 1; }
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px 0;
+  background: none;
+  transition: transform 260ms cubic-bezier(.4, 0, .2, 1);
+  will-change: transform;
+}
+.site-header.is-hidden { transform: translateY(-100%); }
+body:not(.page-home) main { padding-top: 84px; }
+
+/* 卡层透明，否则磨砂 = 实色 */
+main, .stage, .container, .rail, section, .page-hero, .site-footer,
+.mom-list, .proj-list, .f-grid, .fh-fields { background: transparent; }
+main::before, main::after, .stage::before, .stage::after,
+.container::before, .container::after, .rail::before, .rail::after { display: none !important; }
+.nav .lg-lens { display: none; }
+
+/* ---------- 2. 玻璃卡（半透明，滚后不变实心） ---------- */
+.sp, .rail .sp, .panel, .card, .frame, .mom-item, .mom-note, .proj-item,
+.about-card, .av-card, .fcard, .fh-card, .bg-card, .f-grid a, .fh-fields > *, .field {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  background-color: rgba(252, 252, 250, .58);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 58%);
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .72),
+    inset 0 -1px 0 rgba(0, 0, 0, .10),
+    0 8px 24px rgba(19, 37, 41, .12);
+  color: rgba(32, 41, 41, .94);
+  -webkit-backdrop-filter: blur(14px) saturate(1.22);
+  backdrop-filter: blur(14px) saturate(1.22);
+}
+
+.nav, .btn, .sp-toggle, .cal-nav, .copy-btn {
+  position: relative;
+  isolation: isolate;
+  background-color: rgba(252, 252, 250, .38);
+  border: 1px solid rgba(255, 255, 255, .44);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), 0 8px 24px rgba(19, 37, 41, .12);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+}
+.nav { border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), 0 16px 40px rgba(19, 37, 41, .18); }
+.site-header.is-solid .nav { background-color: rgba(252, 252, 250, .62); }
+.site-header.is-solid .logo, .site-header.is-solid .nav-links a { color: rgba(18, 26, 26, .95); }
+.site-header.is-solid .nav-links a[aria-current="page"] { background-color: rgba(255, 255, 255, .62); color: rgba(18, 26, 26, .98); }
+
+body.page-home .site-header:not(.is-solid) .logo,
+body.page-home .site-header:not(.is-solid) .nav-links a { color: #FFFFFF; }
+body.page-home .site-header:not(.is-solid) .nav-links a:hover { background: rgba(255, 255, 255, .18); color: #FFFFFF; }
+body.page-home .site-header:not(.is-solid) .nav-links a[aria-current="page"] { background: rgba(255, 255, 255, .22); color: #FFFFFF; }
+
+.page-hero {
+  background-color: rgba(252, 252, 250, .52);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-radius: 0 0 24px 24px;
+}
+.site-footer {
+  background-color: rgba(252, 252, 250, .55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-top: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 24px 24px 0 0;
+  color: rgba(18, 26, 26, .90);
+}
+
+/* ---------- 3. 文字对比度与高光 ---------- */
+.muted, .sub, .cal-dow, small, .meta, .cal-stats dt, .sp .muted, .cal-last { color: rgba(18, 26, 26, .90); }
+.nav > .lg-glow, .sp > .lg-glow, .panel > .lg-glow, .card > .lg-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(160px circle at var(--lg-mx, 50%) var(--lg-my, 50%), rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 66%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  mix-blend-mode: screen;
+}
+.nav:hover > .lg-glow, .sp:hover > .lg-glow { opacity: .7; }
+:where(a, button, [tabindex]):focus-visible { outline: 2px solid #557B79; outline-offset: 2px; }
+
+/* ---------- 4. 无障碍 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+  .hero-scene .shot { transition: none; }
+  .lg-glow { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .sp, .rail .sp, .panel, .card, .frame, .mom-item, .proj-item, .about-card,
+  .av-card, .fcard, .fh-card, .bg-card, .f-grid a { background-color: #FCFCFA; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav, .btn, .sp-toggle, .cal-nav, .copy-btn { background-color: rgba(239, 245, 242, .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* ---------- 6. 清掉全页蒙层：滚动到任何位置只应看见固定壁纸 ---------- */
+/* 容器层一律无底色（用 !important 只为快速抄底旧规则，不参与其它样式） */
+html, body { background: transparent !important; }
+body > main, body main, body .container, body .stage, body section,
+body .site-footer, body .page-hero, body .mom-list, body .proj-list {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+/* 除壁纸层（body::before）外，任何全页伪元素遮罩全部下线 */
+body::after, body > main::before, body > main::after,
+body .container::before, body .container::after,
+body .stage::before, body .stage::after,
+body section::before, body section::after { display: none !important; content: none !important; }
+/* 页头页脚不再拿整宽底色，也不再磨砂 */
+body .page-hero, body .site-footer {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+/* 页脚只保留一条细分割线，足以区分 */
+body .site-footer { border-top: 1px solid rgba(32, 41, 41, .14) !important; }
+/* 正文直接压在壁纸上时给字一层极淡阴影，比铺色块干净 */
+body .site-footer, body .page-hero h1, body .page-hero .sub {
+  text-shadow: 0 1px 2px rgba(252, 252, 250, .85), 0 0 12px rgba(252, 252, 250, .55);
+}
+/* ---------- 7. 真正那层白蒙：liquid-glass.css 的 main > *:not(.hero) 纸色渐变 ---------- */
+body main > *:not(.hero) {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ---------- 8. 页眉外壳完全透明：只留中间药丸 ---------- */
+body .site-header {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+}
+body .site-header::before, body .site-header::after { display: none !important; content: none !important; }
+body .site-header > .nav {
+  width: auto;
+  max-width: min(1120px, 100%);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .44);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), 0 8px 24px rgba(19, 37, 41, .12);
+}

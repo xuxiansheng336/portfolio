@@ -1,0 +1,38 @@
+name: sync-bangumi-collections
+
+# 把 Bangumi 动漫收藏拉成静态 JSON 提交进仓库，追番页只读这个文件，
+# 访客浏览时不请求任何第三方接口。
+#   schedule：UTC 00:20 = 北京时间 08:20，每天自动刷新
+#   push：改了拉取脚本或本工作流时立即跑一次（新增/修正后能当场验证）
+#   workflow_dispatch：Actions 页可手动触发
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  push:
+    paths:
+      - "scripts/fetch_bangumi.py"
+      - ".github/workflows/bangumi-sync.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 拉取收藏生成静态 JSON
+        run: python scripts/fetch_bangumi.py
+
+      - name: 有变化才提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/bangumi-collections.json
+          git diff --cached --quiet || (git commit -m "chore: sync bangumi collections" && git push)

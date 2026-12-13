@@ -31,11 +31,13 @@
 .pill-row span { padding: 5px 16px; border-radius: 999px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); font-size: 13.5px; color: #5570e8; box-shadow: 0 3px 10px rgba(80,100,180,.07); }
 @media (max-width:600px){ .about-card { padding: 20px; gap: 16px; } .about-avatar { width: 72px; height: 72px; } }
 </style>
+<link rel="stylesheet" href="assets/liquid-glass.css">
+<link rel="stylesheet" href="assets/liquid-glass-fx.css">
 </head>
 <body class="page-home">
-
 <header class="site-header">
   <nav class="nav">
+<span class="lg-lens" aria-hidden="true"></span>
     <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
     <ul class="nav-links">
       <li><a href="index.html">首页</a></li>
@@ -43,7 +45,7 @@
       <li><a href="notes.html">动态</a></li>
       <li><a href="projects.html">折腾</a></li>
       <li><a href="links.html">友链</a></li>
-      <li><a href="about.html">关于</a></li>
+      <li><a href="about.html" aria-current="page">关于</a></li>
     </ul>
   </nav>
 </header>
@@ -121,5 +123,6 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/liquid-glass-fx.js"></script>
 </body>
 </html>

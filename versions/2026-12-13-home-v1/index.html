@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>御城兮黎 · 博客</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ===== 框架面板：中间正文面板化（标题栏＋内容区） ===== */
+.home-col { width:min(calc(100% - 48px), 1080px); margin:0 auto; padding:0 0 52px; display:flex; flex-direction:column; gap:26px; }
+.panel-row { display:grid; grid-template-columns: 1fr; gap:26px; align-items:stretch; }
+.frame { padding:0; background:rgba(42,50,66,.85); border:1px solid rgba(255,255,255,.120); border-radius:18px; backdrop-filter:blur(30px) saturate(180%); -webkit-backdrop-filter:blur(30px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.070), 0 12px 32px rgba(0,0,0,.40); overflow:hidden; }
+.frame-head { display:flex; align-items:baseline; gap:12px; padding:14px 24px; border-bottom:1px solid rgba(255,255,255,.110); background:rgba(255,255,255,.065); }
+.frame-head h2 { font-size:16px; font-weight:700; color:#eef2f8; display:flex; align-items:center; gap:10px; letter-spacing:.02em; }
+.frame-head h2::before { content:""; width:7px; height:7px; border-radius:2px; background:#2dd4bf; }
+.frame-head .en { margin-left:auto; font-size:11px; letter-spacing:.14em; color:rgba(226,232,240,.62); }
+.frame-body { padding:24px; }
+/* ===== 面板内容：已并入左侧栏与日历卡 ===== */
+.dash-stats { margin-top:12px; font-size:13px; color:rgba(226,232,240,.70); }
+.dash-stats span+span::before { content:"·"; padding:0 8px; color:rgba(226,232,240,.34); }
+
+/* ===== 桌面侧栏浮窗（≥1560px 显示）：本站信息 / 时钟 / 日历（含动态数字与热力） ===== */
+:root { --wallpaper: url("assets/wallpaper.svg"); }
+/* 首屏：一整片壁纸，不放文字与卡片 */
+.hero { min-height: 100vh; height: 100vh; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 0; background: var(--wallpaper) center center / cover no-repeat; }
+.hero h1 { text-shadow: 0 4px 30px rgba(0,0,0,.60), 0 2px 18px rgba(45,212,191,.18); }
+/* 悬浮面板：放在壁纸之后（100vh 处），向下滚动才进入视野 */
+.rail { display: none; flex-direction: column; gap: 16px; }
+.rail-left { grid-column: 2; }
+.rail-right { grid-column: 6; }
+.stage { display: none; grid-template-columns: minmax(0,1fr) 200px minmax(0,1fr) 1080px minmax(0,1fr) 200px minmax(0,1fr); align-items: start; padding: 26px 0 40px; }
+@media (min-width: 1560px) { .rail { display: flex; } .stage { display: grid; } }
+.sp { width: 200px; padding: 16px; background: rgba(44,54,70,.88); border: 1px solid rgba(255,255,255,.120); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.070), 0 12px 30px rgba(0,0,0,.40); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); }
+.sp-title { font-size: 13px; font-weight: 700; color: #eef2f8; margin-bottom: 12px; padding-left: 9px; border-left: 3px solid #2dd4bf; line-height: 1.2; }
+.sp-row { display: flex; align-items: center; gap: 9px; padding: 6px 0; font-size: 12.5px; color: rgba(226,232,240,.72); }
+.sp-row .ic { flex: none; width: 20px; height: 20px; border-radius: 6px; background: rgba(45,212,191,.14); display: inline-flex; align-items: center; justify-content: center; }
+.sp-row .ic svg { width: 12px; height: 12px; fill: #2dd4bf; }
+.sp-row b { margin-left: auto; color: #eef2f8; font-size: 13px; font-weight: 700; text-align: right; }
+.sp-info-card { margin-top: 12px; padding: 12px; background: rgba(45,212,191,.10); border-radius: 10px; text-align: center; font-size: 11.5px; color: rgba(226,232,240,.60); }
+.sp-info-card b { display: block; margin-top: 4px; font-size: 12.5px; color: #eef2f8; overflow-wrap: break-word; }
+.sp-toggle { margin-top: 12px; width: 100%; background: none; border: none; color: #2dd4bf; font-size: 12px; cursor: pointer; padding: 0; }
+.sp-more { display: none; }
+.sp.open .sp-more { display: block; }
+.fp-clock { font-size: 26px; font-weight: 700; color: #eef2f8; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.fp-date { font-size: 12px; color: rgba(226,232,240,.60); margin-top: 4px; }
+.fp-div { height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.130), rgba(255,255,255,.065)); margin: 12px 0; }
+.fp-stat { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: rgba(226,232,240,.60); padding: 4px 0; }
+.fp-stat b { color: #2dd4bf; font-size: 13.5px; font-weight: 700; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; height: 22px; margin-bottom: 12px; }
+.cal-head b { font-size: 13.5px; color: #eef2f8; }
+.cal-nav { background: none; border: none; color: #2dd4bf; font-size: 16px; cursor: pointer; padding: 0 6px; line-height: 1; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: 18px repeat(6, 22px); gap: 1px; text-align: center; }
+.cal-grid span { font-size: 10.5px; color: rgba(226,232,240,.62); padding: 0; line-height: 18px; }
+.cal-grid i { font-style: normal; font-size: 11.5px; color: #eef2f8; padding: 0; height: 22px; line-height: 22px; border-radius: 7px; position: relative; }
+.cal-grid i.empty { visibility: hidden; }
+.cal-grid i.has { color: #2dd4bf; font-weight: 700; }
+.cal-grid i.has::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: #2dd4bf; }
+.cal-grid i.today { box-shadow: inset 0 0 0 1.5px #2dd4bf; font-weight: 700; }
+.cal-heat { margin-top: 12px; }
+.cal-heat-labels { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; font-size: 9.5px; color: rgba(226,232,240,.62); text-align: center; margin-bottom: 4px; }
+.cal-heat-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+.cal-heat-col { display: grid; gap: 2px; }
+.cal-heat-col i { display: block; height: 8px; border-radius: 2px; background: rgba(255,255,255,.100); }
+.cal-heat-col i.blank { visibility: hidden; }
+.cal-heat-col i.h1 { background: rgba(45,212,191,.38); }
+.cal-heat-col i.h2 { background: rgba(45,212,191,.65); }
+.cal-heat-col i.h3 { background: rgba(45,212,191,.85); }
+.cal-heat-col i.h4 { background: #2dd4bf; }
+.cal-last { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.130); font-size: 11.5px; color: rgba(226,232,240,.72); display: flex; justify-content: space-between; gap: 12px; }
+.cal-last span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-last b { flex: none; color: rgba(226,232,240,.64); font-weight: 400; }
+.cal-stats { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; margin-top:12px; }
+.cal-stats span { font-size:10.5px; color:rgba(226,232,240,.60); }
+.cal-stats b { display:block; margin-top:2px; font-size:12px; font-weight:700; color:#eef2f8; font-variant-numeric:tabular-nums; }
+.cal-stats .wide { grid-column:1 / -1; }
+.sp .dash-stats { margin-top: 12px; font-size: 11.5px; line-height: 1.75; color: rgba(226,232,240,.66); }
+.sp .dash-stats span { display: block; }
+.sp .dash-stats span+span::before { content: ""; padding: 0; }
+
+@media (max-width:820px){
+  .panel-row { grid-template-columns:1fr; }
+  .frame-body { padding:18px; }
+  .frame-head { padding:12px 18px; }
+}
+</style>
+<link rel="stylesheet" href="assets/liquid-glass.css">
+<link rel="stylesheet" href="assets/liquid-glass-fx.css">
+</head>
+<body class="page-home">
+<div class="hero-scene" aria-hidden="true"></div>
+<!-- 桌面侧栏浮窗：左「本站信息」右「时钟＋日历」（≥1560px 显示） -->
+
+<main>
+  <!-- 首屏 -->
+  <section class="hero">
+<h1>御城兮黎</h1>
+  </section>
+<header class="site-header">
+  <nav class="nav">
+<span class="lg-lens" aria-hidden="true"></span>
+    <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">首页</a></li>
+      <li><a href="anime.html">追番</a></li>
+      <li><a href="notes.html">动态</a></li>
+      <li><a href="projects.html">折腾</a></li>
+      <li><a href="links.html">友链</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="stage">
+<div class="rail rail-left">
+  <section class="sp open" id="site-info" aria-label="本站信息">
+    <div class="sp-title">本站信息</div>
+    <div class="sp-row"><i class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zM2.1 7.2h2.6c.1-1.6.5-3 1.1-4A5.9 5.9 0 0 0 2.1 7.2zm3.8 0h4.2c-.1-1.7-.6-3.1-1.2-3.9-.3-.4-.6-.6-.9-.6s-.6.2-.9.6c-.6.8-1.1 2.2-1.2 3.9zm6 0h2A5.9 5.9 0 0 0 10.2 3.2c.6 1 1 2.4 1.1 4zm2 1.6h-2c-.1 1.7-.5 3-1.1 4a5.9 5.9 0 0 0 3.1-4zm-3.8 0H5.9c.1 1.7.6 3.1 1.2 3.9.3.4.6.6.9.6s.6-.2.9-.6c.6-.8 1.1-2.2 1.2-3.9zm-6 0h-2a5.9 5.9 0 0 0 3.1 4c-.6-1-1-2.3-1.1-4z"/></svg></i>托管平台<b>GitHub Pages</b></div>
+    <div class="sp-row"><i class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.3 3.5 2 8l3.3 4.5 1.3-1L4.6 8l2-2.8-1.3-1zm5.4 0-1.3 1L11.4 8l-2 2.8 1.3 1L14 8l-3.3-4.5z"/></svg></i>站点类型<b>纯静态页面</b></div>
+    <div class="sp-info-card">站点域名<b>xuxiansheng336.github.io/portfolio</b></div>
+    <div class="sp-more">
+      <div class="sp-info-card">上线起始<b>2026-11-27</b></div>
+      <div class="sp-info-card">数据更新<b id="si-updated">—</b></div>
+    </div>
+    <button class="sp-toggle" id="sp-toggle" type="button">收起部署信息</button>
+  </section>
+</div>
+
+<div class="rail rail-right">
+  <section class="sp" aria-label="时钟">
+    <div class="fp-clock" id="fp-clock">--:--:--</div>
+    <div class="fp-date" id="fp-date">--</div>
+    <div class="fp-div"></div>
+    <div class="fp-stat"><span>本站已运行</span><b id="fp-days">—</b></div>
+    <div class="fp-stat"><span>动态</span><b id="fp-moments">—</b></div>
+  </section>
+  <section class="sp" aria-label="日历与输出">
+    <div class="cal-head"><button class="cal-nav" id="cal-prev" type="button" aria-label="上个月">‹</button><b id="cal-title">—</b><button class="cal-nav" id="cal-next" type="button" aria-label="下个月">›</button></div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-heat">
+      <div class="cal-heat-labels" id="cal-heat-labels"></div>
+      <div class="cal-heat-grid" id="cal-heat-grid"></div>
+    </div>
+<div class="cal-stats"><span>项目<b id="st-projects">—</b></span><span>动态<b id="st-moments">—</b></span><span>字数<b id="st-words">—</b></span><span>运行<b id="st-days">—</b></span><span class="wide">最后活动<b id="st-last">—</b></span></div>
+<div class="dash-stats" id="dash-stats"></div>
+    <div class="cal-last"><span id="cal-last-title">—</span><b id="cal-last-date"></b></div>
+  </section>
+</div>
+</div>
+
+  <!-- 中间正文：框架面板三栏体系的中间栏 -->
+</main>
+
+<footer class="site-footer">
+  <div>© 2026 御城兮黎 · 博客</div>
+  <div style="margin-top:6px">本站已运行 <span id="rt-days">0</span> 天 <span id="rt-hours">0</span> 小时 <span id="rt-mins">0</span> 分 <span id="rt-secs">0</span> 秒</div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+/* ===== 监控面板：动态热力图（按 moments/ 数据按天统计） ===== */
+(function(){
+'use strict';
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+function fmt(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function addDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+
+function build(items){
+  var counts = {}, i, key;
+  for(i = 0; i < items.length; i++){
+    key = (items[i].date || '').slice(0, 10);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(key)) counts[key] = (counts[key] || 0) + 1;
+  }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var WEEKS = 53;
+  var weekEnd = addDays(today, 6 - (today.getDay() + 6) % 7);
+  var start = addDays(weekEnd, -(WEEKS - 1) * 7 - 6);
+  var html = '', marks = [{col: 0, month: start.getMonth()}], prevMonth = start.getMonth(), c, r, d, k, n;
+  for(c = 0; c < WEEKS; c++){
+    var colStart = addDays(start, c * 7);
+    if(c > 0 && colStart.getMonth() !== prevMonth){ marks.push({col: c, month: colStart.getMonth()}); prevMonth = colStart.getMonth(); }
+    for(r = 0; r < 7; r++){
+      d = addDays(colStart, r); k = fmt(d);
+      if(d > today){ html += '<i class="hm-cell future"></i>'; continue; }
+      n = counts[k] || 0;
+      html += '<i class="hm-cell' + (n === 0 ? '' : n === 1 ? ' l1' : n === 2 ? ' l2' : n <= 4 ? ' l3' : ' l4') + '" title="' + k + ' · ' + n + ' 条"></i>';
+    }
+  }
+  var hg = document.getElementById('hm-grid'); if (hg) hg.innerHTML = html;
+  var ml = '';
+  for(i = 0; i < marks.length; i++){
+    ml += '<span style="grid-column:span ' + ((i + 1 < marks.length ? marks[i + 1].col : WEEKS) - marks[i].col) + '">' + (marks[i].month + 1) + '月</span>';
+  }
+  var hm2 = document.getElementById('hm-months'); if (hm2) hm2.innerHTML = ml;
+  var total = items.length, year = 0, y = String(today.getFullYear());
+  for(k in counts){ if(k.slice(0, 4) === y) year += counts[k]; }
+  var streak = 0, cur = counts[fmt(today)] ? today : addDays(today, -1);
+  while(counts[fmt(cur)]){ streak++; cur = addDays(cur, -1); }
+  document.getElementById('dash-stats').innerHTML =
+    '<span>动态共 ' + total + ' 条</span><span>今年 ' + year + ' 条</span>' +
+    (streak > 0 ? '<span>连续输出 ' + streak + ' 天</span>' : '<span>今天还没输出</span>');
+}
+
+function load(){
+  fetch('assets/moments.json', {cache: 'no-store'}).then(function(res){
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).then(function(data){
+    if(!data || !Array.isArray(data.items)) throw new Error('bad data');
+    build(data.items);
+  }).catch(function(){
+    var de = document.getElementById('dash-error'); if (de) de.hidden = false;
+  });
+}
+load();
+})();
+</script>
+<script>
+/* ===== 桌面侧栏：时钟 / 本站信息 / 日历＋动态热力 ===== */
+(function(){
+'use strict';
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+function fmt(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function addDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+var epoch = new Date('2026-11-27T18:05:26+08:00');
+var today = new Date(); today.setHours(0, 0, 0, 0);
+var moments = [];
+
+/* 时钟 */
+var cEl = document.getElementById('fp-clock'), dEl = document.getElementById('fp-date');
+function tick(){
+  var now = new Date();
+  cEl.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
+  dEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 周' + WEEK[now.getDay()];
+}
+tick();
+setInterval(tick, 1000);
+
+/* 运行时长 */
+var runDays = Math.max(1, Math.floor((Date.now() - epoch.getTime()) / 86400000));
+document.getElementById('fp-days').textContent = runDays + ' 天';
+document.getElementById('st-days').textContent = runDays + ' 天';
+
+/* 日历 */
+var viewY, viewM;
+var counts = {};
+function countMap(){
+  counts = {};
+  for(var i = 0; i < moments.length; i++){
+    var k = (moments[i].date || '').slice(0, 10);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(k)) counts[k] = (counts[k] || 0) + 1;
+  }
+}
+function renderCal(){
+  var first = new Date(viewY, viewM, 1);
+  var days = new Date(viewY, viewM + 1, 0).getDate();
+  var lead = (first.getDay() + 6) % 7; /* 周一开头 */
+  document.getElementById('cal-title').textContent = viewY + ' 年 ' + (viewM + 1) + ' 月';
+  var h = '<span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>';
+  var i, cls, d;
+  for(i = 0; i < lead; i++) h += '<i class="empty"></i>';
+  for(d = 1; d <= days; d++){
+    var key = viewY + '-' + pad2(viewM + 1) + '-' + pad2(d);
+    cls = 'cal-day';
+    if(counts[key]) cls += ' has';
+    if(viewY === today.getFullYear() && viewM === today.getMonth() && d === today.getDate()) cls += ' today';
+    h += '<i class="' + cls + '" title="' + key + (counts[key] ? ' · ' + counts[key] + ' 条' : '') + '">' + d + '</i>';
+  }
+  /* 固定 6 行网格：不足的格子补空位，避免 28/30/31 天时整块高度跳动 */
+  var pad = 42 - lead - days;
+  for(i = 0; i < pad; i++) h += '<i class="empty"></i>';
+  document.getElementById('cal-grid').innerHTML = h;
+}
+document.getElementById('cal-prev').onclick = function(){
+  viewM--; if(viewM < 0){ viewM = 11; viewY--; } renderCal();
+};
+document.getElementById('cal-next').onclick = function(){
+  viewM++; if(viewM > 11){ viewM = 0; viewY++; } renderCal();
+};
+function renderHeat(){
+  /* 当年 12 列、每列 6 行（周一开头对齐），颜色深浅按该周条数 */
+  var labels = '', html = '', m, w, slot, cnt, cls, key, lead, daysIn, day, ok;
+  var year = today.getFullYear();
+  for(m = 0; m < 12; m++){
+    labels += '<span>' + (m + 1) + '</span>';
+    daysIn = new Date(year, m + 1, 0).getDate();
+    lead = (new Date(year, m, 1).getDay() + 6) % 7;
+    var col = '<div class="cal-heat-col">';
+    for(w = 0; w < 6; w++){
+      cnt = 0; ok = false;
+      for(slot = w * 7; slot < (w + 1) * 7; slot++){
+        day = slot - lead + 1;
+        if(day >= 1 && day <= daysIn){
+          ok = true;
+          key = year + '-' + pad2(m + 1) + '-' + pad2(day);
+          cnt += counts[key] || 0;
+        }
+      }
+      cls = !ok ? ' blank' : cnt === 0 ? '' : cnt === 1 ? 'h1' : cnt === 2 ? 'h2' : cnt <= 4 ? 'h3' : 'h4';
+      col += '<i class="' + cls + '"' + (ok ? ' title="' + (m + 1) + '月第' + (w + 1) + '周 · ' + cnt + ' 条"' : '') + '></i>';
+    }
+    col += '</div>';
+    html += col;
+  }
+  document.getElementById('cal-heat-labels').innerHTML = labels;
+  document.getElementById('cal-heat-grid').innerHTML = html;
+}
+
+/* 统计与最近动态 */
+function renderStats(){
+  var n = moments.length, words = 0, last = null, i;
+  for(i = 0; i < n; i++){
+    var it = moments[i];
+    words += String(it.title || '').length + String(it.body || '').length;
+    if(!last || (it.date || '') > (last.date || '')) last = it;
+  }
+  document.getElementById('st-moments').textContent = n + ' 条';
+  document.getElementById('fp-moments').textContent = n + ' 条';
+  document.getElementById('st-words').textContent = words >= 1000 ? (words / 1000).toFixed(1) + 'k 字' : words + ' 字';
+  if(last){
+    var d = new Date((last.date || '').slice(0, 10));
+    var gap = Math.max(0, Math.floor((today - d) / 86400000));
+    document.getElementById('st-last').textContent = gap === 0 ? '今天' : gap + ' 天前';
+    document.getElementById('cal-last-title').textContent = last.title || '（无标题）';
+    document.getElementById('cal-last-date').textContent = (last.date || '').slice(5, 10);
+  } else {
+    document.getElementById('st-last').textContent = '—';
+  }
+  document.getElementById('si-updated').textContent = today.getFullYear() + '-' + pad2(today.getMonth() + 1) + '-' + pad2(today.getDate());
+}
+
+/* 本站信息折叠 */
+var info = document.getElementById('site-info');
+var tog = document.getElementById('sp-toggle');
+tog.onclick = function(){
+  var open = info.classList.toggle('open');
+  tog.textContent = open ? '收起部署信息' : '展开部署信息';
+};
+
+/* 初始化先画空日历，数据未到也不留白 */
+viewY = today.getFullYear(); viewM = today.getMonth();
+renderCal();
+renderHeat();
+document.getElementById('si-updated').textContent = today.getFullYear() + '-' + pad2(today.getMonth() + 1) + '-' + pad2(today.getDate());
+fetch('assets/moments.json', {cache: 'no-store'}).then(function(res){
+  if(!res.ok) throw new Error('http');
+  return res.json();
+}).then(function(data){
+  moments = data && Array.isArray(data.items) ? data.items : [];
+  countMap(); renderCal(); renderHeat(); renderStats();
+}).catch(function(){});
+fetch('projects.html', {cache: 'no-store'}).then(function(res){
+  if(!res.ok) throw new Error('http');
+  return res.text();
+}).then(function(txt){
+  var m = txt.match(/class="proj-item"/g);
+  document.getElementById('st-projects').textContent = (m ? m.length : 0) + ' 个';
+}).catch(function(){
+  document.getElementById('st-projects').textContent = '—';
+});
+})();
+</script>
+<script src="assets/hero-shots.js"></script>
+<script src="assets/hero-rotate.js"></script>
+<script src="assets/liquid-glass-fx.js"></script>
+</body>
+</html>

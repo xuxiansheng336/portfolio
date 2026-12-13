@@ -93,15 +93,17 @@
   .bg-cards { grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); }
 }
 </style>
+<link rel="stylesheet" href="assets/liquid-glass.css">
+<link rel="stylesheet" href="assets/liquid-glass-fx.css">
 </head>
 <body class="page-anime">
-
 <!-- 加载动画只保留在首页（2026-12-01 用户要求），其余页面直接进入内容 --><header class="site-header">
   <nav class="nav">
+<span class="lg-lens" aria-hidden="true"></span>
     <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
     <ul class="nav-links">
       <li><a href="index.html">首页</a></li>
-      <li><a href="anime.html">追番</a></li>
+      <li><a href="anime.html" aria-current="page">追番</a></li>
       <li><a href="notes.html">动态</a></li>
       <li><a href="projects.html">折腾</a></li>
       <li><a href="links.html">友链</a></li>
@@ -346,5 +348,6 @@ document.addEventListener("mousemove", function(e){
 });
 })();
 </script>
+<script src="assets/liquid-glass-fx.js"></script>
 </body>
 </html>

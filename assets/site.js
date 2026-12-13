@@ -59,3 +59,15 @@
   tick();
   setInterval(tick, 1000);
 })();
+/* liquid-glass nav: clear glass over the hero scene, tinted glass once scrolled past it */
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  var update = function () {
+    var past = window.scrollY > window.innerHeight * 0.55;
+    header.classList.toggle('is-solid', past);
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+})();

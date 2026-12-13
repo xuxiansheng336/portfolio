@@ -50,16 +50,18 @@
   .mom-item { padding: 15px 16px; }
 }
 </style>
+<link rel="stylesheet" href="assets/liquid-glass.css">
+<link rel="stylesheet" href="assets/liquid-glass-fx.css">
 </head>
 <body class="page-notes">
-
 <header class="site-header">
   <nav class="nav">
+<span class="lg-lens" aria-hidden="true"></span>
     <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
     <ul class="nav-links">
       <li><a href="index.html">首页</a></li>
       <li><a href="anime.html">追番</a></li>
-      <li><a href="notes.html">动态</a></li>
+      <li><a href="notes.html" aria-current="page">动态</a></li>
       <li><a href="projects.html">折腾</a></li>
       <li><a href="links.html">友链</a></li>
       <li><a href="about.html">关于</a></li>
@@ -163,5 +165,6 @@ if(embedded && Array.isArray(embedded.items)){
 }
 })();
 </script>
+<script src="assets/liquid-glass-fx.js"></script>
 </body>
 </html>
