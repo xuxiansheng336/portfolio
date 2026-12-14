@@ -1,0 +1,73 @@
+/* 徐 · 个人博客 · 全站脚本（改版 2026-12-01）
+   加载动画 / 导航自动隐藏 / 当前页高亮 / 运行计时器 */
+(function () {
+  'use strict';
+
+  /* ---- 加载动画（SAO 潜行装置风格）：首次进站完整播放，站内跳转快速过场 ---- */
+  var loader = document.getElementById('sao-loader');
+  var loaderClosed = false;
+  function closeLoader() {
+    if (loaderClosed || !loader) return;
+    loaderClosed = true;
+    loader.classList.add('done');
+    setTimeout(function () {
+      if (loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 600);
+  }
+  if (loader) {
+    var seen = false;
+    try {
+      seen = !!sessionStorage.getItem('xu-entered');
+      sessionStorage.setItem('xu-entered', '1');
+    } catch (e) { /* 隐私模式等场景忽略 */ }
+    setTimeout(closeLoader, seen ? 500 : 1700);
+    setTimeout(closeLoader, 4500); /* 兜底：即使 load 事件被资源卡住也放行 */
+  }
+
+  /* ---- 顶部导航：下滑隐藏、上滑出现 ---- */
+  var header = document.querySelector('.site-header');
+  var lastY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    if (!header) return;
+    var y = window.scrollY;
+    if (y > lastY && y > 90) header.classList.add('nav-hidden');
+    else header.classList.remove('nav-hidden');
+    lastY = y;
+  }, { passive: true });
+
+  /* ---- 导航当前页高亮 ---- */
+  var here = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    if (a.getAttribute('href') === here) a.classList.add('active');
+  });
+
+  /* ---- 页脚：网站运行时长（起始 2026-11-27 18:05:26 东八区，沿用原站口径） ---- */
+  var start = new Date('2026-11-27T18:05:26+08:00');
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var elD = document.getElementById('rt-days');
+    if (!elD) return;
+    var s = Math.max(0, Math.floor((Date.now() - start.getTime()) / 1000));
+    var d = Math.floor(s / 86400); s %= 86400;
+    var h = Math.floor(s / 3600); s %= 3600;
+    var m = Math.floor(s / 60); s %= 60;
+    document.getElementById('rt-days').textContent = d;
+    document.getElementById('rt-hours').textContent = pad(h);
+    document.getElementById('rt-mins').textContent = pad(m);
+    document.getElementById('rt-secs').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+/* liquid-glass nav: clear glass over the hero scene, tinted glass once scrolled past it */
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  var update = function () {
+    var past = window.scrollY > window.innerHeight * 0.55;
+    header.classList.toggle('is-solid', past);
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+})();

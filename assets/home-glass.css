@@ -1,0 +1,379 @@
+/* ==========================================================================
+   home-glass.css —— 首页专属清透玻璃（对齐 StyleKit「清透玻璃」参照图）
+   只在 index.html 引入；全部规则限定 body.page-home，不影响其它页面。
+   光学：backdrop-filter: url(#lg-lens) 真位移折射，集中在边缘 8–24px；
+   模糊给得很轻（3px），避免形成磨砂灰膜，背景照片保持清楚。
+   ========================================================================== */
+
+/* ---------- 1. 外壳：低浓度染色 + 1px 细白边，没有实心底与厚投影 ---------- */
+body.page-home .sp,
+body.page-home .rail .sp,
+body.page-home .nav,
+body.page-home .btn,
+body.page-home .sp-toggle,
+body.page-home .cal-nav,
+body.page-home .copy-btn {
+  background-color: rgba(255, 255, 255, .22) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, 0) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  color: #FFFFFF;
+}
+body.page-home .sp,
+body.page-home .rail .sp { border-radius: 24px; }
+body.page-home .nav,
+body.page-home .btn,
+body.page-home .sp-toggle,
+body.page-home .cal-nav,
+body.page-home .copy-btn { border-radius: 999px; }
+
+/* ---------- 2. 背景保持清楚：轻模糊 + 边缘位移折射 ---------- */
+@supports (backdrop-filter: url(#lg-lens)) {
+  body.page-home .nav,
+  body.page-home .btn,
+  body.page-home .sp-toggle,
+  body.page-home .cal-nav,
+  body.page-home .copy-btn {
+    -webkit-backdrop-filter: blur(3px) url(#lg-lens) !important;
+    backdrop-filter: blur(3px) url(#lg-lens) !important;
+  }
+  body.page-home .sp,
+  body.page-home .rail .sp {
+    -webkit-backdrop-filter: blur(3px) url(#lg-lens-soft) !important;
+    backdrop-filter: blur(3px) url(#lg-lens-soft) !important;
+  }
+}
+@supports not (backdrop-filter: url(#lg-lens)) {
+  body.page-home .nav,
+  body.page-home .btn,
+  body.page-home .sp-toggle,
+  body.page-home .cal-nav,
+  body.page-home .copy-btn,
+  body.page-home .sp,
+  body.page-home .rail .sp {
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+}
+
+/* ---------- 3. 文字全部转白色系，只靠轻投影分离 ---------- */
+body.page-home .sp,
+body.page-home .sp *,
+body.page-home .nav,
+body.page-home .nav * { color: #FFFFFF; }
+body.page-home .sp p,
+body.page-home .sp li,
+body.page-home .mom-item p { color: rgba(255, 255, 255, .92); }
+body.page-home .muted,
+body.page-home small,
+body.page-home .meta,
+body.page-home .sub,
+body.page-home .cal-dow,
+body.page-home .cal-last,
+body.page-home .cal-stats span,
+body.page-home .cal-stats dt,
+body.page-home .sp small,
+body.page-home .sp-title { color: rgba(255, 255, 255, .72) !important; }
+body.page-home .sp,
+body.page-home .nav,
+body.page-home .site-footer { text-shadow: 0 1px 2px rgba(0, 0, 0, .50), 0 2px 10px rgba(0, 0, 0, .35); }
+
+/* 日历 / 时钟 / 统计的数值也用白色，热力图改成白色叠加 */
+body.page-home .cal-grid i,
+body.page-home .cal-stats b,
+body.page-home #fp-clock,
+body.page-home #fp-date { color: #FFFFFF; }
+body.page-home .cal-grid i.has { color: rgba(255, 255, 255, .92); }
+body.page-home .cal-grid i.today { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85); }
+body.page-home .cal-heat-col i { background: rgba(255, 255, 255, .16); }
+body.page-home .cal-heat-col i.h1 { background: rgba(255, 255, 255, .34); }
+body.page-home .cal-heat-col i.h2 { background: rgba(255, 255, 255, .52); }
+body.page-home .cal-heat-col i.h3 { background: rgba(255, 255, 255, .72); }
+body.page-home .cal-heat-col i.h4 { background: rgba(255, 255, 255, .92); }
+body.page-home .sp-info-card { background: rgba(255, 255, 255, .10) !important; border-color: rgba(255, 255, 255, .22) !important; }
+body.page-home .sp-toggle:hover,
+body.page-home .cal-nav:hover,
+body.page-home .btn:hover { background-color: rgba(255, 255, 255, .20) !important; }
+body.page-home .nav-links a[aria-current="page"] { background-color: rgba(255, 255, 255, .18) !important; color: #FFFFFF !important; }
+body.page-home .site-footer { color: rgba(255, 255, 255, .72) !important; }
+/* ---------- 4. 全程白字：滚过 0.55 屏高后 site.js 加的 .is-solid 不再切深色、不把药丸做实 ---------- */
+body.page-home .site-header.is-solid .nav,
+body.page-home .site-header.is-solid .nav:hover {
+  background-color: rgba(255, 255, 255, .22) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, 0) 100%) !important;
+  border-color: rgba(255, 255, 255, .28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+}
+body.page-home .site-header.is-solid .logo,
+body.page-home .site-header.is-solid .nav-links a,
+body.page-home .site-header.is-solid .nav-links a:visited {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .50), 0 2px 10px rgba(0, 0, 0, .35);
+}
+body.page-home .site-header.is-solid .nav-links a:hover {
+  background: rgba(255, 255, 255, .18) !important;
+  color: #FFFFFF !important;
+}
+body.page-home .site-header.is-solid .nav-links a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, .18) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28) !important;
+}
+body.page-home .site-header.is-solid .logo-avatar { border-color: rgba(255, 255, 255, .55) !important; }
+/* 收起/展开两态的字重字号不变，避免重栅格化后的观感差异被放大 */
+body.page-home .site-header.is-hidden .nav,
+body.page-home .site-header.is-hidden .nav-links a {
+  font-weight: 500;
+  letter-spacing: normal;
+}
+/* ---------- 5. 染色分档：本次只调药丸/按钮 ---------- */
+/* 药丸与按钮（导航、浮层、翻月/折叠按钮）中性白 .22，已去掉 saturate 加成；
+   首页卡片保持 .12 不变，仍能透出风景明暗。 */
+body.page-home .sp,
+body.page-home .rail .sp {
+  background-color: rgba(255, 255, 255, .12) !important;
+}
+/* ---------- 6. 首页当前项：删掉 2px 青绿底边（只首页，不动全局 style.css） ----------
+   源规则：assets/style.css 的 .nav-links a.active { border-bottom-color: #2dd4bf }
+   这里只把颜色压成透明，保留 2px 宽度占位，避免链接高度变化；
+   指示完全靠现有 rgba(255,255,255,.18) 白底 + inset 白高光。 */
+body.page-home .nav-links a.active {
+  border-bottom-color: transparent !important;
+}
+/* ---------- 7. 交互微动效（只走 transform / opacity / CSS 变量） ----------
+   对应参考页 essentials：
+   · 0 1 Pressure——“材质在触摸周围轻轻张开” → :active 缩小，模拟边缘受力
+   · 0 3 Release——“阻尼弹跳把玻璃带回静止” → 松手用带过冲的 cubic-bezier 回位
+   · 高光跟随：复用 fx.js 已注入的 .lg-glow 与 --lg-mx/--lg-my（指针位置写在 CSS 变量上）
+   参考页只有定性描述，没有毫秒/曲线数值；时长与曲线沿用本项目此前记录的一套。
+   未实现：0 2 Movement（沿拖动方向伸展）——需要指针跟踪脚本，本轮不动共享 js。
+   不动 backdrop-filter / 圆角 / 描边 / 模糊 / 折射 / 文字配色。 ---------- */
+body.page-home .nav,
+body.page-home .btn,
+body.page-home .sp-toggle,
+body.page-home .cal-nav,
+body.page-home .copy-btn,
+body.page-home .nav-links a,
+body.page-home .sp,
+body.page-home .rail .sp {
+  transform-origin: center center;
+  transition: transform 420ms cubic-bezier(.18, .89, .32, 1.28);
+}
+body.page-home .nav:active,
+body.page-home .btn:active,
+body.page-home .sp-toggle:active,
+body.page-home .cal-nav:active,
+body.page-home .copy-btn:active {
+  transform: scale(.955);
+  transition-duration: 110ms;
+  transition-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+body.page-home .nav-links a:active {
+  transform: scale(.94);
+  transition-duration: 110ms;
+  transition-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+body.page-home .sp:active,
+body.page-home .rail .sp:active {
+  transform: scale(.985);
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+/* 高光跟随：默认就有可见的高光，按下时提亮 */
+body.page-home .nav > .lg-glow,
+body.page-home .sp > .lg-glow {
+  opacity: .45;
+  transition: opacity 240ms ease;
+}
+body.page-home .nav:active > .lg-glow,
+body.page-home .sp:active > .lg-glow {
+  opacity: .85;
+}
+/* 减少动效偏好：不缩放、不过渡 */
+@media (prefers-reduced-motion: reduce) {
+  body.page-home .nav,
+  body.page-home .btn,
+  body.page-home .sp-toggle,
+  body.page-home .cal-nav,
+  body.page-home .copy-btn,
+  body.page-home .nav-links a,
+  body.page-home .sp,
+  body.page-home .rail .sp {
+    transition: none;
+  }
+  body.page-home .nav:active,
+  body.page-home .btn:active,
+  body.page-home .sp-toggle:active,
+  body.page-home .cal-nav:active,
+  body.page-home .copy-btn:active,
+  body.page-home .nav-links a:active,
+  body.page-home .sp:active,
+  body.page-home .rail .sp:active {
+    transform: none;
+  }
+  body.page-home .nav > .lg-glow,
+  body.page-home .sp > .lg-glow { transition: none; }
+}
+/* ---------- 8. 导航药丸：可滑动的当前项指示（对应参考页 01 段的横向分段胶囊） ----------
+   位移与拉伸全部走 transform（translate3d + width），backdrop-filter 本身不做动画；
+   原链接的 rgba(255,255,255,.18) 白底与 inset 高光、底边透明全部保留，药丸只在前景下多一层描边玻璃。 */
+body.page-home .nav { position: relative; }
+body.page-home .nav-pill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 44px;
+  margin-top: -22px;
+  width: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+  -webkit-backdrop-filter: blur(3px) url(#lg-lens);
+  backdrop-filter: blur(3px) url(#lg-lens);
+  transform: translate3d(0, 0, 0);
+  transition: transform 420ms cubic-bezier(.18, .89, .32, 1.28), width 260ms cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+}
+body.page-home .nav-pill.is-ready { opacity: 1; }
+body.page-home .nav-pill.is-drag { transition: none; }
+body.page-home .nav-links { position: relative; z-index: 1; -webkit-user-select: none; user-select: none; }
+body.page-home .nav-links a { touch-action: pan-y; }
+@media (prefers-reduced-motion: reduce) {
+  body.page-home .nav-pill { display: none; }
+}
+/* ---------- 9. 堵掉原生链接拖放与文字选中拖拽（保留悬停与点击跳转） ---------- */
+body.page-home .nav a,
+body.page-home .nav-pill {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ---------- 11. lanerc 布局移植：资料卡 / 分类药丸栏 / 动态卡片列表 / 右栏最新动态（徐 2026-12-14 拍板：只要布局不要配色，全部沿用玻璃口径） ---------- */
+body.page-home .mid { grid-column: 4; grid-row: 1; display: grid; gap: 16px; align-content: start; min-width: 0; }
+body.page-home .profile-card { display: grid; justify-items: center; gap: 10px; padding: 18px 14px 14px; text-align: center; }
+body.page-home .profile-avatar { width: 72px; height: 72px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
+body.page-home .profile-name { font-size: 16px; font-weight: 700; color: #FFFFFF; }
+body.page-home .profile-bio { font-size: 13px; line-height: 1.7; color: rgba(255, 255, 255, .72); }
+body.page-home .profile-social { display: flex; gap: 10px; margin-top: 2px; }
+body.page-home .profile-social a {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px;
+  background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 700;
+  transition: transform 420ms cubic-bezier(.18, .89, .32, 1.28), background-color 240ms ease;
+}
+body.page-home .profile-social a:hover { background-color: rgba(255, 255, 255, .24); }
+body.page-home .profile-social a:active { transform: scale(.94); transition-duration: 110ms; transition-timing-function: cubic-bezier(.22, .61, .36, 1); }
+body.page-home .profile-social-b { font-family: Georgia, serif; }
+body.page-home .cat-pill { display: flex; align-items: center; gap: 8px; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; }
+body.page-home .cat-pill::-webkit-scrollbar { display: none; }
+body.page-home .cat-pill-item {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+  color: #FFFFFF; text-decoration: none; font-size: 13px; white-space: nowrap;
+  transition: transform 420ms cubic-bezier(.18, .89, .32, 1.28), background-color 240ms ease;
+}
+body.page-home .cat-pill-item:hover, body.page-home .cat-pill-more:hover { background-color: rgba(255, 255, 255, .24); }
+body.page-home .cat-pill-item:active { transform: scale(.94); transition-duration: 110ms; transition-timing-function: cubic-bezier(.22, .61, .36, 1); }
+body.page-home .cat-pill-n { font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .18); color: rgba(255, 255, 255, .92); }
+body.page-home .cat-pill-home { width: 34px; height: 34px; padding: 0; justify-content: center; }
+body.page-home .cat-pill-more { color: #FFFFFF; text-decoration: none; font-size: 13px; opacity: .9; padding: 6px 8px; white-space: nowrap; }
+body.page-home .post-list { display: grid; gap: 16px; }
+body.page-home .post-card { border-radius: 24px; overflow: hidden; }
+body.page-home .post-head {
+  display: flex; gap: 16px; padding: 18px 20px; width: 100%; color: #FFFFFF;
+  background: none; border: none; font: inherit; text-align: left; cursor: pointer;
+  transition: background-color 240ms ease, transform 420ms cubic-bezier(.18, .89, .32, 1.28);
+}
+body.page-home .post-head:hover { background-color: rgba(255, 255, 255, .18); }
+body.page-home .post-head:active { transform: scale(.985); transition-duration: 110ms; transition-timing-function: cubic-bezier(.22, .61, .36, 1); }
+body.page-home .post-body { flex: 1; min-width: 0; display: grid; gap: 8px; align-content: start; }
+body.page-home .post-title { font-size: 17px; font-weight: 700; color: #FFFFFF; }
+body.page-home .post-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255, 255, 255, .72); }
+body.page-home .post-meta .tag { font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .18); color: #FFFFFF; }
+body.page-home .post-sum { font-size: 13.5px; line-height: 1.7; color: rgba(255, 255, 255, .72); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+body.page-home .post-thumb { width: 220px; align-self: center; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .28); }
+body.page-home .post-empty { margin: 0; padding: 14px 18px; font-size: 13px; color: rgba(255, 255, 255, .72); }
+body.page-home .feed-list { display: grid; }
+body.page-home .feed-item { display: grid; gap: 4px; padding: 10px 16px; color: #FFFFFF; text-decoration: none; transition: background-color 240ms ease; }
+body.page-home .feed-item:hover { background-color: rgba(255, 255, 255, .18); }
+body.page-home .feed-time { font-size: 11px; color: rgba(255, 255, 255, .72); }
+body.page-home .feed-sum { font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, .92); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+body.page-home .feed-more { padding: 10px 16px 6px; border-top: 1px solid rgba(255, 255, 255, .14); }
+body.page-home .feed-more a { color: #FFFFFF; text-decoration: none; font-size: 13px; opacity: .9; }
+body.page-home .feed-more a:hover { text-decoration: underline; }
+@media (max-width: 820px) { body.page-home .mid { grid-column: 1 / -1; } body.page-home .post-thumb { width: 140px; } }
+@media (prefers-reduced-motion: reduce) { body.page-home .profile-social a, body.page-home .cat-pill-item, body.page-home .post-link { transition: none; transform: none; } }
+/* ---------- 12. 本页筛选 / 就地展开 / 分类药丸拖动（徐 2026-12-14 拍板；间距沿用 .rail 16px 口径） ---------- */
+body.page-home .cat-pill { position: relative; }
+body.page-home button.cat-pill-item { font-family: inherit; cursor: pointer; position: relative; z-index: 1; }
+body.page-home .cat-pill-item[aria-pressed="true"] {
+  background-color: rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+body.page-home .cat-pill-pill {
+  position: absolute; left: 0; top: 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  pointer-events: none; z-index: 0;
+}
+body.page-home .post-expand {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows 300ms ease, opacity 240ms ease;
+}
+body.page-home .post-card.is-open .post-expand { grid-template-rows: 1fr; opacity: 1; }
+body.page-home .post-expand-in { overflow: hidden; min-height: 0; margin: 0 20px; }
+body.page-home .post-card.is-open .post-expand-in { border-top: 1px solid rgba(255, 255, 255, .14); }
+body.page-home .post-full { display: grid; gap: 10px; padding: 14px 0 4px; font-size: 13.5px; line-height: 1.8; color: rgba(255, 255, 255, .92); }
+body.page-home .post-full p { margin: 0; }
+body.page-home .post-full a { color: #FFFFFF; text-decoration: underline; }
+body.page-home .post-full-img {
+  width: 100%; max-width: 560px; border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .28); cursor: zoom-in;
+}
+body.page-home .post-open-link {
+  display: inline-block; padding: 10px 0 12px; font-size: 12.5px;
+  color: rgba(255, 255, 255, .72); text-decoration: none;
+}
+body.page-home .post-open-link:hover { text-decoration: underline; color: #FFFFFF; }
+@media (max-width: 820px) { body.page-home .post-expand-in { margin: 0 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  body.page-home .post-expand, body.page-home .post-expand-in { transition: none; }
+  body.page-home .cat-pill-pill { display: none; }
+}
+/* ---------- 13. 中栏铺满修正（徐 2026-12-14 截图反馈：.sp 默认 200px 把中栏药丸栏和动态卡挤成左侧窄条） ---------- */
+body.page-home .mid .sp { width: auto; }
+body.page-home .mid .sp.post-card { width: 100%; }
+body.page-home .post-thumb { width: clamp(220px, 28%, 380px); }
+body.page-home .post-sum { -webkit-line-clamp: 3; }
+/* ---------- 14. 右栏最新动态面板改纯展示（徐 2026-12-14）：条目不可点、去悬停高亮防误导 ---------- */
+body.page-home .feed-item:hover { background-color: transparent; }
+/* ---------- 15. 动态卡整行铺满修正（徐 2026-12-14 截图：第一张卡拆成左右两块玻璃、中缝透壁纸） ---------- */
+/* 溯因：post-card 是带 backdrop-filter 的玻璃壳（.sp）又叠了 overflow:hidden+border-radius，Chromium 下 backdrop 采样区被裁剪错位，
+   卡拉宽到 1280px 后表现为中间一段玻璃丢失；cat-pill 同为 .sp 但无 overflow:hidden，整条玻璃正常，可作对照。 */
+body.page-home .post-card { overflow: visible; }
+/* 缩略图贴卡右缘：卡头右侧内边距归零、文字块自带右侧余量，无图卡文字仍不顶边 */
+body.page-home .post-head { padding: 18px 0 18px 20px; }
+body.page-home .post-body { padding-right: 20px; }
+/* ---------- 16. 中栏动态预览小块化·方案 A 两列（徐 2026-12-14 挑定；与预览页 _tmp-tile-preview 方案 A 同款） ---------- */
+/* 卡片 DOM 不变（button.post-head 内 post-body+post-thumb），只把横向卡头改竖排：文字在上、缩略图在块底、同行等高 */
+body.page-home .post-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+body.page-home .post-card { border-radius: 18px; display: flex; flex-direction: column; }
+body.page-home .post-head { flex-direction: column; align-items: stretch; gap: 10px; padding: 16px 18px 16px; }
+body.page-home .post-body { flex: none; padding-right: 0; }
+body.page-home .post-thumb { width: 100%; align-self: auto; border-radius: 10px; }
+body.page-home .post-expand-in { margin: 0 18px 16px; }
+@media (max-width: 820px) { body.page-home .post-list { grid-template-columns: 1fr; } }
+/* ---------- 17. 分类药丸栏三处调整（徐 2026-12-14：首页图标不跳页只清除、间距拉开、左右滑动切换分类） ---------- */
+body.page-home .cat-pill { gap: 14px; touch-action: pan-y; }

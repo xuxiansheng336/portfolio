@@ -1,0 +1,149 @@
+/* notes-glass.css —— 「动态」页（body.page-notes）专属清透玻璃
+   口径完全对标首页 assets/home-glass.css：中性白 .22 染色 / 1px rgba(255,255,255,.28) 描边 /
+   inset 白高光 / blur(3px) + url(#lg-lens)，不加 saturate / 全白字加轻投影 /
+   按压回弹与高光跟随。全部规则挂在 body.page-notes，不命中其他页面。 */
+
+/* ---------- 1. 外壳：中性白玻璃（只改颜色，不改圆角与尺寸） ---------- */
+body.page-notes .nav,
+body.page-notes .mom-item,
+body.page-notes .mom-note,
+body.page-notes .mom-empty {
+  background-color: rgba(255, 255, 255, .22) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .02) 60%, rgba(255, 255, 255, 0) 100%) !important;
+  border-color: rgba(255, 255, 255, .28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  color: rgba(255, 255, 255, .92) !important;
+}
+
+/* ---------- 2. 折射：#lg-lens 面位移贴在卡面，blur 只给 3px ---------- */
+@supports (backdrop-filter: url(#lg-lens)) {
+  body.page-notes .nav {
+    -webkit-backdrop-filter: blur(3px) url(#lg-lens) !important;
+    backdrop-filter: blur(3px) url(#lg-lens) !important;
+  }
+  body.page-notes .mom-item,
+  body.page-notes .mom-note,
+  body.page-notes .mom-empty {
+    -webkit-backdrop-filter: blur(3px) url(#lg-lens-soft) !important;
+    backdrop-filter: blur(3px) url(#lg-lens-soft) !important;
+  }
+}
+@supports not (backdrop-filter: url(#lg-lens)) {
+  body.page-notes .nav { -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important; }
+  body.page-notes .mom-item,
+  body.page-notes .mom-note,
+  body.page-notes .mom-empty { -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important; }
+}
+
+/* ---------- 3. 文字全程白字：主色 #FFF / 正文 .92 / 辅助 .72 + 轻投影 ---------- */
+body.page-notes .page-hero h1,
+body.page-notes .mom-item h3 {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .50), 0 2px 10px rgba(0, 0, 0, .35);
+}
+body.page-notes .page-hero .sub,
+body.page-notes .mom-item p,
+body.page-notes .mom-note p,
+body.page-notes .mom-gallery,
+body.page-notes .mom-empty {
+  color: rgba(255, 255, 255, .92) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+}
+body.page-notes .mom-topline,
+body.page-notes .mom-meta,
+body.page-notes .site-footer,
+body.page-notes .site-footer * {
+  color: rgba(255, 255, 255, .72) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .40);
+}
+body.page-notes .mom-list::before { background: rgba(255, 255, 255, .22) !important; }
+body.page-notes .mom-item::before,
+body.page-notes .proj-item::before {
+  background: rgba(255, 255, 255, .55) !important;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .14) !important;
+}
+
+/* ---------- 4. 导航：白字 + 当前项只靠白底与 inset 高光，底边透明 ---------- */
+body.page-notes .nav-links a,
+body.page-notes .nav-links a:visited,
+body.page-notes .logo {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .50);
+}
+body.page-notes .nav-links a:hover {
+  background: rgba(255, 255, 255, .16) !important;
+  color: #FFFFFF !important;
+}
+body.page-notes .nav-links a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, .18) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28) !important;
+}
+body.page-notes .nav-links a.active { border-bottom-color: transparent !important; }
+
+/* ---------- 5. 滚过 0.55 屏高（.is-solid）也不放实底 ---------- */
+body.page-notes .site-header.is-solid .nav,
+body.page-notes .site-header.is-solid .nav:hover {
+  background-color: rgba(255, 255, 255, .22) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .02) 60%, rgba(255, 255, 255, 0) 100%) !important;
+  border-color: rgba(255, 255, 255, .28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+}
+body.page-notes .site-header.is-solid .logo,
+body.page-notes .site-header.is-solid .nav-links a { color: #FFFFFF !important; }
+
+/* ---------- 6. 标签小胶囊 ---------- */
+body.page-notes .tag,
+body.page-notes .mom-meta .tag {
+  background: rgba(255, 255, 255, .16) !important;
+  border-color: rgba(255, 255, 255, .28) !important;
+  color: rgba(255, 255, 255, .92) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .40);
+}
+
+/* ---------- 7. 交互微动效（只走 transform / opacity / CSS 变量） ---------- */
+body.page-notes .nav,
+body.page-notes .nav-links a,
+body.page-notes .tag,
+body.page-notes .mom-item {
+  transform-origin: center center;
+  transition: transform 420ms cubic-bezier(.18, .89, .32, 1.28);
+}
+body.page-notes .nav:active,
+body.page-notes .tag:active {
+  transform: scale(.955);
+  transition-duration: 110ms;
+  transition-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+body.page-notes .nav-links a:active {
+  transform: scale(.94);
+  transition-duration: 110ms;
+  transition-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+body.page-notes .mom-item:active {
+  transform: scale(.985);
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ---------- 8. 减少动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.page-notes .nav,
+  body.page-notes .nav-links a,
+  body.page-notes .tag,
+  body.page-notes .mom-item { transition: none; }
+  body.page-notes .nav:active,
+  body.page-notes .nav-links a:active,
+  body.page-notes .tag:active,
+  body.page-notes .mom-item:active { transform: none; }
+}
+/* ---------- 9. 关掉本页光弧 ----------
+   fx.js（共用，不改）会给 .nav 注入晕光层并在 pointermove 写坐标变量；
+   这里用 body.page-notes 作用域把它隐藏，只影响「动态」页。
+   按压缩放 110ms / 松手 420ms 回弹 / reduced-motion 降级均保留。 */
+body.page-notes .lg-glow,
+body.page-notes .nav > .lg-glow,
+body.page-notes .mom-item > .lg-glow {
+  display: none !important;
+  opacity: 0 !important;
+}

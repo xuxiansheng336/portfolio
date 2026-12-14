@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#315761"/>
+      <stop offset=".45" stop-color="#25414A"/>
+      <stop offset="1" stop-color="#1A3038"/>
+    </linearGradient>
+    <radialGradient id="mist" cx=".42" cy=".38" r=".62">
+      <stop offset="0" stop-color="#E4EFEB" stop-opacity=".16"/>
+      <stop offset=".6" stop-color="#E4EFEB" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#E4EFEB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sea)"/>
+  <rect width="1920" height="1080" fill="url(#mist)"/>
+
+  <!-- low-contrast contour lines: something for the glass edges to bend -->
+  <g fill="none" stroke="#E4EFEB" stroke-opacity=".10" stroke-width="1.2">
+    <path d="M-40 720 C 260 650, 520 800, 830 730 S 1400 660, 1980 760"/>
+    <path d="M-40 770 C 280 700, 540 850, 850 780 S 1420 710, 1980 810"/>
+    <path d="M-40 820 C 300 750, 560 900, 870 830 S 1440 760, 1980 860"/>
+    <path d="M-40 870 C 320 800, 580 950, 890 880 S 1460 810, 1980 910"/>
+    <path d="M-40 400 C 300 340, 640 460, 980 400 S 1500 340, 1980 430"/>
+    <path d="M-40 350 C 320 290, 660 410, 1000 350 S 1520 290, 1980 380"/>
+  </g>
+
+  <!-- geometric grid, kept very low contrast -->
+  <g stroke="#FFFFFF" stroke-opacity=".045" stroke-width="1">
+    <line x1="0" y1="540" x2="1920" y2="540"/>
+    <line x1="960" y1="0" x2="960" y2="1080"/>
+    <line x1="0" y1="1000" x2="1920" y2="1000"/>
+    <line x1="240" y1="0" x2="240" y2="1080"/>
+    <line x1="1680" y1="0" x2="1680" y2="1080"/>
+  </g>
+  <rect x="0" y="0" width="1920" height="2" fill="url(#glint)"/>
+
+  <!-- placeholder scene: overwrite this file, or change --wallpaper / .hero background in liquid-glass.css -->
+</svg>

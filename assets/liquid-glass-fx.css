@@ -198,3 +198,48 @@ body .site-header > .nav {
   border: 1px solid rgba(255, 255, 255, .44);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), 0 8px 24px rgba(19, 37, 41, .12);
 }
+/* ---------- 9. 可读性只落在文字上：玻璃仍是玻璃 ---------- */
+/* 卡片底色 .58 → .68，blur 12px，风景明暗仍能透出，但字看得清 */
+.sp, .rail .sp, .panel, .card, .frame, .mom-item, .proj-item,
+.about-card, .av-card, .fcard, .fh-card, .bg-card {
+  background-color: rgba(252, 252, 250, .68) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 58%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2) !important;
+  backdrop-filter: blur(12px) saturate(1.2) !important;
+}
+.nav, .btn, .sp-toggle, .cal-nav, .copy-btn {
+  -webkit-backdrop-filter: blur(12px) saturate(1.25) !important;
+  backdrop-filter: blur(12px) saturate(1.25) !important;
+}
+/* 卡内小块全部回到透明：不再有 rgba(252,252,250,.96) 那层背板 */
+.sp .cal-grid, .sp .cal-head, .sp .cal-stats, .sp .cal-heat, .mom-note, .fact-list,
+.field, .f-grid a, .fh-fields > *, .panel p, .card p, .proj-item p, .mom-item p, table, td, th {
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0;
+}
+/* 页头页脚：撤掉 .94 背板，回到只靠字 */
+body .page-hero, body .site-footer {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body .site-footer { border-top: 1px solid rgba(32, 41, 41, .18) !important; }
+/* 文字：加深 + 很轻的深色投影，只在笔画周围 */
+body, p, li, dd, dt, td, th, time,
+.sp, .panel, .card, .frame, .mom-item, .proj-item, .about-card, .fcard, .fh-card { color: #202929; }
+.muted, small, .meta, .sub, .cal-dow, .cal-last, .field .label,
+.cal-stats dt, .cal-stats span, .sp small, .site-footer, .page-hero .sub {
+  color: #121A1A !important;
+  font-weight: 500;
+}
+.sp, .panel, .card, .frame, .mom-item, .proj-item, .about-card, .fcard, .fh-card,
+p, li, td, th, dt, dd, time, small, .muted, .sub, .cal-grid i, .cal-stats b {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .32);
+}
+body .page-hero h1 { text-shadow: 0 1px 3px rgba(0, 0, 0, .48), 0 0 18px rgba(0, 0, 0, .30); }
+body .site-footer { text-shadow: 0 1px 2px rgba(0, 0, 0, .42); }

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>动态 · 御城兮黎的博客</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ===== 动态页：深色毛玻璃时间线 ===== */
+.mom-topline { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-bottom: 22px; font-size: 13px; color: rgba(235,235,245,.52); }
+.mom-topline > span + span::before { content: "·"; color: rgba(235,235,245,.26); padding: 0 8px; }
+.mom-list { position: relative; padding-left: 30px; max-width: 780px; }
+.mom-list::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: 14px; width: 2px; background: rgba(255,255,255,.10); }
+.mom-item {
+  position: relative; margin-bottom: 18px; padding: 18px 22px; border-radius: 16px;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 10px 26px rgba(0,0,0,.30);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+}
+.mom-item::before {
+  content: ""; position: absolute; left: -30px; top: 26px; width: 10px; height: 10px; border-radius: 50%;
+  background: #2dd4bf; box-shadow: 0 0 0 4px rgba(45,212,191,.16);
+}
+.mom-meta { font-size: 12.5px; color: rgba(235,235,245,.52); margin-bottom: 6px; }
+.mom-meta .tag {
+  display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 999px;
+  background: rgba(45,212,191,.14); color: #2dd4bf; font-size: 12px; font-style: normal;
+}
+.mom-item h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; color: #f2f3f7; }
+.mom-item p { font-size: 14.5px; line-height: 1.78; color: rgba(235,235,245,.66); white-space: pre-wrap; overflow-wrap: break-word; }
+.mom-media {
+  display: block; margin-top: 12px; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.25);
+}
+.mom-media img { display: block; width: 100%; max-height: 440px; object-fit: cover; }
+.mom-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
+.mom-gallery .mom-media { margin-top: 0; }
+.mom-gallery .mom-media img { height: 152px; max-height: none; }
+.mom-empty, .mom-note {
+  padding: 16px 18px; border-radius: 14px; font-size: 13.5px; color: rgba(235,235,245,.58);
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+}
+.mom-note { margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mom-note[hidden] { display: none; }
+@media (max-width: 600px) {
+  .mom-list { padding-left: 24px; }
+  .mom-item::before { left: -24px; }
+  .mom-list::before { left: 5px; }
+  .mom-item { padding: 15px 16px; }
+}
+</style>
+<link rel="stylesheet" href="assets/liquid-glass.css">
+<link rel="stylesheet" href="assets/liquid-glass-fx.css">
+</head>
+<body class="page-notes">
+<header class="site-header">
+  <nav class="nav">
+<span class="lg-lens" aria-hidden="true"></span>
+    <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="anime.html">追番</a></li>
+      <li><a href="notes.html" aria-current="page">动态</a></li>
+      <li><a href="projects.html">折腾</a></li>
+      <li><a href="links.html">友链</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="page-hero">
+    <h1>动态</h1>
+    <p class="sub">随笔 · 想法 · 记录 —— 一条一条写，写完就是线上</p>
+  </div>
+
+  <div class="container">
+    <div class="mom-topline" id="mom-topline"></div>
+    <div class="mom-note" id="mom-note" hidden></div>
+    <div class="mom-list" id="mom-list"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div>© 2026 御城兮黎 · 博客</div>
+  <div style="margin-top:6px">本站已运行 <span id="rt-days">0</span> 天 <span id="rt-hours">0</span> 小时 <span id="rt-mins">0</span> 分 <span id="rt-secs">0</span> 秒</div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/moments.js"></script>
+<script>
+/* ===== 动态时间线 =====
+ * 数据来源：assets/moments.js（window.MOMENTS_DATA），由脚本从 moments/*.json 合并生成。
+ * 用 <script> 引入而不是 fetch，本地双击 file:// 也能正常显示；
+ * 万一 moments.js 还没生成，再退回 fetch moments.json。 */
+(function(){
+'use strict';
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function normSrc(src){
+  var u = String(src == null ? "" : src).trim().replace(/\\/g, "/");
+  if(/^https?:\/\//i.test(u)) return u;
+  u = u.replace(/^\/+/, "");
+  if(u.indexOf("portfolio/") === 0) u = u.slice("portfolio/".length);
+  return u;
+}
+
+function mediaHtml(item){
+  var list = Array.isArray(item.images) ? item.images.filter(function(s){ return s && String(s).trim(); }) : [];
+  if(!list.length) return "";
+  var cells = list.map(function(src){
+    var url = esc(normSrc(src));
+    return '<a class="mom-media" href="' + url + '" target="_blank" rel="noopener noreferrer">' +
+      '<img src="' + url + '" alt="" loading="lazy"></a>';
+  }).join("");
+  return list.length > 1 ? '<div class="mom-gallery">' + cells + '</div>' : cells;
+}
+
+function render(items, updated){
+  var list = Array.isArray(items) ? items.slice() : [];
+  list.sort(function(a, b){ return String(b.date || "").localeCompare(String(a.date || "")); });
+  document.getElementById("mom-topline").innerHTML =
+    "<span>共 " + list.length + " 条</span>" +
+    (updated ? "<span>更新于 " + esc(updated) + "（北京时间）</span>" : "");
+  if(!list.length){
+    document.getElementById("mom-list").innerHTML = '<div class="mom-empty">还没有动态，写下第一条就会出现在这里。</div>';
+    return;
+  }
+  document.getElementById("mom-list").innerHTML = list.map(function(m){
+    return '<div class="mom-item">' +
+      '<div class="mom-meta">' + esc(m.date) +
+        (m.tag ? '<i class="tag">' + esc(m.tag) + '</i>' : "") + '</div>' +
+      (m.title ? '<h3>' + esc(m.title) + '</h3>' : "") +
+      '<p>' + esc(m.body) + '</p>' +
+      mediaHtml(m) +
+      '</div>';
+  }).join("");
+}
+
+function showNote(text){
+  var el = document.getElementById("mom-note");
+  el.hidden = false;
+  el.textContent = text;
+}
+
+var embedded = window.MOMENTS_DATA;
+if(embedded && Array.isArray(embedded.items)){
+  render(embedded.items, embedded.updated || null);
+} else {
+  fetch("assets/moments.json", {cache: "no-store"}).then(function(res){
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(d){
+    if(!d || !Array.isArray(d.items)) throw new Error("数据格式不对");
+    render(d.items, d.updated || null);
+  }).catch(function(){
+    showNote("动态数据还没生成：请先运行 scripts/合并动态.bat（或等 GitHub Actions 合并）再刷新。");
+  });
+}
+})();
+</script>
+<script src="assets/liquid-glass-fx.js"></script>
+</body>
+</html>
