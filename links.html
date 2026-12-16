@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>友链 · 御城兮黎的博客</title>
+<link rel="preload" as="image" href="assets/landscapes/snow.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* ===== 友链页：本站信息 + 申请流程 ===== */
@@ -39,19 +40,19 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   transition: background .15s, color .15s, border-color .15s;
 }
-.copy-btn:hover { color: #2dd4bf; border-color: rgba(45,212,191,.40); background: rgba(45,212,191,.10); }
-.copy-btn.copied { color: #2dd4bf; border-color: rgba(45,212,191,.45); background: rgba(45,212,191,.12); }
+.copy-btn:hover { color: #8a6a2e; border-color: rgba(138,106,46,.40); background: rgba(138,106,46,.10); }
+.copy-btn.copied { color: #8a6a2e; border-color: rgba(138,106,46,.45); background: rgba(138,106,46,.12); }
 .copy-btn[disabled] { opacity: .35; cursor: default; }
 .copy-btn[disabled]:hover { color: rgba(235,235,245,.66); border-color: rgba(255,255,255,.10); background: rgba(255,255,255,.05); }
 .copy-btn svg { width: 14px; height: 14px; fill: currentColor; }
 .fh-title { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; color: #f2f3f7; margin-bottom: 16px; }
-.fh-title svg { width: 16px; height: 16px; fill: #2dd4bf; }
+.fh-title svg { width: 16px; height: 16px; fill: #8a6a2e; }
 .steps { list-style: none; display: grid; gap: 16px; }
 .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; }
 .snum {
   width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 12.5px; font-weight: 700; color: #2dd4bf;
-  background: rgba(45,212,191,.14); border: 1px solid rgba(45,212,191,.30);
+  font-size: 12.5px; font-weight: 700; color: #6b4e12;
+  background: rgba(138,106,46,.14); border: 1px solid rgba(138,106,46,.30);
 }
 .steps h3 { font-size: 13.5px; font-weight: 700; color: #f2f3f7; margin-bottom: 3px; }
 .steps p { font-size: 12.5px; color: rgba(235,235,245,.52); line-height: 1.65; }
@@ -61,8 +62,8 @@
   background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
   transition: border-color .15s, background .15s;
 }
-.s-link:hover { border-color: rgba(45,212,191,.40); background: rgba(45,212,191,.07); }
-.s-link svg { width: 16px; height: 16px; fill: #2dd4bf; flex: none; margin-top: 2px; }
+.s-link:hover { border-color: rgba(138,106,46,.40); background: rgba(138,106,46,.07); }
+.s-link svg { width: 16px; height: 16px; fill: #8a6a2e; flex: none; margin-top: 2px; }
 .s-link b { display: block; font-size: 13px; color: #f2f3f7; }
 .s-link em { display: block; font-style: normal; font-size: 11.5px; color: rgba(235,235,245,.50); margin-top: 2px; line-height: 1.55; }
 .s-hint { margin-top: 12px; font-size: 12px; color: rgba(235,235,245,.52); }
@@ -72,7 +73,7 @@
   border-radius: 12px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.08);
   color: #f2f3f7; font: 12.5px/1.75 "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.tpl textarea:focus { outline: none; border-color: rgba(45,212,191,.40); }
+.tpl textarea:focus { outline: none; border-color: rgba(138,106,46,.40); }
 .tpl .copy-btn { top: 10px; transform: none; }
 
 /* ===== 友链卡片：深色毛玻璃 ===== */
@@ -90,15 +91,15 @@
 }
 .fcard:hover {
   transform: translateY(-3px);
-  border-color: rgba(45,212,191,.45);
+  border-color: rgba(138,106,46,.45);
   background: rgba(255,255,255,.06);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 14px 30px rgba(0,0,0,.42);
 }
 .fav {
   position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
-  background: rgba(45,212,191,.14); border: 1px solid rgba(45,212,191,.22);
-  color: #2dd4bf; font-size: 16px; font-weight: 700; letter-spacing: .02em;
+  background: rgba(138,106,46,.14); border: 1px solid rgba(138,106,46,.22);
+  color: #6b4e12; font-size: 16px; font-weight: 700; letter-spacing: .02em;
 }
 .fav img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .fbody { min-width: 0; }
@@ -129,10 +130,13 @@
 </style>
 <link rel="stylesheet" href="assets/liquid-glass.css">
 <link rel="stylesheet" href="assets/liquid-glass-fx.css">
+<link rel="stylesheet" href="assets/glassy-glue.css">
+  <link rel="stylesheet" href="assets/site-bg.css">
 </head>
 <body class="page-links">
+<div class="hero-scene" aria-hidden="true"></div>
 <header class="site-header">
-  <nav class="nav">
+  <glass-surface class="nav" role="navigation" aria-label="站点导航" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="999">
 <span class="lg-lens" aria-hidden="true"></span>
     <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
     <ul class="nav-links">
@@ -143,7 +147,7 @@
       <li><a href="links.html" aria-current="page">友链</a></li>
       <li><a href="about.html">关于</a></li>
     </ul>
-  </nav>
+  </glass-surface>
 </header>
 
 <main>
@@ -156,7 +160,7 @@
     <section>
       <div class="fh-grid">
         <!-- 左：本站信息（字段可一键复制） -->
-        <div class="fh-card" aria-label="本站信息">
+        <glass-surface class="fh-card" aria-label="本站信息" role="region" aria-label="本站信息" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
           <div class="fh-head">
             <img class="fh-avatar" src="assets/avatar.svg" alt="御城兮黎的头像">
             <div>
@@ -165,10 +169,10 @@
             </div>
           </div>
           <div class="fh-fields" id="site-fields"></div>
-        </div>
+        </glass-surface>
 
         <!-- 右：申请友链三步 -->
-        <div class="fh-card" aria-label="申请友链">
+        <glass-surface class="fh-card" aria-label="申请友链" role="region" aria-label="申请友链" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
           <div class="fh-title">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h6.5L14 5v9.5H4A1.5 1.5 0 0 1 2.5 13V3A1.5 1.5 0 0 1 4 1.5zm6 1v2.5h2.4L10 2.5zM4.5 7h7v1.3h-7V7zm0 2.6h7V11h-7V9.6zm0 2.6h4.6v1.3H4.5v-1.3z"/></svg>
             申请友链
@@ -200,7 +204,7 @@
 站点链接：https://
 头像链接：https://（可选）
 RSS 订阅：https://（可选）</textarea>
-                  <button class="copy-btn" type="button" data-copy="tpl">复制模板</button>
+                  <glass-surface class="gl-shell" radius="999" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip"><button class="copy-btn" type="button" data-copy="tpl">复制模板</button></glass-surface>
                 </div>
               </div>
             </li>
@@ -212,7 +216,7 @@ RSS 订阅：https://（可选）</textarea>
               </div>
             </li>
           </ol>
-        </div>
+        </glass-surface>
       </div>
     </section>
 
@@ -308,7 +312,14 @@ function makeField(f){
     btn.disabled = true;
     btn.setAttribute('aria-disabled', 'true');
   }
-  box.appendChild(k); box.appendChild(v); box.appendChild(btn);
+  var shell = document.createElement('glass-surface');
+  shell.className = 'gl-shell';
+  shell.setAttribute('radius', '999');
+  shell.setAttribute('refraction', '0.5'); shell.setAttribute('bezel', '24');
+  shell.setAttribute('specular', '2'); shell.setAttribute('light-angle', '-90');
+  shell.setAttribute('profile', 'lip');
+  shell.appendChild(btn);
+  box.appendChild(k); box.appendChild(v); box.appendChild(shell);
   return box;
 }
 var fieldsBox = document.getElementById('site-fields');
@@ -363,15 +374,35 @@ function makeCard(item){
     tag.className = 'ftag'; tag.textContent = '待补';
     card.appendChild(tag);
   }
-  return card;
+  /* 友链卡：a / div 语义与 href 原样保留，外面套一层 D 玻璃壳 */
+  var shell = document.createElement('glass-surface');
+  shell.className = 'gl-shell is-block fcard-shell';
+  shell.setAttribute('radius', '24');
+  shell.setAttribute('refraction', '0.5'); shell.setAttribute('bezel', '24');
+  shell.setAttribute('specular', '2'); shell.setAttribute('light-angle', '-90');
+  shell.setAttribute('profile', 'lip');
+  shell.appendChild(card);
+  return shell;
 }
 if(!list.length){
-  grid.innerHTML = '<div class="f-empty">友链数据没读到：检查 assets/friends.js 是否存在、格式有没有写错。</div>';
+  grid.innerHTML = '<glass-surface class="f-empty" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">友链数据没读到：检查 assets/friends.js 是否存在、格式有没有写错。</glass-surface>';
 } else {
   list.forEach(function(item){ grid.appendChild(makeCard(item)); });
 }
 })();
 </script>
 <script src="assets/liquid-glass-fx.js"></script>
+
+<script type="module" src="assets/glassy-liquid.min.js"></script>
+<script>
+(function(){
+  /* 组件引擎就绪才撑掉手写壳；未就绪时保留现站手写玻璃，不会白板 */
+  function on(){ document.documentElement.classList.add("gl-on"); }
+  if(customElements.get("glass-surface")){ on(); return; }
+  if(customElements.whenDefined){ customElements.whenDefined("glass-surface").then(on); }
+})();
+</script>
+<script src="assets/hero-shots.js"></script>
+<script src="assets/hero-rotate.js"></script>
 </body>
 </html>

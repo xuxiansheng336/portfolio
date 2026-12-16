@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>御城兮黎 · 博客</title>
+<link rel="preload" as="image" href="assets/landscapes/snow.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* ===== 框架面板：中间正文面板化（标题栏＋内容区） ===== */
@@ -12,7 +13,7 @@
 .frame { padding:0; background:rgba(42,50,66,.85); border:1px solid rgba(255,255,255,.120); border-radius:18px; backdrop-filter:blur(30px) saturate(180%); -webkit-backdrop-filter:blur(30px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.070), 0 12px 32px rgba(0,0,0,.40); overflow:hidden; }
 .frame-head { display:flex; align-items:baseline; gap:12px; padding:14px 24px; border-bottom:1px solid rgba(255,255,255,.110); background:rgba(255,255,255,.065); }
 .frame-head h2 { font-size:16px; font-weight:700; color:#eef2f8; display:flex; align-items:center; gap:10px; letter-spacing:.02em; }
-.frame-head h2::before { content:""; width:7px; height:7px; border-radius:2px; background:#2dd4bf; }
+.frame-head h2::before { content:""; width:7px; height:7px; border-radius:2px; background:#8a6a2e; }
 .frame-head .en { margin-left:auto; font-size:11px; letter-spacing:.14em; color:rgba(226,232,240,.62); }
 .frame-body { padding:24px; }
 /* ===== 面板内容：已并入左侧栏与日历卡 ===== */
@@ -23,7 +24,7 @@
 :root { --wallpaper: url("assets/wallpaper.svg"); }
 /* 首屏：一整片壁纸，不放文字与卡片 */
 .hero { min-height: 100vh; height: 100vh; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 0; background: var(--wallpaper) center center / cover no-repeat; }
-.hero h1 { text-shadow: 0 4px 30px rgba(0,0,0,.60), 0 2px 18px rgba(45,212,191,.18); }
+.hero h1 { text-shadow: 0 4px 30px rgba(0,0,0,.60), 0 2px 18px rgba(217,164,65,.18); }
 /* 悬浮面板：放在壁纸之后（100vh 处），向下滚动才进入视野 */
 .rail { display: none; flex-direction: column; gap: 16px; }
 .rail-left { grid-column: 2; }
@@ -31,41 +32,41 @@
 .stage { display: none; grid-template-columns: minmax(0,1fr) 200px minmax(0,1fr) 1280px minmax(0,1fr) 200px minmax(0,1fr); align-items: start; padding: 26px 0 40px; }
 @media (min-width: 1720px) { .rail { display: flex; } .stage { display: grid; } }
 .sp { width: 200px; padding: 16px; background: rgba(44,54,70,.88); border: 1px solid rgba(255,255,255,.120); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.070), 0 12px 30px rgba(0,0,0,.40); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); }
-.sp-title { font-size: 13px; font-weight: 700; color: #eef2f8; margin-bottom: 12px; padding-left: 9px; border-left: 3px solid #2dd4bf; line-height: 1.2; }
+.sp-title { font-size: 13px; font-weight: 700; color: #eef2f8; margin-bottom: 12px; padding-left: 9px; border-left: 3px solid #8a6a2e; line-height: 1.2; }
 .sp-row { display: flex; align-items: center; gap: 9px; padding: 6px 0; font-size: 12.5px; color: rgba(226,232,240,.72); }
-.sp-row .ic { flex: none; width: 20px; height: 20px; border-radius: 6px; background: rgba(45,212,191,.14); display: inline-flex; align-items: center; justify-content: center; }
-.sp-row .ic svg { width: 12px; height: 12px; fill: #2dd4bf; }
+.sp-row .ic { flex: none; width: 20px; height: 20px; border-radius: 6px; background: rgba(138,106,46,.14); display: inline-flex; align-items: center; justify-content: center; }
+.sp-row .ic svg { width: 12px; height: 12px; fill: #8a6a2e; }
 .sp-row b { margin-left: auto; color: #eef2f8; font-size: 13px; font-weight: 700; text-align: right; }
-.sp-info-card { margin-top: 12px; padding: 12px; background: rgba(45,212,191,.10); border-radius: 10px; text-align: center; font-size: 11.5px; color: rgba(226,232,240,.60); }
+.sp-info-card { margin-top: 12px; padding: 12px; background: rgba(138,106,46,.10); border-radius: 10px; text-align: center; font-size: 11.5px; color: rgba(226,232,240,.60); }
 .sp-info-card b { display: block; margin-top: 4px; font-size: 12.5px; color: #eef2f8; overflow-wrap: break-word; }
-.sp-toggle { margin-top: 12px; width: 100%; background: none; border: none; color: #2dd4bf; font-size: 12px; cursor: pointer; padding: 0; }
+.sp-toggle { margin-top: 12px; width: 100%; background: none; border: none; color: #8a6a2e; font-size: 12px; cursor: pointer; padding: 0; }
 .sp-more { display: none; }
 .sp.open .sp-more { display: block; }
 .fp-clock { font-size: 26px; font-weight: 700; color: #eef2f8; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .fp-date { font-size: 12px; color: rgba(226,232,240,.60); margin-top: 4px; }
 .fp-div { height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.130), rgba(255,255,255,.065)); margin: 12px 0; }
 .fp-stat { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: rgba(226,232,240,.60); padding: 4px 0; }
-.fp-stat b { color: #2dd4bf; font-size: 13.5px; font-weight: 700; }
+.fp-stat b { color: #8a6a2e; font-size: 13.5px; font-weight: 700; }
 .cal-head { display: flex; align-items: center; justify-content: space-between; height: 22px; margin-bottom: 12px; }
 .cal-head b { font-size: 13.5px; color: #eef2f8; }
-.cal-nav { background: none; border: none; color: #2dd4bf; font-size: 16px; cursor: pointer; padding: 0 6px; line-height: 1; }
+.cal-nav { background: none; border: none; color: #8a6a2e; font-size: 16px; cursor: pointer; padding: 0 6px; line-height: 1; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: 18px repeat(6, 22px); gap: 1px; text-align: center; }
 .cal-grid span { font-size: 10.5px; color: rgba(226,232,240,.62); padding: 0; line-height: 18px; }
 .cal-grid i { font-style: normal; font-size: 11.5px; color: #eef2f8; padding: 0; height: 22px; line-height: 22px; border-radius: 7px; position: relative; }
 .cal-grid i.empty { visibility: hidden; }
-.cal-grid i.has { color: #2dd4bf; font-weight: 700; }
-.cal-grid i.has::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: #2dd4bf; }
-.cal-grid i.today { box-shadow: inset 0 0 0 1.5px #2dd4bf; font-weight: 700; }
+.cal-grid i.has { color: #8a6a2e; font-weight: 700; }
+.cal-grid i.has::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: #8a6a2e; }
+.cal-grid i.today { box-shadow: inset 0 0 0 1.5px #8a6a2e; font-weight: 700; }
 .cal-heat { margin-top: 12px; }
 .cal-heat-labels { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; font-size: 9.5px; color: rgba(226,232,240,.62); text-align: center; margin-bottom: 4px; }
 .cal-heat-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
 .cal-heat-col { display: grid; gap: 2px; }
 .cal-heat-col i { display: block; height: 8px; border-radius: 2px; background: rgba(255,255,255,.100); }
 .cal-heat-col i.blank { visibility: hidden; }
-.cal-heat-col i.h1 { background: rgba(45,212,191,.38); }
-.cal-heat-col i.h2 { background: rgba(45,212,191,.65); }
-.cal-heat-col i.h3 { background: rgba(45,212,191,.85); }
-.cal-heat-col i.h4 { background: #2dd4bf; }
+.cal-heat-col i.h1 { background: rgba(138,106,46,.38); }
+.cal-heat-col i.h2 { background: rgba(138,106,46,.65); }
+.cal-heat-col i.h3 { background: rgba(138,106,46,.85); }
+.cal-heat-col i.h4 { background: #8a6a2e; }
 .cal-last { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.130); font-size: 11.5px; color: rgba(226,232,240,.72); display: flex; justify-content: space-between; gap: 12px; }
 .cal-last span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-last b { flex: none; color: rgba(226,232,240,.64); font-weight: 400; }
@@ -86,6 +87,7 @@
 <link rel="stylesheet" href="assets/liquid-glass.css">
 <link rel="stylesheet" href="assets/liquid-glass-fx.css">
   <link rel="stylesheet" href="assets/home-glass.css">
+  <link rel="stylesheet" href="assets/glassy-glue.css">
 </head>
 <body class="page-home">
 <svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><radialGradient id="lg-map" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#808080"/><stop offset=".84" stop-color="#808080"/><stop offset=".95" stop-color="#d2d2d2"/><stop offset="1" stop-color="#ff0020"/></radialGradient><rect id="lg-map-shape" x="0" y="0" width="100%" height="100%" fill="url(#lg-map)"/></defs><filter id="lg-lens" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feImage href="#lg-map-shape" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feGaussianBlur in="map" stdDeviation="4" result="soft"/><feComponentTransfer in="soft" result="norm"><feFuncR type="linear" slope="2.4" intercept="-.7"/><feFuncG type="linear" slope="2.4" intercept="-.7"/></feComponentTransfer><feDisplacementMap in="SourceGraphic" in2="norm" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lg-lens-soft" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feImage href="#lg-map-shape" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feGaussianBlur in="map" stdDeviation="5" result="soft"/><feComponentTransfer in="soft" result="norm"><feFuncR type="linear" slope="2.0" intercept="-.5"/><feFuncG type="linear" slope="2.0" intercept="-.5"/></feComponentTransfer><feDisplacementMap in="SourceGraphic" in2="norm" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -98,7 +100,7 @@
 <h1>御城兮黎</h1>
   </section>
 <header class="site-header">
-  <nav class="nav">
+  <glass-surface class="nav" role="navigation" aria-label="站点导航" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="999">
 <span class="lg-lens" aria-hidden="true"></span>
     <a class="logo" href="index.html" draggable="false"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
     <ul class="nav-links">
@@ -109,11 +111,11 @@
       <li><a draggable="false" href="links.html">友链</a></li>
       <li><a draggable="false" href="about.html">关于</a></li>
     </ul>
-  </nav>
+  </glass-surface>
 </header>
 <div class="stage">
 <div class="rail rail-left">
-  <section class="sp open" id="site-info" aria-label="本站信息">
+<glass-surface class="sp open" id="site-info" role="region" aria-label="本站信息" radius="24" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip">
   <div class="profile-card">
     <img class="profile-avatar" src="assets/avatar-sunset.png" alt="御城兮黎的头像" draggable="false">
     <div class="profile-name">御城兮黎</div>
@@ -131,24 +133,24 @@
     <div class="sp-info-card">托管平台<b>GitHub Pages</b></div>
     <div class="sp-info-card">站点类型<b>纯静态页面</b></div>
   </div>
-  <button class="sp-toggle" id="sp-toggle" type="button">收起部署信息</button>
-</section>
+  <glass-surface class="gl-shell is-full" radius="999" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip"><button class="sp-toggle" id="sp-toggle" type="button">收起部署信息</button></glass-surface>
+</glass-surface>
 </div>
 
 <div class="rail rail-right">
-  <section class="sp feed" aria-label="最新动态">
+<glass-surface class="sp feed" role="region" aria-label="最新动态" radius="24" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip">
   <div class="sp-title">最新动态</div>
   <div class="feed-list" id="feed-list"></div>
   <div class="feed-more"><a draggable="false" href="notes.html">更多动态 ›</a></div>
-</section><section class="sp" aria-label="时钟">
+</glass-surface><glass-surface class="sp" role="region" aria-label="时钟" radius="24" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip">
     <div class="fp-clock" id="fp-clock">--:--:--</div>
     <div class="fp-date" id="fp-date">--</div>
     <div class="fp-div"></div>
     <div class="fp-stat"><span>本站已运行</span><b id="fp-days">—</b></div>
     <div class="fp-stat"><span>动态</span><b id="fp-moments">—</b></div>
-  </section>
-  <section class="sp" aria-label="日历与输出">
-    <div class="cal-head"><button class="cal-nav" id="cal-prev" type="button" aria-label="上个月">‹</button><b id="cal-title">—</b><button class="cal-nav" id="cal-next" type="button" aria-label="下个月">›</button></div>
+</glass-surface>
+<glass-surface class="sp" role="region" aria-label="日历与输出" radius="24" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip">
+    <div class="cal-head"><glass-surface class="gl-shell" radius="999" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip"><button class="cal-nav" id="cal-prev" type="button" aria-label="上个月">‹</button></glass-surface><b id="cal-title">—</b><glass-surface class="gl-shell" radius="999" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip"><button class="cal-nav" id="cal-next" type="button" aria-label="下个月">›</button></glass-surface></div>
     <div class="cal-grid" id="cal-grid"></div>
     <div class="cal-heat">
       <div class="cal-heat-labels" id="cal-heat-labels"></div>
@@ -157,14 +159,14 @@
 <div class="cal-stats"><span>项目<b id="st-projects">—</b></span><span>动态<b id="st-moments">—</b></span><span>字数<b id="st-words">—</b></span><span>运行<b id="st-days">—</b></span><span class="wide">最后活动<b id="st-last">—</b></span></div>
 <div class="dash-stats" id="dash-stats"></div>
     <div class="cal-last"><span id="cal-last-title">—</span><b id="cal-last-date"></b></div>
-  </section>
+</glass-surface>
 </div>
 <div class="mid">
-<nav class="sp cat-pill" aria-label="动态分类">
+<glass-surface class="sp cat-pill" role="navigation" aria-label="动态分类" radius="24" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip">
   <button type="button" class="cat-pill-item cat-pill-home" id="cat-pill-home" draggable="false" aria-label="全部动态"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 1.5 1.5 7.5h1.8V14h3.9V9.8h1.6V14h3.9V7.5h1.8L8 1.5z"/></svg></button>
   <div class="cat-pill-list" id="cat-pill-list"></div>
   <a class="cat-pill-more" draggable="false" href="notes.html">更多 ›</a>
-</nav>
+</glass-surface>
 <div class="post-list" id="post-list"></div>
 </div>
 </div>
@@ -223,7 +225,7 @@ function cardHtml(m, idx){
   var img = mm ? '<img class="post-thumb" loading="lazy" src="' + esc(thumbSrc(mm[1])) + '" alt="">' : "";
   var tag = m.tag ? '<i class="tag">' + esc(m.tag) + '</i>' : "";
   var open = openIdx === idx;
-  return '<article class="sp post-card' + (open ? ' is-open' : '') + '">' +
+  return '<glass-surface class="sp post-card' + (open ? ' is-open' : '') + '" role="article" radius="18" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip">' +
     '<button type="button" class="post-head" draggable="false" aria-expanded="' + (open ? 'true' : 'false') + '" data-idx="' + idx + '">' +
       '<span class="post-body"><b class="post-title">' + esc(m.title || "（无标题）") + '</b>' +
       '<span class="post-meta">' + esc(String(m.date||"").slice(5,10)) + tag + '</span>' +
@@ -233,17 +235,26 @@ function cardHtml(m, idx){
       '<div class="post-full">' + bodyHtml(m.body) + '</div>' +
       '<a class="post-open-link" draggable="false" href="notes.html">在动态页打开 ›</a>' +
     '</div></div>' +
-  '</article>';
+  '</glass-surface>';
 }
 function renderPills(){
   var box = document.getElementById("cat-pill-list");
   if(!box) return;
-  var tags = {};
-  items.forEach(function(m){ if(m.tag) tags[m.tag] = (tags[m.tag] || 0) + 1; });
-  var names = Object.keys(tags).sort(function(a,b){ return tags[b] - tags[a] || a.localeCompare(b); });
-  box.innerHTML = names.map(function(t){
-    return '<button type="button" class="cat-pill-item" draggable="false" data-tag="' + esc(t) + '" aria-pressed="' + (filterTag === t ? 'true' : 'false') + '">' + esc(t) + '<i class="cat-pill-n">' + tags[t] + '</i></button>';
-  }).join("");
+  if(!box.querySelector(".cat-pill-track")){
+    var tags = {};
+    items.forEach(function(m){ if(m.tag) tags[m.tag] = (tags[m.tag] || 0) + 1; });
+    var names = Object.keys(tags).sort(function(a,b){ return tags[b] - tags[a] || a.localeCompare(b); });
+    var pill = function(t, label, n){
+      return '<glass-surface class="pill-shell" radius="999" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip"><button type="button" class="cat-pill-item" draggable="false" data-tag="' + t + '" aria-pressed="false">' + esc(label) + '<i class="cat-pill-n">' + n + '</i></button></glass-surface>';
+    };
+    var html = pill("__all__", "全部", items.length) + names.map(function(t){ return pill(t, t, tags[t]); }).join("");
+    box.innerHTML = '<div class="cat-pill-track">' + html + '</div>';
+  }
+  Array.prototype.forEach.call(box.querySelectorAll("button.cat-pill-item"), function(b){
+    var t = b.getAttribute("data-tag");
+    b.setAttribute("aria-pressed", (t === "__all__" ? filterTag === null : filterTag === t) ? "true" : "false");
+  });
+  if(typeof window.__catpillSync !== "function") syncTrack();
 }
 function renderPosts(){
   var pl = document.getElementById("post-list");
@@ -259,6 +270,20 @@ function renderFeed(){
     return '<div class="feed-item"><span class="feed-time">' + esc(String(m.date||"").slice(5,10)) + '</span><span class="feed-sum">' + esc(clip(stripMd(m.body), FEED_CHARS)) + '</span></div>';
   }).join("") : '<p class="post-empty">动态还没生成。</p>';
 }
+function syncTrack(){
+  var box = document.getElementById("cat-pill-list");
+  var track = box ? box.querySelector(".cat-pill-track") : null;
+  if(!box || !track) return;
+  var sh = track.querySelectorAll(".pill-shell"); var list = (sh.length && sh[0].shadowRoot) ? sh : track.querySelectorAll("button.cat-pill-item"); var cur = null; Array.prototype.forEach.call(list, function(s){ if(cur) return; var b = s.querySelector ? s.querySelector("button.cat-pill-item") : s; if(b && b.getAttribute("aria-pressed") === "true") cur = s; }); if(!cur) cur = list[0];
+  if(!cur) return;
+  var w = 0;
+  Array.prototype.forEach.call(list, function(b){ if(b.offsetWidth > w) w = b.offsetWidth; });
+  if(!w) w = 104;
+  box.style.width = w + "px";
+  track.style.transition = "none";
+  track.style.transform = "translateX(" + ((w - cur.offsetWidth) / 2 - cur.offsetLeft) + "px)";
+}
+
 function setFilter(t){
   filterTag = t; openIdx = null;
   renderPills(); renderPosts();
@@ -270,7 +295,7 @@ if(bar){
     var b = e.target.closest ? e.target.closest("button.cat-pill-item") : null;
     if(!b) return;
     if(b.id === "cat-pill-home") setFilter(null);
-    else setFilter(b.getAttribute("data-tag") === filterTag ? null : b.getAttribute("data-tag"));
+    else { var tg = b.getAttribute("data-tag"); setFilter(tg === "__all__" ? null : (tg === filterTag ? null : tg)); }
   });
 }
 var pl = document.getElementById("post-list");
@@ -521,5 +546,14 @@ fetch('archive.html', {cache: 'no-store'}).then(function(res){
 <script src="assets/liquid-glass-fx.js"></script>
   <script src="assets/home-pill.js"></script>
 <script src="assets/home-catpill.js"></script>
+<script type="module" src="assets/glassy-liquid.min.js"></script>
+<script>
+(function(){
+  /* 组件引擎就绪才撑掉手写壳；未就绪时保留现站手写玻璃，不会白板 */
+  function on(){ document.documentElement.classList.add("gl-on"); }
+  if(customElements.get("glass-surface")){ on(); return; }
+  if(customElements.whenDefined){ customElements.whenDefined("glass-surface").then(on); }
+})();
+</script>
 </body>
 </html>

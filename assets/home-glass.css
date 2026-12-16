@@ -377,3 +377,55 @@ body.page-home .post-expand-in { margin: 0 18px 16px; }
 @media (max-width: 820px) { body.page-home .post-list { grid-template-columns: 1fr; } }
 /* ---------- 17. 分类药丸栏三处调整（徐 2026-12-14：首页图标不跳页只清除、间距拉开、左右滑动切换分类） ---------- */
 body.page-home .cat-pill { gap: 14px; touch-action: pan-y; }
+/* ---------- 18. 动态块统一等高·纯文字（徐 2026-12-14：块内不显示缩略图，全部文字块等高） ---------- */
+body.page-home .post-thumb { display: none; }
+/* ---------- 19. 分类药丸栏单枚轮播（徐 2026-12-14：只露当前分类一枚，轨道滑动切换） ---------- */
+body.page-home .cat-pill-list { flex: 1 1 auto; min-width: 0; overflow: hidden; position: relative; display: flex; align-items: center; }
+body.page-home .cat-pill-track { display: flex; gap: 14px; width: max-content; position: relative; will-change: transform; }
+/* ---------- 20. 分类药丸真·单枚（徐 2026-12-14 选定方案 B：视窗=单枚宽、当前居中；more 靠右） ---------- */
+body.page-home .cat-pill-list { flex: 0 0 auto; width: 104px; }
+body.page-home .cat-pill-more { margin-left: auto; }
+
+/* ---------- 21. glassy-liquid 组件引擎接入（徐 2026-12-14 授权引入） ----------
+   渐进增强：默认保留现站手写玻璃壳；html.gl-on（组件已注册）后撑掉手写壳，
+   玻璃交给 <glass-surface> 内部 gl-fx 渲染（真折射）。库加载失败/不支持时自动回到手写壳，不会白板。
+   药丸壳 = 徐选定的 D 顶光强高光（refraction .5 / bezel 24 / specular 2 / light-angle -90 / profile lip）。 */
+/* 实测仅提升特异性仍被未知来源（JS 内联样式/更高优先级规则）压住，改用 !important 确保撑掉手写壳 */
+html.gl-on body.page-home .sp,
+html.gl-on body.page-home .rail .sp,
+html.gl-on body.page-home .sp.post-card,
+html.gl-on body.page-home .sp.cat-pill,
+html.gl-on .sp {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* 药丸：外壳负责玻璃，button 只留交互与文字；降级时外壳不占布局 */
+.pill-shell { display: inline-flex; height: 34px; transition: transform 420ms cubic-bezier(.18, .89, .32, 1.28); }
+html:not(.gl-on) .pill-shell { display: contents; }
+.pill-shell > .cat-pill-item { height: 34px; }
+html.gl-on body.page-home .pill-shell > .cat-pill-item,
+html.gl-on .pill-shell > .cat-pill-item {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* 按压手感移到外壳（:active 传递到祖先），沿用现站 110ms/.94 按下 + 420ms 弹簧归位 */
+.pill-shell:active { transform: scale(.94); transition-duration: 110ms; transition-timing-function: cubic-bezier(.22, .61, .36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .pill-shell, .pill-shell:active { transition: none; transform: none; }
+}
+
+
+/* 12-14 bg unify: footer inner nodes were still dark ink on the photo */
+body.page-home .site-footer div,
+body.page-home .site-footer span,
+body.page-home .site-footer p {
+  color: rgba(255, 255, 255, .90) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .60) !important;
+}
+body.page-home .site-footer a { color: #FFFFFF !important; }

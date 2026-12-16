@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>关于 · 御城兮黎的博客</title>
+<link rel="preload" as="image" href="assets/landscapes/snow.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* ===== 关于页专属 ===== */
@@ -33,10 +34,13 @@
 </style>
 <link rel="stylesheet" href="assets/liquid-glass.css">
 <link rel="stylesheet" href="assets/liquid-glass-fx.css">
+<link rel="stylesheet" href="assets/glassy-glue.css">
+  <link rel="stylesheet" href="assets/site-bg.css">
 </head>
 <body class="page-home">
+<div class="hero-scene" aria-hidden="true"></div>
 <header class="site-header">
-  <nav class="nav">
+  <glass-surface class="nav" role="navigation" aria-label="站点导航" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="999">
 <span class="lg-lens" aria-hidden="true"></span>
     <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
     <ul class="nav-links">
@@ -47,7 +51,7 @@
       <li><a href="links.html">友链</a></li>
       <li><a href="about.html" aria-current="page">关于</a></li>
     </ul>
-  </nav>
+  </glass-surface>
 </header>
 
 <main>
@@ -58,7 +62,7 @@
 
   <div class="container">
     <section>
-      <div class="about-card">
+      <glass-surface class="about-card" role="region" aria-label="关于我" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <img class="about-avatar" src="assets/avatar.svg" alt="御城兮黎的头像">
         <div>
           <div class="about-name">御城兮黎</div>
@@ -68,30 +72,30 @@
             <a href="https://bangumi.tv/user/1307704" target="_blank" rel="noopener">Bangumi</a>
           </div>
         </div>
-      </div>
+      </glass-surface>
 
-      <div class="panel">
+      <glass-surface class="panel" role="region" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <h2 class="section-title">简介</h2>
         <p class="section-sub">About me</p>
         <p class="muted-text">
           机械设计专业背景：CAD 与 SolidWorks 二维制图与三维装配建模，Blender 做产品渲染和 3D 打印模型，也整理过产线工艺文件、跟过现场异常处理。比起坐在工位上画图，更喜欢把一套流程从头到尾跑通——比如把 SolidWorks 的模型一路导进 Blender 再搬上网页转着看。
           现在的兴趣是把工具串起来：网页手搓、Blender 命令行自动化、AI 辅助建模，站点就是这些折腾的展览柜。
         </p>
-      </div>
+      </glass-surface>
     </section>
 
     <section>
-      <div class="panel">
+      <glass-surface class="panel" role="region" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <h2 class="section-title">技能</h2>
         <p class="section-sub">Skills</p>
         <div class="pill-row">
           <span>CAD</span><span>SolidWorks</span><span>Blender</span><span>3D 打印</span><span>工艺文件</span><span>HTML / CSS / JS</span>
         </div>
-      </div>
+      </glass-surface>
     </section>
 
     <section>
-      <div class="panel">
+      <glass-surface class="panel" role="region" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <h2 class="section-title">闲下来的话</h2>
         <p class="section-sub">Interests</p>
         <ul class="fact-list">
@@ -100,11 +104,11 @@
           <li><span class="k">追番</span>收藏同步在<a href="anime.html">追番页</a>，Bangumi 数据自动更新</li>
           <li><span class="k">归档</span>关注 AI 工具链，最近在捣鼓 Blender 自动化（见<a href="archive.html">折腾记录</a>）</li>
         </ul>
-      </div>
+      </glass-surface>
     </section>
 
     <section>
-      <div class="panel">
+      <glass-surface class="panel" role="region" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <h2 class="section-title">联系</h2>
         <p class="section-sub">Contact</p>
         <ul class="fact-list">
@@ -112,7 +116,7 @@
           <li><span class="k">Bangumi</span><a href="https://bangumi.tv/user/1307704" target="_blank" rel="noopener">bangumi.tv/user/1307704</a></li>
           <li><span class="k">邮箱</span>example@mail.com（占位，待替换）</li>
         </ul>
-      </div>
+      </glass-surface>
     </section>
   </div>
 </main>
@@ -124,5 +128,17 @@
 
 <script src="assets/site.js"></script>
 <script src="assets/liquid-glass-fx.js"></script>
+
+<script type="module" src="assets/glassy-liquid.min.js"></script>
+<script>
+(function(){
+  /* 组件引擎就绪才撑掉手写壳；未就绪时保留现站手写玻璃，不会白板 */
+  function on(){ document.documentElement.classList.add("gl-on"); }
+  if(customElements.get("glass-surface")){ on(); return; }
+  if(customElements.whenDefined){ customElements.whenDefined("glass-surface").then(on); }
+})();
+</script>
+<script src="assets/hero-shots.js"></script>
+<script src="assets/hero-rotate.js"></script>
 </body>
 </html>

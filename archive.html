@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>归档 · 御城兮黎的博客</title>
+<link rel="preload" as="image" href="assets/landscapes/snow.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* ===== 归档页专属：折腾项目时间线 ===== */
@@ -25,10 +26,13 @@
 </style>
 <link rel="stylesheet" href="assets/liquid-glass.css">
 <link rel="stylesheet" href="assets/liquid-glass-fx.css">
+<link rel="stylesheet" href="assets/glassy-glue.css">
+  <link rel="stylesheet" href="assets/site-bg.css">
 </head>
 <body class="page-home">
+<div class="hero-scene" aria-hidden="true"></div>
 <header class="site-header">
-  <nav class="nav">
+  <glass-surface class="nav" role="navigation" aria-label="站点导航" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="999">
 <span class="lg-lens" aria-hidden="true"></span>
     <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
     <ul class="nav-links">
@@ -39,7 +43,7 @@
       <li><a href="links.html">友链</a></li>
       <li><a href="about.html">关于</a></li>
     </ul>
-  </nav>
+  </glass-surface>
 </header>
 
 <main>
@@ -50,35 +54,35 @@
 
   <div class="container">
     <div class="proj-list">
-      <div class="proj-item">
+      <glass-surface class="proj-item" role="article" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <div class="proj-meta">2026-12<span class="tag">进行中</span></div>
         <h3>个人博客站（本站）</h3>
         <p>GitHub Pages 上纯手写 HTML/CSS/JS 的静态小站：动态页接了 Decap CMS 后台，表单发布自动提交仓库；追番页每天自动同步 Bangumi 收藏；首页带动态热力图监控面板。改造记录都在<a href="notes.html">动态</a>里。</p>
-      </div>
+      </glass-surface>
 
-      <div class="proj-item">
+      <glass-surface class="proj-item" role="article" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <div class="proj-meta">2026-11<span class="tag">已暂停</span></div>
         <h3>SolidWorks → Blender → 网页 3D 展示管线</h3>
         <p>SolidWorks 导 3MF，进 Blender 挂高速钢材质再导出 GLB，用 model-viewer 嵌进网页就能转着看。丝锥 10×1.25 样例全流程只有 310KB，网页展示方案先留作技术储备。</p>
-      </div>
+      </glass-surface>
 
-      <div class="proj-item">
+      <glass-surface class="proj-item" role="article" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <div class="proj-meta">2026-11<span class="tag">进行中</span></div>
         <h3>Blender 命令行自动化</h3>
         <p>写 Python 脚本驱动 Blender 无界面跑建模、材质、渲染：批量处理模型、调材质参数、自动出预览图。金属材质的三版调参教训是——世界光压暗、主光要小要近，不然整体发白。</p>
-      </div>
+      </glass-surface>
 
-      <div class="proj-item">
+      <glass-surface class="proj-item" role="article" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <div class="proj-meta">2026-12<span class="tag">已完成</span></div>
         <h3>站点数据自动化</h3>
         <p>两个 GitHub Actions 工作流：一个每天早上从 Bangumi 拉收藏快照，一个把后台发布的动态合并成页面数据——写内容不用碰代码，仓库自己会动。</p>
-      </div>
+      </glass-surface>
 
-      <div class="proj-item">
+      <glass-surface class="proj-item" role="article" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">
         <div class="proj-meta">计划中<span class="tag">占位</span></div>
         <h3>3D 打印与机械作品</h3>
         <p>IP 形象建模、切片打印、SolidWorks 装配体（含爆炸视图）做成展示条目，等第一批成品出来就补上。</p>
-      </div>
+      </glass-surface>
     </div>
   </div>
 </main>
@@ -90,5 +94,17 @@
 
 <script src="assets/site.js"></script>
 <script src="assets/liquid-glass-fx.js"></script>
+
+<script type="module" src="assets/glassy-liquid.min.js"></script>
+<script>
+(function(){
+  /* 组件引擎就绪才撑掉手写壳；未就绪时保留现站手写玻璃，不会白板 */
+  function on(){ document.documentElement.classList.add("gl-on"); }
+  if(customElements.get("glass-surface")){ on(); return; }
+  if(customElements.whenDefined){ customElements.whenDefined("glass-surface").then(on); }
+})();
+</script>
+<script src="assets/hero-shots.js"></script>
+<script src="assets/hero-rotate.js"></script>
 </body>
 </html>

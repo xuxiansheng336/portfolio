@@ -1,0 +1,88 @@
+/* site-bg.css - inner pages share the homepage photo background (2026-12-14).
+   Loaded last on about/archive/anime/links/notes. Color/shadow/offset only:
+   no layout restructure, no script or logic change. index.html does not load it. */
+
+/* 1. photo layer above the svg fallback, below content */
+body > .hero-scene { z-index: 0; }
+
+/* 2. page hero: white title + white subtitle over the photo (same scheme as index) */
+body .page-hero h1 {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .70), 0 0 16px rgba(0, 0, 0, .50) !important;
+}
+body .page-hero .sub {
+  color: rgba(255, 255, 255, .90) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .65), 0 0 14px rgba(0, 0, 0, .45) !important;
+}
+
+/* 3. about/archive carry body.page-home, so fx.css skips the fixed-header offset
+      and the hero block ends up under the nav. Give the clearance back. */
+body.page-home .page-hero { padding-top: 96px; }
+
+/* 4. footer sits directly on the photo */
+body .site-footer {
+  color: rgba(255, 255, 255, .90) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .60), 0 0 12px rgba(0, 0, 0, .40) !important;
+  border-top-color: rgba(255, 255, 255, .18) !important;
+}
+body .site-footer div, body .site-footer span, body .site-footer p {
+  color: rgba(255, 255, 255, .90) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .55) !important;
+}
+body .site-footer a { color: #FFFFFF !important; }
+
+/* 5. anime: meta line, filter label, group heads, counts, chips sit on the photo.
+      Bare text gets a strong dark halo; small pills get a dark translucent fill
+      so they read over the bright valley band. */
+body .bg-meta, body .bg-meta span {
+  color: rgba(255, 255, 255, .82) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .70), 0 0 10px rgba(0, 0, 0, .45) !important;
+}
+body .bg-meta a { color: #6b4e12 !important; }
+body .bg-filter .label {
+  color: rgba(255, 255, 255, .82) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .70), 0 0 10px rgba(0, 0, 0, .45) !important;
+}
+body .bg-pill {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .55) !important;
+}
+body .bg-pill.active { text-shadow: none !important; }
+body .bg-head h2 {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 14px rgba(0, 0, 0, .50);
+}
+body .bg-count {
+  background: rgba(15, 29, 32, .52) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+  text-shadow: none !important;
+}
+body .bg-empty {
+  color: rgba(255, 255, 255, .90) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .70), 0 0 10px rgba(0, 0, 0, .45);
+}
+body .bg-chip {
+  background: rgba(15, 29, 32, .52) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, .20) !important;
+}
+body .bg-chip:hover { background: rgba(15, 29, 32, .70) !important; }
+body .bg-card .info, body .bg-card h3, body .bg-card .ep { text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
+
+/* 6. top bar: match the homepage nav (white links over the same glass) */
+body .site-header .logo { color: #FFFFFF !important; }
+body .site-header .nav-links a { color: rgba(255, 255, 255, .90) !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .45) !important; }
+body .site-header .nav-links a:hover { background: rgba(255, 255, 255, .18) !important; color: #FFFFFF !important; }
+body .site-header .nav-links a[aria-current="page"] {
+  background: rgba(255, 255, 255, .18) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .40) !important;
+}
+/* 6b. the current item must equal the homepage pill exactly.
+   assets/site.js:41 marks the live link with class .active, and assets/style.css:64
+   paints 2px solid #2dd4bf (teal) on its border-bottom. index.html clears that in
+   home-glass.css:135, notes.html in notes-glass.css:81 - anime/archive/links/about had
+   no override, so their highlighted button kept a green edge. Drop the colour only,
+   keep the 2px width so the link height never changes. */
+body .site-header .nav-links a.active { border-bottom-color: transparent !important; }
+body .site-header .logo-avatar { border-color: rgba(255, 255, 255, .55) !important; }

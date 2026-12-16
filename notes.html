@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>动态 · 御城兮黎的博客</title>
+<link rel="preload" as="image" href="assets/landscapes/snow.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* ===== 动态页：深色毛玻璃时间线 ===== */
@@ -20,12 +21,12 @@
 }
 .mom-item::before {
   content: ""; position: absolute; left: -30px; top: 26px; width: 10px; height: 10px; border-radius: 50%;
-  background: #2dd4bf; box-shadow: 0 0 0 4px rgba(45,212,191,.16);
+  background: #8a6a2e; box-shadow: 0 0 0 4px rgba(217,164,65,.16);
 }
 .mom-meta { font-size: 12.5px; color: rgba(235,235,245,.52); margin-bottom: 6px; }
 .mom-meta .tag {
   display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 999px;
-  background: rgba(45,212,191,.14); color: #2dd4bf; font-size: 12px; font-style: normal;
+  background: rgba(138,106,46,.14); color: #8a6a2e; font-size: 12px; font-style: normal;
 }
 .mom-item h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; color: #f2f3f7; }
 .mom-item p { font-size: 14.5px; line-height: 1.78; color: rgba(235,235,245,.66); white-space: pre-wrap; overflow-wrap: break-word; }
@@ -53,11 +54,14 @@
 <link rel="stylesheet" href="assets/liquid-glass.css">
 <link rel="stylesheet" href="assets/liquid-glass-fx.css">
   <link rel="stylesheet" href="assets/notes-glass.css">
+  <link rel="stylesheet" href="assets/glassy-glue.css">
+  <link rel="stylesheet" href="assets/site-bg.css">
 </head>
 <body class="page-notes">
+<div class="hero-scene" aria-hidden="true"></div>
 <svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><radialGradient id="lg-map" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#808080"/><stop offset=".84" stop-color="#808080"/><stop offset=".95" stop-color="#d2d2d2"/><stop offset="1" stop-color="#ff0020"/></radialGradient><rect id="lg-map-shape" x="0" y="0" width="100%" height="100%" fill="url(#lg-map)"/></defs><filter id="lg-lens" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feImage href="#lg-map-shape" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feGaussianBlur in="map" stdDeviation="4" result="soft"/><feComponentTransfer in="soft" result="norm"><feFuncR type="linear" slope="2.4" intercept="-.7"/><feFuncG type="linear" slope="2.4" intercept="-.7"/></feComponentTransfer><feDisplacementMap in="SourceGraphic" in2="norm" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lg-lens-soft" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feImage href="#lg-map-shape" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feGaussianBlur in="map" stdDeviation="5" result="soft"/><feComponentTransfer in="soft" result="norm"><feFuncR type="linear" slope="2.0" intercept="-.5"/><feFuncG type="linear" slope="2.0" intercept="-.5"/></feComponentTransfer><feDisplacementMap in="SourceGraphic" in2="norm" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header class="site-header">
-  <nav class="nav">
+  <glass-surface class="nav" role="navigation" aria-label="站点导航" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="999">
 <span class="lg-lens" aria-hidden="true"></span>
     <a class="logo" href="index.html"><img class="logo-avatar" src="assets/avatar.svg" alt="">御城兮黎</a>
     <ul class="nav-links">
@@ -68,7 +72,7 @@
       <li><a href="links.html">友链</a></li>
       <li><a href="about.html">关于</a></li>
     </ul>
-  </nav>
+  </glass-surface>
 </header>
 
 <main>
@@ -79,7 +83,7 @@
 
   <div class="container">
     <div class="mom-topline" id="mom-topline"></div>
-    <div class="mom-note" id="mom-note" hidden></div>
+    <glass-surface class="mom-note" id="mom-note" hidden role="status" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24"></glass-surface>
     <div class="mom-list" id="mom-list"></div>
   </div>
 </main>
@@ -148,17 +152,17 @@ function render(items, updated){
     "<span>共 " + list.length + " 条</span>" +
     (updated ? "<span>更新于 " + esc(updated) + "（北京时间）</span>" : "");
   if(!list.length){
-    document.getElementById("mom-list").innerHTML = '<div class="mom-empty">还没有动态，写下第一条就会出现在这里。</div>';
+    document.getElementById("mom-list").innerHTML = '<glass-surface class="mom-empty" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">还没有动态，写下第一条就会出现在这里。</glass-surface>';
     return;
   }
   document.getElementById("mom-list").innerHTML = list.map(function(m){
-    return '<div class="mom-item">' +
+    return '<glass-surface class="mom-item" refraction="0.5" bezel="24" specular="2" light-angle="-90" profile="lip" radius="24">' +
       '<div class="mom-meta">' + esc(m.date) +
         (m.tag ? '<i class="tag">' + esc(m.tag) + '</i>' : "") + '</div>' +
       (m.title ? '<h3>' + esc(m.title) + '</h3>' : "") +
       '<p>' + bodyHtml(m.body) + '</p>' +
       mediaHtml(m) +
-      '</div>';
+      '</glass-surface>';
   }).join("");
 }
 
@@ -185,5 +189,17 @@ if(embedded && Array.isArray(embedded.items)){
 })();
 </script>
 <script src="assets/liquid-glass-fx.js"></script>
+
+<script type="module" src="assets/glassy-liquid.min.js"></script>
+<script>
+(function(){
+  /* 组件引擎就绪才撑掉手写壳；未就绪时保留现站手写玻璃，不会白板 */
+  function on(){ document.documentElement.classList.add("gl-on"); }
+  if(customElements.get("glass-surface")){ on(); return; }
+  if(customElements.whenDefined){ customElements.whenDefined("glass-surface").then(on); }
+})();
+</script>
+<script src="assets/hero-shots.js"></script>
+<script src="assets/hero-rotate.js"></script>
 </body>
 </html>

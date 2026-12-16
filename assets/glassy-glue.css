@@ -1,0 +1,98 @@
+/* ==========================================================================
+   glassy-glue.css —— glassy-liquid 组件接管层（全站，2026-12-14 移植轮）
+   口径：全站统一 D 顶光强高光（refraction .5 / bezel 24 / specular 2 /
+   light-angle -90° / profile lip），面板、卡片、导航、小按钮一律同一组属性，
+   只有 radius 按各元素现有圆角微调。
+
+   渐进增强（关键）：本文件所有撑壳规则都挂在 html.gl-on 上——只有组件库
+   真的注册成功（customElements.whenDefined('glass-surface') 兑现）才会命中。
+   库加载失败 / 浏览器不支持 Web Components 时一条都不生效，页面完整保留
+   liquid-glass-fx.css 的手写玻璃底，不会出现没背景的白板。
+   加载顺序：style.css → 各页 <style> → liquid-glass.css → liquid-glass-fx.css
+   → 各页专属玻璃 css → 本文件（最后，同等特异性时由本文件取胜）。
+   ========================================================================== */
+
+/* ---------- 1. 被组件接管的元素：撤掉手写玻璃壳 ----------
+   只撤「壳」这一层（底色 / 渐变 / 描边 / 投影 / 磨砂），文字、内层小块、
+   图片、圆角、尺寸、布局一律不动，玻璃交给 <glass-surface> 自己画。 */
+html.gl-on glass-surface.nav,
+html.gl-on glass-surface.nav-pill,
+html.gl-on glass-surface.sp,
+html.gl-on glass-surface.panel,
+html.gl-on glass-surface.frame,
+html.gl-on glass-surface.card,
+html.gl-on glass-surface.mom-item,
+html.gl-on glass-surface.mom-note,
+html.gl-on glass-surface.mom-empty,
+html.gl-on glass-surface.proj-item,
+html.gl-on glass-surface.about-card,
+html.gl-on glass-surface.av-card,
+html.gl-on glass-surface.fh-card,
+html.gl-on glass-surface.bg-card,
+html.gl-on glass-surface.bg-note,
+html.gl-on glass-surface.f-empty,
+html.gl-on glass-surface#bg-preview,
+html.gl-on .pill-shell,
+html.gl-on .gl-shell {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 组件自己那层手写折射底（页面顶栏里的场景副本）在接管后关掉，避免与真折射叠两层 */
+html.gl-on glass-surface.nav > .lg-lens,
+html.gl-on glass-surface.nav .lg-lens { display: none !important; }
+
+/* 隔离组会让子层的 backdrop-filter 只采样到「已透明的宿主」而采不到页面壁纸，
+   接管后必须解除 isolate，折射才有真实背景可折射。 */
+html.gl-on glass-surface { isolation: auto !important; }
+
+/* ---------- 2. 外壳（button / a 保语义，玻璃套在外面） ----------
+   降级时外壳 display:contents —— 完全不占布局，内层元素回到原样。 */
+.gl-shell { display: inline-flex; }
+.gl-shell.is-block { display: flex; }
+.gl-shell.is-full { display: flex; width: 100%; }
+.gl-shell > * { flex: 1 1 auto; min-width: 0; }
+html:not(.gl-on) .gl-shell { display: contents; }
+html:not(.gl-on) .pill-shell { display: contents; }
+
+/* 接管后内层只留交互与文字，壳负责玻璃 */
+html.gl-on .gl-shell > .copy-btn,
+html.gl-on .gl-shell > .cal-nav,
+html.gl-on .gl-shell > .sp-toggle,
+html.gl-on .gl-shell > .bg-pill,
+html.gl-on .gl-shell > .fcard {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* 但状态色必须留下：选中 / 悬停 / 已复制 / 禁用，否则用户看不出点了什么 */
+html.gl-on .gl-shell > .bg-pill.active {
+  background-color: rgba(107, 78, 18, .92) !important;
+  color: #FFFFFF !important;
+}
+html.gl-on .gl-shell > .copy-btn:hover,
+html.gl-on .gl-shell > .copy-btn.copied {
+  background-color: rgba(138, 106, 46, .18) !important;
+}
+html.gl-on .gl-shell > .copy-btn[disabled] { background-color: transparent !important; }
+
+/* 按压缩放移到外壳上（内层 :active 仍保留，降级时行为不变） */
+.gl-shell { transition: transform 420ms cubic-bezier(.18, .89, .32, 1.28); }
+.gl-shell:active {
+  transform: scale(.955);
+  transition-duration: 110ms;
+  transition-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-shell, .gl-shell:active { transition: none; transform: none; }
+}
+/* ---------- 3. 组件宿主尺寸兜底：宿主 display 由原 class 决定，这里只补 flex ---------- */
+html.gl-on glass-surface.nav { display: flex; }
+html.gl-on glass-surface.mom-note { display: flex; }

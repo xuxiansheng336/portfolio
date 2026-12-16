@@ -20,8 +20,14 @@
   var MAX_STRETCH = 0.26;  // 最大拉伸 26%（scaleX 上限 1.26）
   var DRAG_MIN = 6;        // 超过 6px 且横向为主才算拖动
 
-  var pill = document.createElement('span');
+  /* 2026-12-14 移植轮：滑块药丸改用 glassy-liquid 组件（D 顶光强高光）；
+     库未就绪时它只是个未知元素，手写玻璃底照旧生效（见 home-glass.css 第 8 节） */
+  var pill = document.createElement('glass-surface');
   pill.className = 'nav-pill';
+  pill.setAttribute('radius', '999');
+  pill.setAttribute('refraction', '0.5'); pill.setAttribute('bezel', '24');
+  pill.setAttribute('specular', '2'); pill.setAttribute('light-angle', '-90');
+  pill.setAttribute('profile', 'lip');
   pill.setAttribute('aria-hidden', 'true');
   pill.setAttribute('draggable', 'false');
   nav.insertBefore(pill, list);

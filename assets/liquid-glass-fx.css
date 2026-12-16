@@ -14,7 +14,7 @@ body::before {
   height: 100dvh;
   z-index: 0;
   pointer-events: none;
-  background: var(--color-glass-scene, #25414A) url("wallpaper.svg") center top / cover no-repeat;
+  background: #AA8B69 url("wallpaper.svg") center top / cover no-repeat; /* was var(--color-glass-scene, #25414A): dark teal under-paint = green splash before the scene paints */
 }
 .hero-scene {
   position: fixed;
@@ -130,7 +130,7 @@ body.page-home .site-header:not(.is-solid) .nav-links a[aria-current="page"] { b
   mix-blend-mode: screen;
 }
 .nav:hover > .lg-glow, .sp:hover > .lg-glow { opacity: .7; }
-:where(a, button, [tabindex]):focus-visible { outline: 2px solid #557B79; outline-offset: 2px; }
+:where(a, button, [tabindex]):focus-visible { outline: 2px solid #9a8255; outline-offset: 2px; }
 
 /* ---------- 4. 无障碍 ---------- */
 @media (prefers-reduced-motion: reduce) {
