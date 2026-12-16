@@ -25,6 +25,9 @@
     var glow = document.createElement('span');
     glow.className = 'lg-glow';
     glow.setAttribute('aria-hidden', 'true');
+    var rr = '';
+    try { rr = getComputedStyle(el).borderRadius } catch (e) { }
+    if (rr && rr !== '0px') glow.style.setProperty('--lg-r', rr);
     el.appendChild(glow);
     el.addEventListener('pointermove', function (e) {
       var r = el.getBoundingClientRect();
